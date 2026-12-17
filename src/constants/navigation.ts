@@ -29,195 +29,89 @@ export interface MainNavEntry {
 
 export const MAIN_NAV: MainNavEntry[] = [
   {
-    label: 'Học golf',
-    labelEn: 'Learn',
-    href: '/academy',
-    children: [
-      {
-        label: 'Lotus Golf Academy',
-        labelEn: 'Academy',
-        href: '/academy',
-        description: '12 chương trình từ căn bản đến thi đấu',
-      },
-      {
-        label: 'Học viện Golf AI',
-        labelEn: 'AI Golf Academy',
-        href: '/academy/ai',
-        description: 'Học Golf ứng dụng AI · lộ trình 6 cấp độ',
-      },
-      {
-        label: 'Huấn luyện viên',
-        labelEn: 'Coaches',
-        href: '/coaches',
-        description: 'Tìm HLV theo chuyên môn và ngôn ngữ',
-      },
-      {
-        label: 'Gói trải nghiệm',
-        labelEn: 'Experience packages',
-        href: '/experience',
-        description: '12 gói cho người mới đến khách VIP',
-      },
-      {
-        label: 'Đặt lịch ngay',
-        labelEn: 'Book now',
-        href: '/booking',
-        description: 'Chọn giờ, khu vực và huấn luyện viên',
-      },
-    ],
-  },
-  {
-    label: 'Sân golf',
-    labelEn: 'Golf Courses',
-    href: '/san-golf',
-    children: [
-      {
-        label: 'Sân Golf An Phú Lotus',
-        labelEn: 'An Phu Lotus Golf',
-        href: '/san-golf/an-phu-lotus',
-        description: 'Bảng giá dịch vụ & đặt sân',
-      },
-    ],
-  },
-  {
-    label: 'Quyền lợi',
-    labelEn: 'Benefits',
-    href: '/membership',
-    children: [
-      {
-        label: 'Hội viên & Top-up',
-        labelEn: 'Membership',
-        href: '/membership',
-        description: '4 hạng, bonus tới 25% khi nạp ví',
-      },
-      {
-        label: 'Voucher & Ưu đãi',
-        labelEn: 'Vouchers',
-        href: '/vouchers',
-        description: 'Flash Sale, giờ thấp điểm, quà tặng',
-      },
-      {
-        label: 'Sự kiện & Giải đấu',
-        labelEn: 'Events',
-        href: '/events',
-        description: 'Giải đấu, workshop, networking',
-      },
-    ],
-  },
-  {
-    label: 'Dịch vụ khác',
-    labelEn: 'More Services',
-    href: '/corporate',
-    children: [
-      {
-        label: 'Golf doanh nghiệp',
-        labelEn: 'Corporate golf',
-        href: '/corporate',
-        description: 'Corporate Golf Day, team-building',
-      },
-      {
-        label: 'Golf Tour',
-        labelEn: 'Golf Tour',
-        href: '/golf-tour',
-        description: '7 gói tour cho khách đoàn',
-      },
-      {
-        label: 'F&B và Lounge',
-        labelEn: 'Food & Lounge',
-        href: '/food-and-lounge',
-        description: 'Đặt món giao tận thảm tập',
-      },
-      {
-        label: 'Cổng đối tác',
-        labelEn: 'Partner portal',
-        href: '/partner',
-        description: 'Hợp tác cùng Lotus',
-      },
-    ],
-  },
-  {
-    label: 'Thư Viện',
-    labelEn: 'Library',
-    href: '/thu-vien',
-  },
-  {
-    label: 'Về Lotus',
-    labelEn: 'About',
+    label: 'Về chúng tôi',
+    labelEn: 'About us',
     href: '/about',
     children: [
-      {
-        label: 'Câu chuyện thương hiệu',
-        labelEn: 'Our story',
-        href: '/about',
-        description: 'Tầm nhìn, giá trị và đội ngũ',
-      },
-      {
-        label: 'Liên hệ',
-        labelEn: 'Contact',
-        href: '/contact',
-        description: 'Địa chỉ, hotline và chỉ đường',
-      },
-      {
-        label: 'Câu hỏi thường gặp',
-        labelEn: 'FAQ',
-        href: '/faq',
-        description: '11 nhóm câu hỏi có tìm kiếm',
-      },
+      { label: 'Giới thiệu Lotus Golf', labelEn: 'Our story', href: '/about', description: 'Câu chuyện, giá trị và đội ngũ' },
+      { label: 'Tin tức', labelEn: 'News', href: '/thu-vien', description: 'Tin mới, sự kiện và bài viết' },
+      { label: 'Câu hỏi thường gặp', labelEn: 'FAQ', href: '/faq', description: 'Giải đáp nhanh trước khi đến sân' },
     ],
   },
+  {
+    label: 'Chơi golf',
+    labelEn: 'Play',
+    href: '/choi-golf',
+    children: [
+      { label: 'Gói 50 bóng tập', labelEn: '50-ball bucket', href: '/choi-golf#bong-50', description: 'Khởi động nhanh ở sân tập' },
+      { label: 'Gói 100 bóng tập', labelEn: '100-ball bucket', href: '/choi-golf#bong-100', description: 'Gói tập phổ biến nhất' },
+      { label: 'Thuê gậy', labelEn: 'Club rental', href: '/choi-golf#thue-gay', description: 'Bộ gậy đầy đủ cho một người' },
+      { label: 'Ra sân 1 vòng 9 hố', labelEn: '9-hole round', href: '/choi-golf#ra-san-tee-dai', description: 'Tee dài hoặc tee ngắn cho người mới' },
+      { label: 'Giới thiệu sân', labelEn: 'The course', href: '/choi-golf#gioi-thieu-san', description: 'Sân golf 9 hố giữa thành phố' },
+    ],
+  },
+  {
+    label: 'Học golf',
+    labelEn: 'Lessons',
+    href: '/hoc-golf',
+    children: [
+      { label: 'Tất cả gói học', labelEn: 'All lessons', href: '/hoc-golf', description: 'So sánh và chọn cách học phù hợp' },
+      { label: 'Học & trải nghiệm cùng HLV', labelEn: 'Intro lesson', href: '/hoc-golf#hoc-sgi', description: 'Buổi học nhóm 4 giờ cho người mới' },
+      { label: 'Khoá cơ bản cho người mới', labelEn: 'Beginner course', href: '/hoc-golf#hoc-co-ban', description: 'Từ cầm gậy đến swing hoàn chỉnh' },
+      { label: 'Kèm riêng 1 kèm 1', labelEn: 'Private coaching', href: '/hoc-golf#hoc-1-kem-1', description: 'Lộ trình riêng theo mục tiêu' },
+      { label: 'Golf cho trẻ em', labelEn: 'Junior golf', href: '/hoc-golf#hoc-tre-em', description: 'Lớp vui nhộn cho các bé' },
+      { label: 'Đăng ký học', labelEn: 'Sign up', href: '/dat-lich?dich-vu=hoc-sgi', description: 'Gửi đăng ký, Lotus gọi tư vấn' },
+    ],
+  },
+  { label: 'Cà Phê Lotus', labelEn: 'Lotus Café', href: '/ca-phe' },
+  {
+    label: 'Nhà hàng',
+    labelEn: 'Restaurant',
+    href: '/nha-hang',
+    children: [
+      { label: 'Giới thiệu nhà hàng', labelEn: 'About', href: '/nha-hang#gioi-thieu', description: 'Không gian và giờ phục vụ' },
+      { label: 'Thực đơn', labelEn: 'Menu', href: '/nha-hang#thuc-don', description: 'Món nhẹ, bento, món chính' },
+      { label: 'Đặt bàn trước', labelEn: 'Reserve a table', href: '/nha-hang#dat-ban', description: 'Giữ chỗ, tiệc sinh nhật, liên hoan' },
+    ],
+  },
+  { label: 'Khuyến mãi', labelEn: 'Offers', href: '/khuyen-mai' },
+  { label: 'Liên hệ', labelEn: 'Contact', href: '/contact' },
 ];
 
-/** Menu mobile được chia nhóm rõ ràng. */
+/** Menu mobile. */
 export const MOBILE_NAV_GROUPS: NavGroup[] = [
   {
-    title: 'Học golf',
-    titleEn: 'Learn',
+    title: 'Về chúng tôi',
+    titleEn: 'About us',
     items: [
       { label: 'Trang chủ', labelEn: 'Home', href: '/' },
-      { label: 'Lotus Golf Academy', labelEn: 'Academy', href: '/academy', description: 'Lộ trình từ căn bản đến thi đấu' },
-      { label: 'Học viện Golf AI', labelEn: 'AI Golf Academy', href: '/academy/ai', description: 'Học Golf ứng dụng AI' },
-      { label: 'Huấn luyện viên', labelEn: 'Coaches', href: '/coaches', description: 'Tìm HLV theo chuyên môn' },
-      { label: 'Gói trải nghiệm', labelEn: 'Experiences', href: '/experience', description: '12 gói cho mọi đối tượng' },
-      { label: 'Đặt lịch ngay', labelEn: 'Book now', href: '/booking', description: 'Chọn giờ, khu vực và HLV' },
+      { label: 'Giới thiệu Lotus Golf', labelEn: 'Our story', href: '/about' },
+      { label: 'Tin tức', labelEn: 'News', href: '/thu-vien' },
     ],
   },
   {
-    title: 'Sân golf',
-    titleEn: 'Golf Courses',
+    title: 'Chơi golf',
+    titleEn: 'Play',
     items: [
-      { label: 'Tất cả sân golf', labelEn: 'All courses', href: '/san-golf' },
-      { label: 'Sân Golf An Phú Lotus', labelEn: 'An Phu Lotus Golf', href: '/san-golf/an-phu-lotus', description: 'Bảng giá & đặt sân' },
+      { label: 'Gói bóng tập & ra sân 9 hố', labelEn: 'Play packages', href: '/choi-golf', description: '50 bóng, 100 bóng, thuê gậy, 1 vòng 9 hố' },
+      { label: 'Giới thiệu sân', labelEn: 'The course', href: '/choi-golf#gioi-thieu-san' },
     ],
   },
   {
-    title: 'Quyền lợi',
-    titleEn: 'Benefits',
+    title: 'Dịch vụ',
+    titleEn: 'Services',
     items: [
-      { label: 'Hội viên & Top-up', labelEn: 'Membership', href: '/membership', description: '4 hạng hội viên' },
-      { label: 'Voucher & Ưu đãi', labelEn: 'Vouchers', href: '/vouchers', description: 'Flash Sale, Off-peak, Gift' },
-      { label: 'Sự kiện & Giải đấu', labelEn: 'Events', href: '/events', description: 'Giải đấu, workshop, networking' },
+      { label: 'Học golf', labelEn: 'Lessons', href: '/hoc-golf', description: 'Học cùng huấn luyện viên' },
+      { label: 'Cà Phê Lotus', labelEn: 'Lotus Café', href: '/ca-phe', description: 'Cà phê Lavazza, nước ép, điểm tâm, Golf Bar' },
+      { label: 'Nhà hàng', labelEn: 'Restaurant', href: '/nha-hang', description: 'Thực đơn, đặt bàn, đặt tiệc' },
+      { label: 'Khuyến mãi', labelEn: 'Offers', href: '/khuyen-mai' },
     ],
   },
   {
-    title: 'Dịch vụ khác',
-    titleEn: 'More Services',
+    title: 'Thông tin',
+    titleEn: 'Info',
     items: [
-      { label: 'Golf doanh nghiệp', labelEn: 'Corporate golf', href: '/corporate' },
-      { label: 'Golf Tour', labelEn: 'Golf Tour', href: '/golf-tour' },
-      { label: 'F&B và Lounge', labelEn: 'Food & Lounge', href: '/food-and-lounge', description: 'Đặt món giao tận thảm tập' },
-      { label: 'Cổng đối tác', labelEn: 'Partner portal', href: '/partner' },
-    ],
-  },
-  {
-    title: 'Thư Viện',
-    titleEn: 'Library',
-    items: [{ label: 'Bài viết', labelEn: 'Articles', href: '/thu-vien', description: 'Kiến thức & câu chuyện golf' }],
-  },
-  {
-    title: 'Về Lotus',
-    titleEn: 'About Lotus',
-    items: [
-      { label: 'Câu chuyện thương hiệu', labelEn: 'Our story', href: '/about' },
-      { label: 'Liên hệ', labelEn: 'Contact', href: '/contact' },
+      { label: 'Liên hệ & chỉ đường', labelEn: 'Contact', href: '/contact' },
       { label: 'Câu hỏi thường gặp', labelEn: 'FAQ', href: '/faq' },
     ],
   },
@@ -238,21 +132,16 @@ export const DASHBOARD_NAV = [
 /** Sidebar khu quản trị. */
 export const ADMIN_NAV = [
   { label: 'Tổng quan', href: '/admin' as Route, icon: 'LayoutDashboard' },
-  { label: 'Booking', href: '/admin/bookings' as Route, icon: 'CalendarCheck' },
-  { label: 'Gói trải nghiệm', href: '/admin/experiences' as Route, icon: 'Sparkles' },
-  { label: 'Hội viên', href: '/admin/memberships' as Route, icon: 'Crown' },
-  { label: 'Voucher', href: '/admin/vouchers' as Route, icon: 'Ticket' },
-  { label: 'Sự kiện', href: '/admin/events' as Route, icon: 'Trophy' },
-  { label: 'Đăng ký SK', href: '/admin/event-registrations' as Route, icon: 'UserCheck' },
-  { label: 'Đơn F&B', href: '/admin/food-orders' as Route, icon: 'Utensils' },
-  { label: 'Huấn luyện viên', href: '/admin/coaches' as Route, icon: 'GraduationCap' },
+  { label: 'Yêu cầu đặt lịch', href: '/admin/booking-requests' as Route, icon: 'CalendarCheck' },
+  { label: 'Banner trang chủ', href: '/admin/banners' as Route, icon: 'Sparkles' },
+  { label: 'Dịch vụ & giá', href: '/admin/catalog' as Route, icon: 'ReceiptText' },
+  { label: 'Liên hệ', href: '/admin/registrations' as Route, icon: 'MessageCircle' },
   { label: 'Nội dung', href: '/admin/content' as Route, icon: 'BookOpen' },
-  { label: 'Thư Viện', href: '/admin/posts' as Route, icon: 'Newspaper' },
+  { label: 'Tin tức', href: '/admin/posts' as Route, icon: 'Newspaper' },
   { label: 'FAQ', href: '/admin/faq' as Route, icon: 'HelpCircle' },
-  { label: 'Đăng ký', href: '/admin/registrations' as Route, icon: 'ReceiptText' },
-  { label: 'Nạp ví', href: '/admin/topups' as Route, icon: 'Wallet' },
-  { label: 'Khách hàng', href: '/admin/customers' as Route, icon: 'UsersRound' },
   { label: 'Cấu hình', href: '/admin/settings' as Route, icon: 'Settings' },
+  // Tạm ẩn (bản tối giản): Booking cũ, Gói trải nghiệm, Hội viên, Voucher, Sự kiện,
+  // Đăng ký SK, Đơn F&B, Huấn luyện viên, Nạp ví, Khách hàng — trang vẫn còn ở /admin/*.
 ] as const;
 
 /** Sidebar Coach Portal. */
@@ -267,52 +156,33 @@ export const COACH_NAV = [
 /** Cấu trúc footer. */
 export const FOOTER_NAV: NavGroup[] = [
   {
-    title: 'Trải nghiệm',
-    titleEn: 'Experience',
+    title: 'Chơi golf',
+    titleEn: 'Play',
     items: [
-      { label: 'Gói trải nghiệm', labelEn: 'Packages', href: '/experience' },
-      { label: 'Bảng giá dịch vụ', labelEn: 'Pricing', href: '/bang-gia' },
-      { label: 'Đặt lịch', labelEn: 'Booking', href: '/booking' },
-      { label: 'F&B và Lounge', labelEn: 'Food & Lounge', href: '/food-and-lounge' },
-      { label: 'Sự kiện', labelEn: 'Events', href: '/events' },
+      { label: 'Gói bóng tập', labelEn: 'Range buckets', href: '/choi-golf' },
+      { label: 'Thuê gậy', labelEn: 'Club rental', href: '/choi-golf#thue-gay' },
+      { label: 'Ra sân 9 hố', labelEn: '9-hole round', href: '/choi-golf#ra-san-tee-dai' },
+      { label: 'Đặt lịch', labelEn: 'Book', href: '/dat-lich' },
     ],
   },
   {
-    title: 'Học viện',
-    titleEn: 'Academy',
+    title: 'Dịch vụ',
+    titleEn: 'Services',
     items: [
-      { label: 'Lotus Golf Academy', labelEn: 'Academy', href: '/academy' },
-      { label: 'Huấn luyện viên', labelEn: 'Coaches', href: '/coaches' },
+      { label: 'Học golf', labelEn: 'Lessons', href: '/hoc-golf' },
+      { label: 'Cà Phê Lotus', labelEn: 'Lotus Café', href: '/ca-phe' },
+      { label: 'Nhà hàng', labelEn: 'Restaurant', href: '/nha-hang' },
+      { label: 'Khuyến mãi', labelEn: 'Offers', href: '/khuyen-mai' },
     ],
   },
   {
-    title: 'Quyền lợi',
-    titleEn: 'Benefits',
+    title: 'Thông tin',
+    titleEn: 'Info',
     items: [
-      { label: 'Hội viên', labelEn: 'Membership', href: '/membership' },
-      { label: 'Voucher', labelEn: 'Vouchers', href: '/vouchers' },
-      { label: 'Dashboard', labelEn: 'Dashboard', href: '/dashboard' },
-    ],
-  },
-  {
-    title: 'Doanh nghiệp',
-    titleEn: 'Business',
-    items: [
-      { label: 'Golf doanh nghiệp', labelEn: 'Corporate golf', href: '/corporate' },
-      { label: 'Golf Tour', labelEn: 'Golf Tour', href: '/golf-tour' },
-      { label: 'Cổng đối tác', labelEn: 'Partner portal', href: '/partner' },
-    ],
-  },
-  {
-    title: 'Về Lotus',
-    titleEn: 'About',
-    items: [
-      { label: 'Câu chuyện', labelEn: 'Our story', href: '/about' },
+      { label: 'Về chúng tôi', labelEn: 'About', href: '/about' },
+      { label: 'Tin tức', labelEn: 'News', href: '/thu-vien' },
+      { label: 'Câu hỏi thường gặp', labelEn: 'FAQ', href: '/faq' },
       { label: 'Liên hệ', labelEn: 'Contact', href: '/contact' },
-      { label: 'FAQ', labelEn: 'FAQ', href: '/faq' },
-      { label: 'Chính sách hợp tác', labelEn: 'Partnership policy', href: '/chinh-sach-hop-tac' },
-      { label: 'Chính sách bảo mật', labelEn: 'Privacy', href: '/privacy' },
-      { label: 'Điều khoản sử dụng', labelEn: 'Terms', href: '/terms' },
     ],
   },
 ];

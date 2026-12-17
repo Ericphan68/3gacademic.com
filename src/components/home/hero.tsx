@@ -1,4 +1,4 @@
-import { ArrowRight, Clock, QrCode, Sparkles, TabletSmartphone } from 'lucide-react';
+import { ArrowRight, Clock, Flag, TabletSmartphone, Utensils } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -8,10 +8,10 @@ import { CONTACT } from '@/constants/site';
 import { getHomeContent } from '@/server/services/contentService';
 
 const QUICK_FACTS = [
+  { icon: Flag, label: 'Sân golf 9 hố' },
   { icon: Clock, label: `Mở cửa ${CONTACT.openHours}` },
-  { icon: TabletSmartphone, label: 'Đặt lịch online' },
-  { icon: QrCode, label: 'Check-in bằng QR' },
-  { icon: Sparkles, label: 'Hỗ trợ người mới' },
+  { icon: TabletSmartphone, label: 'Đặt lịch không cần tài khoản' },
+  { icon: Utensils, label: 'Nhà hàng ngay cạnh sân' },
 ];
 
 export async function Hero() {
@@ -67,14 +67,8 @@ export async function Hero() {
               </Link>
             </Button>
             <Button asChild variant="inverse-outline" size="xl">
-              <Link href="/membership">Khám phá hội viên</Link>
+              <Link href="/choi-golf">Xem bảng giá</Link>
             </Button>
-            <Link
-              href="/coaches"
-              className="ml-1 text-sm font-medium text-white/85 underline-offset-4 transition-colors hover:text-white hover:underline"
-            >
-              Tìm huấn luyện viên →
-            </Link>
           </div>
 
           <ul

@@ -2,7 +2,6 @@ import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import Link from 'next/link';
 
 import { Logo } from './logo';
-import { NewsletterForm } from './newsletter-form';
 import { SocialLinks } from './social-links';
 
 import { FOOTER_NAV } from '@/constants/navigation';
@@ -73,7 +72,7 @@ export async function Footer() {
           </div>
 
           {/* Các cột điều hướng */}
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          <div className="grid gap-8 sm:grid-cols-3">
             {FOOTER_NAV.map((group) => (
               <nav key={group.title} aria-label={group.title}>
                 <p className="mb-4 text-[11px] font-semibold tracking-widest text-[var(--color-champagne-300)] uppercase">
@@ -96,9 +95,6 @@ export async function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 border-t border-white/10 pt-10">
-          <NewsletterForm />
-        </div>
       </div>
 
       <div className="border-t border-white/10">
@@ -107,9 +103,6 @@ export async function Footer() {
             © {year} {SITE.legalName}. Bảo lưu mọi quyền.
           </p>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
-            <Link href="/chinh-sach-hop-tac" className="transition-colors hover:text-white">
-              Chính sách hợp tác
-            </Link>
             <Link href="/privacy" className="transition-colors hover:text-white">
               Bảo mật
             </Link>

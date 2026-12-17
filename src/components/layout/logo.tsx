@@ -28,34 +28,44 @@ export function LotusMark({ className }: { className?: string }) {
 
 export function Logo({
   inverse = false,
-  compact = false,
   className,
 }: {
   inverse?: boolean;
+  /** Giữ để tương thích chỗ gọi cũ — logo mới chỉ có chữ LOTUS GOLF. */
   compact?: boolean;
   className?: string;
 }) {
   return (
     <Link
       href="/"
-      aria-label="Lotus Golf Center — về trang chủ"
+      aria-label="Lotus Golf — về trang chủ"
       className={cn('group flex shrink-0 items-center gap-2.5', className)}
     >
+      {/* Khiên Lotus Golf: bản trắng trên nền tối, bản xanh trên nền sáng. */}
       <Image
-        src="/images/brand-mark.png"
-        alt="Lotus Golf Center"
-        width={96}
-        height={96}
+        src={inverse ? '/images/logo-mark-white.png' : '/images/logo-mark-green.png'}
+        alt=""
+        width={260}
+        height={256}
         priority
-        className="size-9 rounded-[var(--radius-md)] object-cover md:size-10"
+        className={cn('h-10 w-auto md:h-11', !inverse && 'dark:hidden')}
       />
-      <span className="flex items-baseline gap-1.5 font-[family-name:var(--font-display)] text-[17px] font-semibold tracking-tight whitespace-nowrap">
-        <span className={cn(inverse ? 'text-white' : 'text-[var(--color-foreground)]')}>LOTUS GOLF</span>
-        {!compact ? (
-          <span className={cn(inverse ? 'text-[var(--color-champagne-300)]' : 'text-[var(--color-accent)]')}>
-            CENTER
-          </span>
-        ) : null}
+      {!inverse ? (
+        <Image
+          src="/images/logo-mark-white.png"
+          alt=""
+          width={260}
+          height={256}
+          className="hidden h-10 w-auto md:h-11 dark:block"
+        />
+      ) : null}
+      <span
+        className={cn(
+          'font-[family-name:var(--font-display)] text-[19px] font-semibold tracking-[0.08em] whitespace-nowrap',
+          inverse ? 'text-white' : 'text-[var(--color-foreground)]',
+        )}
+      >
+        LOTUS GOLF
       </span>
     </Link>
   );

@@ -7,6 +7,18 @@ import { SmartAssistant } from './smart-assistant';
 import { IntroExperience } from '@/features/intro/intro-experience';
 import { getHomeContent } from '@/server/services/contentService';
 
+/**
+ * Cổng chào khi mở website (video giới thiệu → form → chào mừng).
+ * TẠM ẨN — đổi thành `true` để bật lại.
+ */
+const SHOW_INTRO: boolean = false;
+
+/**
+ * Tìm kiếm toàn site và Smart Assistant đang trỏ tới nội dung cũ (hội viên,
+ * voucher, HLV...). TẠM ẨN trong bản tối giản — đổi thành `true` để bật lại.
+ */
+const SHOW_SEARCH_AND_ASSISTANT: boolean = false;
+
 /** Khung layout dùng cho toàn bộ trang public. */
 export async function SiteShell({ children }: { children: React.ReactNode }) {
   const { announcement } = await getHomeContent();
@@ -29,9 +41,9 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       <Footer />
-      <SearchDialog />
-      <SmartAssistant />
-      <IntroExperience />
+      {SHOW_SEARCH_AND_ASSISTANT && <SearchDialog />}
+      {SHOW_SEARCH_AND_ASSISTANT && <SmartAssistant />}
+      {SHOW_INTRO && <IntroExperience />}
     </>
   );
 }

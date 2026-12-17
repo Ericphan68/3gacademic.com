@@ -48,6 +48,8 @@ export interface AdminLeadRow {
 export async function listLeads(limit = 300): Promise<AdminLeadRow[]> {
   try {
     const rows = await prisma.lead.findMany({
+      // Yêu cầu đặt lịch có trang riêng (/admin/booking-requests).
+      where: { type: { not: 'dat-lich' } },
       orderBy: { createdAt: 'desc' },
       take: limit,
       select: {

@@ -22,7 +22,7 @@ export const SITE = {
   taglineEn: 'Smart Golf. Heartfelt Service. Lasting Connections.',
   heroHeadline: 'A New Standard of Golf Experience',
   description:
-    'Trải nghiệm golf, học tập, kết nối và thư giãn trong một không gian được vận hành bằng công nghệ và phục vụ bằng sự tận tâm.',
+    'Sân golf 9 hố, sân tập bóng, học golf cùng huấn luyện viên và nhà hàng ngay cạnh sân. Đặt lịch online, thanh toán tại quầy.',
   url: SITE_URL,
   locale: 'vi_VN',
   ogImage: '/images/og-default.jpg',

@@ -1,6 +1,6 @@
 'use client';
 
-import { LayoutDashboard, LogOut, Moon, Search, Sun } from 'lucide-react';
+import { CalendarCheck, Moon, Sun } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -13,11 +13,10 @@ import { useHydrated } from '@/hooks/useHydrated';
 import { useLocale } from '@/hooks/useLocale';
 import { useScrolled } from '@/hooks/useScrollPosition';
 import { cn } from '@/lib/utils';
-import { useAuthStore } from '@/store/useAuthStore';
 import { useUiStore } from '@/store/useUiStore';
 
 /** Các trang có hero tối toàn màn hình — header khởi đầu ở dạng trong suốt. */
-const TRANSPARENT_ROUTES = ['/'];
+const TRANSPARENT_ROUTES: string[] = []; // trang chủ giờ là banner trượt, header luôn nền đặc
 
 export function Header() {
   const pathname = usePathname();
@@ -25,9 +24,6 @@ export function Header() {
   const hydrated = useHydrated();
   const { locale, toggleLocale } = useLocale();
 
-  const user = useAuthStore((state) => state.user);
-  const logout = useAuthStore((state) => state.logout);
-  const setSearchOpen = useUiStore((state) => state.setSearchOpen);
   const theme = useUiStore((state) => state.theme);
   const toggleTheme = useUiStore((state) => state.toggleTheme);
 
@@ -72,16 +68,6 @@ export function Header() {
           <Button
             variant="ghost"
             size="icon-sm"
-            aria-label="Tìm kiếm"
-            onClick={() => setSearchOpen(true)}
-            className={cn(inverse && 'text-white hover:bg-white/10')}
-          >
-            <Search aria-hidden />
-          </Button>
-
-          <Button
-            variant="ghost"
-            size="icon-sm"
             aria-label={theme === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
             onClick={toggleTheme}
             className={cn('hidden sm:inline-flex', inverse && 'text-white hover:bg-white/10')}
@@ -89,39 +75,13 @@ export function Header() {
             {hydrated && theme === 'dark' ? <Sun aria-hidden /> : <Moon aria-hidden />}
           </Button>
 
-          {hydrated && user ? (
-            <div className="hidden items-center gap-1.5 md:flex">
-              <Button
-                asChild
-                variant={inverse ? 'inverse-outline' : 'outline'}
-                size="sm"
-                className="gap-2"
-              >
-                <Link href={user.role === 'coach' ? '/coach-portal' : '/dashboard'}>
-                  <LayoutDashboard aria-hidden />
-                  <span className="max-w-24 truncate">{user.fullName.split(' ').slice(-1)[0]}</span>
-                </Link>
-              </Button>
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                aria-label="Đăng xuất"
-                onClick={() => logout()}
-                className={cn(inverse && 'text-white hover:bg-white/10')}
-              >
-                <LogOut aria-hidden />
-              </Button>
-            </div>
-          ) : (
-            <div className="hidden items-center gap-2 md:flex">
-              <Button asChild variant={inverse ? 'inverse-outline' : 'outline'} size="sm">
-                <Link href="/login">Đăng nhập</Link>
-              </Button>
-              <Button asChild variant="accent" size="sm">
-                <Link href="/register">Đăng ký</Link>
-              </Button>
-            </div>
-          )}
+          {/* Bản tối giản: không có tài khoản khách — chỉ một nút đặt lịch nổi bật. */}
+          <Button asChild variant={inverse ? 'gold' : 'accent'} size="sm" className="ml-1">
+            <Link href="/dat-lich">
+              <CalendarCheck aria-hidden className="hidden sm:block" />
+              Đặt lịch
+            </Link>
+          </Button>
 
           <MobileNav inverse={inverse} />
         </div>

@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowRight, LayoutDashboard, LogIn, LogOut, Menu, Phone } from 'lucide-react';
+import { ArrowRight, Menu, Phone } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
@@ -11,16 +11,11 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/components/ui/overlays';
 import { MOBILE_NAV_GROUPS } from '@/constants/navigation';
 import { CONTACT } from '@/constants/site';
-import { useHydrated } from '@/hooks/useHydrated';
 import { cn } from '@/lib/utils';
-import { useAuthStore } from '@/store/useAuthStore';
 
 export function MobileNav({ inverse }: { inverse: boolean }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const hydrated = useHydrated();
-  const user = useAuthStore((state) => state.user);
-  const logout = useAuthStore((state) => state.logout);
 
   // Đóng drawer khi điều hướng sang route khác — điều chỉnh state ngay trong
   // lúc render thay vì dùng effect, tránh một vòng render thừa.
@@ -49,12 +44,12 @@ export function MobileNav({ inverse }: { inverse: boolean }) {
         </div>
         <SheetTitle className="sr-only">Menu điều hướng</SheetTitle>
         <SheetDescription className="sr-only">
-          Các nhóm chức năng chính của Lotus Golf Center.
+          Các mục chính của Lotus Golf.
         </SheetDescription>
 
         <div className="border-b border-[var(--color-border)] p-5">
           <Button asChild variant="accent" size="lg" block>
-            <Link href="/booking">
+            <Link href="/dat-lich">
               Đặt lịch ngay
               <ArrowRight aria-hidden />
             </Link>
@@ -98,33 +93,6 @@ export function MobileNav({ inverse }: { inverse: boolean }) {
         </nav>
 
         <div className="space-y-3 border-t border-[var(--color-border)] p-5">
-          {hydrated && user ? (
-            <>
-              <Button asChild variant="outline" block>
-                <Link href={user.role === 'coach' ? '/coach-portal' : '/dashboard'}>
-                  <LayoutDashboard aria-hidden />
-                  {user.role === 'coach' ? 'Coach Portal' : 'Tài khoản của tôi'}
-                </Link>
-              </Button>
-              <Button variant="ghost" block onClick={() => logout()}>
-                <LogOut aria-hidden />
-                Đăng xuất
-              </Button>
-            </>
-          ) : (
-            <div className="grid grid-cols-2 gap-3">
-              <Button asChild variant="outline" block>
-                <Link href="/login">
-                  <LogIn aria-hidden />
-                  Đăng nhập
-                </Link>
-              </Button>
-              <Button asChild variant="accent" block>
-                <Link href="/register">Đăng ký</Link>
-              </Button>
-            </div>
-          )}
-
           <a
             href={`tel:${CONTACT.hotline.replace(/\s/g, '')}`}
             className="flex items-center justify-center gap-2 py-2 text-sm text-[var(--color-muted)] transition-colors hover:text-[var(--color-accent)]"

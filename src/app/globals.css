@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* `dark:` theo nút chuyển giao diện (data-theme trên <html>), không theo hệ điều hành. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
 /* ============================================================
    LOTUS GOLF CENTER — DESIGN SYSTEM
    Navy đậm · Xanh lá golf · Trắng ngà · Vàng champagne · Xám đá
@@ -233,19 +236,20 @@
     }
   }
 
+  /* Khoảng cách giữa các phần — gọn, kiểu trang bán hàng (trước: 4 / 5.5 / 7rem) */
   .section-y {
-    padding-block: 4rem;
+    padding-block: 2.5rem;
   }
 
   @media (min-width: 768px) {
     .section-y {
-      padding-block: 5.5rem;
+      padding-block: 3rem;
     }
   }
 
   @media (min-width: 1280px) {
     .section-y {
-      padding-block: 7rem;
+      padding-block: 3.5rem;
     }
   }
 

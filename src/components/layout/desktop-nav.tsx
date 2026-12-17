@@ -62,7 +62,7 @@ export function DesktopNav({ inverse, locale }: { inverse: boolean; locale: Loca
     <nav
       ref={navRef}
       aria-label="Điều hướng chính"
-      className="ml-4 hidden min-w-0 flex-1 xl:block"
+      className="ml-2 hidden min-w-0 flex-1 xl:block"
     >
       <ul className="flex items-center gap-0.5">
         {MAIN_NAV.map((entry, index) => {
@@ -83,8 +83,8 @@ export function DesktopNav({ inverse, locale }: { inverse: boolean; locale: Loca
                   href={entry.href}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'relative rounded-[var(--radius-sm)] py-2 pl-2.5 text-[13px] font-medium whitespace-nowrap transition-colors',
-                    hasChildren ? 'pr-1' : 'pr-2.5',
+                    'relative rounded-[var(--radius-sm)] py-2 pl-2 text-[15px] font-medium capitalize whitespace-nowrap transition-colors',
+                    hasChildren ? 'pr-1' : 'pr-2',
                     inverse
                       ? 'text-white/85 hover:text-white'
                       : active
@@ -96,7 +96,7 @@ export function DesktopNav({ inverse, locale }: { inverse: boolean; locale: Loca
                   {active ? (
                     <span
                       className={cn(
-                        'absolute inset-x-2.5 -bottom-0.5 h-0.5 rounded-full',
+                        'absolute inset-x-2 -bottom-0.5 h-0.5 rounded-full',
                         inverse ? 'bg-[var(--color-champagne-300)]' : 'bg-[var(--color-accent)]',
                       )}
                       aria-hidden

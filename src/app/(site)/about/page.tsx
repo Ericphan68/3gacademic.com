@@ -279,7 +279,7 @@ export default function AboutPage() {
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button asChild variant="gold" size="lg">
-              <Link href="/booking">
+              <Link href="/dat-lich">
                 Đặt lịch trải nghiệm
                 <ArrowRight aria-hidden />
               </Link>

@@ -10,8 +10,8 @@ export default async function AdminRegistrationsPage() {
   return (
     <div>
       <PortalHeader
-        title="Đăng ký & yêu cầu"
-        description="Yêu cầu gửi từ form Liên hệ, Doanh nghiệp, Tour đoàn và Đại lý trên website."
+        title="Liên hệ"
+        description="Tin nhắn gửi từ form Liên hệ trên website. Yêu cầu đặt lịch nằm ở mục Yêu cầu đặt lịch."
       />
       <LeadsTable leads={leads} />
     </div>
