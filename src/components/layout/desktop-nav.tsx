@@ -6,8 +6,8 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
 import { MAIN_NAV, type MainNavEntry } from '@/constants/navigation';
+import { isTranslatedPath, localePath, navText, type SiteLang } from '@/lib/i18n/site';
 import { cn } from '@/lib/utils';
-import type { Locale } from '@/lib/i18n/dictionaries';
 
 /**
  * Menu ngang có dropdown cho các mục con.
@@ -15,7 +15,15 @@ import type { Locale } from '@/lib/i18n/dictionaries';
  * Điều hướng bằng bàn phím: Tab để chuyển mục, Enter/Space hoặc mũi tên xuống
  * để mở dropdown, Escape để đóng. Dropdown cũng mở khi rê chuột.
  */
-export function DesktopNav({ inverse, locale }: { inverse: boolean; locale: Locale }) {
+export function DesktopNav({
+  inverse,
+  lang,
+  path,
+}: {
+  inverse: boolean;
+  lang: SiteLang;
+  path: string;
+}) {
   const pathname = usePathname();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const closeTimer = useRef<number | null>(null);
@@ -44,8 +52,8 @@ export function DesktopNav({ inverse, locale }: { inverse: boolean; locale: Loca
   }, []);
 
   const isActive = (entry: MainNavEntry) => {
-    if (pathname === entry.href) return true;
-    return entry.children?.some((child) => pathname.startsWith(child.href)) ?? false;
+    if (path === entry.href) return true;
+    return entry.children?.some((child) => path.startsWith(child.href)) ?? false;
   };
 
   const openNow = (index: number) => {
@@ -61,15 +69,20 @@ export function DesktopNav({ inverse, locale }: { inverse: boolean; locale: Loca
   return (
     <nav
       ref={navRef}
-      aria-label="Điều hướng chính"
+      aria-label={{ vi: 'Điều hướng chính', en: 'Main navigation', ko: '주요 메뉴' }[lang]}
       className="ml-2 hidden min-w-0 flex-1 xl:block"
     >
       <ul className="flex items-center gap-0.5">
         {MAIN_NAV.map((entry, index) => {
           const active = isActive(entry);
           const open = openIndex === index;
-          const hasChildren = Boolean(entry.children?.length);
-          const label = locale === 'vi' ? entry.label : entry.labelEn;
+          // Bản EN/KO chỉ hiện mục con đã có bản dịch (tin tức, FAQ… chỉ có tiếng Việt).
+          const children =
+            lang === 'vi'
+              ? entry.children
+              : entry.children?.filter((c) => isTranslatedPath(c.href));
+          const hasChildren = Boolean(children?.length);
+          const label = navText(lang, entry);
 
           return (
             <li
@@ -80,10 +93,10 @@ export function DesktopNav({ inverse, locale }: { inverse: boolean; locale: Loca
             >
               <div className="flex items-center">
                 <Link
-                  href={entry.href}
+                  href={localePath(lang, entry.href)}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'relative rounded-[var(--radius-sm)] py-2 pl-2 text-[15px] font-medium capitalize whitespace-nowrap transition-colors',
+                    'relative rounded-[var(--radius-sm)] py-2 pl-2 text-[15px] font-medium whitespace-nowrap capitalize transition-colors',
                     hasChildren ? 'pr-1' : 'pr-2',
                     inverse
                       ? 'text-white/85 hover:text-white'
@@ -107,7 +120,7 @@ export function DesktopNav({ inverse, locale }: { inverse: boolean; locale: Loca
                 {hasChildren ? (
                   <button
                     type="button"
-                    aria-label={`${open ? 'Đóng' : 'Mở'} menu con của ${label}`}
+                    aria-label={`${label}: ${{ vi: 'menu con', en: 'submenu', ko: '하위 메뉴' }[lang]}`}
                     aria-expanded={open}
                     onClick={() => setOpenIndex(open ? null : index)}
                     onKeyDown={(event) => {
@@ -118,11 +131,16 @@ export function DesktopNav({ inverse, locale }: { inverse: boolean; locale: Loca
                     }}
                     className={cn(
                       'flex cursor-pointer items-center rounded-[var(--radius-sm)] py-2 pr-1.5 pl-0.5 transition-colors',
-                      inverse ? 'text-white/70 hover:text-white' : 'text-[var(--color-muted)] hover:text-[var(--color-accent)]',
+                      inverse
+                        ? 'text-white/70 hover:text-white'
+                        : 'text-[var(--color-muted)] hover:text-[var(--color-accent)]',
                     )}
                   >
                     <ChevronDown
-                      className={cn('size-3.5 transition-transform duration-200', open && 'rotate-180')}
+                      className={cn(
+                        'size-3.5 transition-transform duration-200',
+                        open && 'rotate-180',
+                      )}
                       aria-hidden
                     />
                   </button>
@@ -137,12 +155,12 @@ export function DesktopNav({ inverse, locale }: { inverse: boolean; locale: Loca
                   onMouseLeave={closeSoon}
                 >
                   <ul className="w-[19rem] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] p-2 shadow-[var(--shadow-lift)]">
-                    {entry.children?.map((child) => {
-                      const childActive = pathname === child.href;
+                    {children?.map((child) => {
+                      const childActive = path === child.href;
                       return (
                         <li key={child.href}>
                           <Link
-                            href={child.href}
+                            href={localePath(lang, child.href)}
                             aria-current={childActive ? 'page' : undefined}
                             onClick={() => setOpenIndex(null)}
                             className={cn(
@@ -153,9 +171,10 @@ export function DesktopNav({ inverse, locale }: { inverse: boolean; locale: Loca
                             )}
                           >
                             <span className="block text-sm font-medium">
-                              {locale === 'vi' ? child.label : child.labelEn}
+                              {navText(lang, child)}
                             </span>
-                            {child.description ? (
+                            {/* Mô tả chỉ có tiếng Việt */}
+                            {child.description && lang === 'vi' ? (
                               <span className="mt-0.5 block text-xs leading-relaxed text-[var(--color-muted)]">
                                 {child.description}
                               </span>

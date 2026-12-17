@@ -1,9 +1,14 @@
 import type { MetadataRoute } from 'next';
 
 import { SITE } from '@/constants/site';
+import { isTranslatedPath, localePath, PREFIXED_LANGS } from '@/lib/i18n/site';
 
 /** Bản tối giản: chỉ liệt kê các trang đang hiển thị (trang cũ đã ẩn — xem next.config.ts). */
-const STATIC_ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
+const STATIC_ROUTES: {
+  path: string;
+  priority: number;
+  changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'];
+}[] = [
   { path: '/', priority: 1, changeFrequency: 'weekly' },
   { path: '/choi-golf', priority: 0.95, changeFrequency: 'weekly' },
   { path: '/dat-lich', priority: 0.9, changeFrequency: 'weekly' },
@@ -19,12 +24,28 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: Metadata
   { path: '/terms', priority: 0.3, changeFrequency: 'yearly' },
 ];
 
+const abs = (path: string) => `${SITE.url}${path === '/' ? '' : path}`;
+
+/** Trang có bản dịch: thêm /en/…, /ko/… và khai báo hreflang cho cả ba bản. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
-  return STATIC_ROUTES.map((route) => ({
-    url: `${SITE.url}${route.path === '/' ? '' : route.path}`,
-    lastModified,
-    changeFrequency: route.changeFrequency,
-    priority: route.priority,
-  }));
+  return STATIC_ROUTES.flatMap((route) => {
+    const base = { lastModified, changeFrequency: route.changeFrequency, priority: route.priority };
+    if (!isTranslatedPath(route.path)) return [{ url: abs(route.path), ...base }];
+    const alternates = {
+      languages: {
+        vi: abs(route.path),
+        ...Object.fromEntries(
+          PREFIXED_LANGS.map((lang) => [lang, abs(localePath(lang, route.path))]),
+        ),
+      },
+    };
+    return [route.path, ...PREFIXED_LANGS.map((lang) => localePath(lang, route.path))].map(
+      (path) => ({
+        url: abs(path),
+        ...base,
+        alternates,
+      }),
+    );
+  });
 }

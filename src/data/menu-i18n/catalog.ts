@@ -1,0 +1,200 @@
+import type { PhraseMap } from './types';
+
+/**
+ * Bản dịch các gói dịch vụ, khuyến mãi, thuê gậy, banner trang chủ, nhóm món và
+ * đơn vị trong thực đơn. Khoá = câu tiếng Việt nguyên văn (mặc định trong code).
+ * Nếu Admin sửa nội dung, câu mới chưa có bản dịch sẽ hiện tiếng Việt.
+ */
+export const CATALOG_PHRASES: PhraseMap = {
+  // ---- Gói chơi golf
+  'Gói 50 bóng tập': { en: '50-Ball Practice Bucket', ko: '연습볼 50개 패키지' },
+  'Khởi động nhanh ở sân tập — phù hợp người mới hoặc tập ngắn trong giờ nghỉ.': {
+    en: 'A quick warm-up at the driving range — ideal for beginners or a short session on your break.',
+    ko: '드라이빙 레인지에서 가볍게 몸풀기 — 초보자나 짧은 휴식 시간 연습에 적합합니다.',
+  },
+  'Gói 100 bóng tập': { en: '100-Ball Practice Bucket', ko: '연습볼 100개 패키지' },
+  'Tặng 01 lon bia hoặc 01 chai nước suối / cà phê / bánh giò / phần Fast Food.': {
+    en: 'Includes 1 can of beer, or 1 bottle of water / a coffee / a rice dumpling / a fast-food snack.',
+    ko: '맥주 1캔 또는 생수 1병 / 커피 / 반조(찹쌀만두) / 패스트푸드 1인분 제공.',
+  },
+  'Ra sân 9 hố · Tee dài': { en: '9-Hole Round · Long Tee', ko: '9홀 라운드 · 롱 티' },
+  'Chơi trọn một vòng 9 hố từ tee dài. Thêm vòng 9 hố: 150.000đ.': {
+    en: 'A full 9-hole round from the long tees. Extra 9 holes: 150,000đ.',
+    ko: '롱 티에서 9홀 한 라운드. 9홀 추가: 150,000동.',
+  },
+  'Ra sân 9 hố · Tee ngắn (người mới)': {
+    en: '9-Hole Round · Short Tee (Beginners)',
+    ko: '9홀 라운드 · 숏 티 (초보자)',
+  },
+  'Một vòng 9 hố từ tee ngắn — nhẹ nhàng cho người mới. Thêm vòng 9 hố: 50.000đ.': {
+    en: 'A 9-hole round from the short tees — easy-going for beginners. Extra 9 holes: 50,000đ.',
+    ko: '숏 티에서 9홀 한 라운드 — 초보자도 부담 없이. 9홀 추가: 50,000동.',
+  },
+
+  // ---- Gói học golf
+  'Học & trải nghiệm cùng HLV': {
+    en: 'Learn & Play with a Coach',
+    ko: '코치와 함께하는 체험 레슨',
+  },
+  'HLV trưởng hướng dẫn theo nhóm từ cầm gậy, swing đến chơi thử mini golf. Có suất ăn nhẹ.': {
+    en: 'Our head coach guides your group from grip and swing to a round of mini golf. Light snack included.',
+    ko: '헤드 코치가 그립과 스윙부터 미니 골프 체험까지 그룹으로 지도합니다. 간식 포함.',
+  },
+  'Học và chơi (SGI & MSC)': { en: 'Learn & Play (SGI & MSC)', ko: '레슨 & 플레이 (SGI & MSC)' },
+  'Học kỹ thuật rồi ra sân thi đấu ngay. Ưu tiên giờ thấp điểm 17:00 – 22:00.': {
+    en: 'Learn the technique, then head straight out to play. Best in off-peak hours, 17:00 – 22:00.',
+    ko: '기술을 배운 뒤 바로 코스에서 플레이. 비피크 시간대 17:00 – 22:00 우선.',
+  },
+  'Khoá cơ bản cho người mới': { en: 'Beginner Fundamentals Course', ko: '초보자 기본 과정' },
+  'Từ cách cầm gậy, tư thế đứng bóng đến cú swing hoàn chỉnh. Số buổi theo tiến độ của bạn.': {
+    en: 'From grip and stance to a complete swing. The number of sessions follows your progress.',
+    ko: '그립과 어드레스 자세부터 완성된 스윙까지. 레슨 횟수는 진도에 맞춰 조정됩니다.',
+  },
+  'Học nhóm 2 – 4 người': { en: 'Group Lessons (2 – 4 People)', ko: '그룹 레슨 (2 – 4명)' },
+  'Học cùng bạn bè, gia đình hoặc đồng nghiệp — vui hơn và tiết kiệm hơn học riêng.': {
+    en: 'Learn with friends, family or colleagues — more fun and better value than private lessons.',
+    ko: '친구, 가족, 동료와 함께 — 개인 레슨보다 즐겁고 경제적입니다.',
+  },
+  'Golf cho trẻ em': { en: 'Junior Golf', ko: '주니어 골프' },
+  'Lớp vui nhộn cho các bé, rèn sự tập trung, kiên nhẫn và vận động ngoài trời.': {
+    en: 'Fun classes for kids that build focus, patience and an active outdoor life.',
+    ko: '아이들을 위한 즐거운 수업 — 집중력, 인내심, 야외 활동을 길러줍니다.',
+  },
+  'Kèm ra sân 9 hố': { en: 'On-Course Coaching (9 Holes)', ko: '9홀 필드 레슨' },
+  'Huấn luyện viên đi cùng bạn một vòng 9 hố, hướng dẫn luật chơi, cách tính điểm và chiến thuật.':
+    {
+      en: 'A coach plays 9 holes with you, explaining the rules, scoring and course strategy.',
+      ko: '코치가 9홀을 함께 돌며 규칙, 스코어 계산법, 코스 전략을 알려드립니다.',
+    },
+  'Kèm riêng 1 kèm 1': { en: 'Private 1-on-1 Coaching', ko: '1:1 개인 레슨' },
+  'Lộ trình riêng theo trình độ và mục tiêu của bạn. Lotus sẽ gọi tư vấn và báo giá.': {
+    en: 'A personal plan for your level and goals. Lotus will call you with advice and a quote.',
+    ko: '실력과 목표에 맞춘 개인 맞춤 과정. Lotus에서 전화로 상담 및 견적을 안내해 드립니다.',
+  },
+
+  // ---- Thuê gậy
+  'Bộ gậy đầy đủ cho một người, nhân viên chọn theo chiều cao và tay thuận.': {
+    en: 'A full set of clubs for one player, chosen by our staff to suit your height and handedness.',
+    ko: '1인용 풀세트 클럽 — 키와 주로 쓰는 손에 맞춰 직원이 골라 드립니다.',
+  },
+
+  // ---- Đơn vị, thời lượng
+  người: { en: 'person', ko: '인' },
+  'người / vòng': { en: 'person / round', ko: '인 / 라운드' },
+  vòng: { en: 'round', ko: '라운드' },
+  khoá: { en: 'course', ko: '과정' },
+  nhóm: { en: 'group', ko: '그룹' },
+  buổi: { en: 'session', ko: '회' },
+  bộ: { en: 'set', ko: '세트' },
+  '2 – 2,5 giờ': { en: '2 – 2.5 hours', ko: '2 – 2.5시간' },
+  '4 giờ': { en: '4 hours', ko: '4시간' },
+  '5 giờ': { en: '5 hours', ko: '5시간' },
+
+  // ---- Khuyến mãi
+  'Giờ vàng buổi sáng': { en: 'Morning Golden Hours', ko: '아침 골든타임' },
+  'Giảm 20% gói bóng tập khi đến trước 09:00.': {
+    en: '20% off practice buckets when you arrive before 09:00.',
+    ko: '09:00 이전 방문 시 연습볼 패키지 20% 할인.',
+  },
+  'Thứ 2 – Thứ 6, 06:00 – 09:00': { en: 'Mon – Fri, 06:00 – 09:00', ko: '월 – 금, 06:00 – 09:00' },
+  'Đi nhóm 4 người': { en: 'Groups of Four', ko: '4인 그룹 혜택' },
+  'Nhóm từ 4 người ra sân 9 hố được tặng 1 lượt thuê gậy.': {
+    en: 'Groups of 4 or more playing 9 holes get one free club rental.',
+    ko: '4인 이상 그룹이 9홀 라운드 시 클럽 대여 1회 무료.',
+  },
+  'Áp dụng mọi ngày': { en: 'Every day', ko: '매일 적용' },
+
+  // ---- Banner trang chủ
+  'Sân golf 9 hố giữa thành phố': {
+    en: 'A 9-hole golf course in the city',
+    ko: '도심 속 9홀 골프 코스',
+  },
+  'Tập bóng, ra sân, học golf — đặt lịch trong một phút, thanh toán tại quầy.': {
+    en: 'Practise, play or take lessons — book in a minute, pay at the counter.',
+    ko: '연습, 라운드, 레슨 — 1분 만에 예약하고 현장에서 결제하세요.',
+  },
+  'Đặt lịch ngay': { en: 'Book now', ko: '지금 예약' },
+  'Học golf từ con số 0': { en: 'Learn golf from scratch', ko: '처음부터 배우는 골프' },
+  'Huấn luyện viên hướng dẫn từ cách cầm gậy đến khi bạn tự tin ra sân.': {
+    en: 'Our coaches take you from your first grip to playing the course with confidence.',
+    ko: '그립 잡는 법부터 자신 있게 필드에 나갈 때까지 코치가 함께합니다.',
+  },
+  'Xem gói học': { en: 'See lessons', ko: '레슨 보기' },
+  'Không cần mang gậy': { en: 'No clubs? No problem', ko: '클럽이 없어도 괜찮아요' },
+  'Thuê bộ gậy đầy đủ ngay tại sân — chỉ cần đến và chơi.': {
+    en: 'Rent a full set right here — just turn up and play.',
+    ko: '현장에서 풀세트 클럽 대여 — 오셔서 바로 플레이하세요.',
+  },
+  'Nhà hàng ngay cạnh sân': { en: 'A restaurant right by the course', ko: '코스 바로 옆 레스토랑' },
+  'Bữa trưa sau vòng golf, tiệc sinh nhật, liên hoan công ty.': {
+    en: 'Lunch after your round, birthday parties and company celebrations.',
+    ko: '라운드 후 점심, 생일 파티, 회사 회식까지.',
+  },
+  'Ưu đãi đang áp dụng': { en: 'Current offers', ko: '진행 중인 혜택' },
+  'Xem các chương trình khuyến mãi mới nhất của Lotus Golf.': {
+    en: 'See the latest promotions at Lotus Golf.',
+    ko: 'Lotus Golf의 최신 프로모션을 확인하세요.',
+  },
+  'Xem bảng giá': { en: 'See prices', ko: '가격 보기' },
+  'Đặt bàn': { en: 'Book a table', ko: '테이블 예약' },
+  'Xem khuyến mãi': { en: 'See offers', ko: '프로모션 보기' },
+  'Xem ưu đãi': { en: 'See offers', ko: '혜택 보기' },
+  'Thuê gậy': { en: 'Club rental', ko: '클럽 대여' },
+  'Xem thực đơn': { en: 'See the menu', ko: '메뉴 보기' },
+  'Khuyến mãi': { en: 'Offers', ko: '프로모션' },
+  'Ưu đãi tháng này': { en: "This month's offers", ko: '이달의 혜택' },
+  'Học golf': { en: 'Golf lessons', ko: '골프 레슨' },
+  'Lớp cho người mới bắt đầu': { en: 'Classes for beginners', ko: '초보자 클래스' },
+  'Nhà hàng': { en: 'Restaurant', ko: '레스토랑' },
+  'Đặt tiệc & sự kiện': { en: 'Parties & events', ko: '파티 & 이벤트 예약' },
+  'Tin tức': { en: 'News', ko: '뉴스' },
+  'Tin mới từ Lotus Golf': { en: 'Latest from Lotus Golf', ko: 'Lotus Golf 소식' },
+
+  // ---- Nhà hàng: giới thiệu, nhóm món
+  'Lánh xa phố thị ồn ào, chạm vào làn gió mát lành giữa Vườn Ẩm Thực Cánh Đồng Sen. Tại Lotus Restaurant, mỗi món ngon là sự giao hòa giữa nguyên liệu tươi sống tuyển chọn mỗi sớm mai và bàn tay chế biến tinh hoa của đội ngũ đầu bếp tâm huyết — sang trọng nhưng vẫn gần gũi, thân tình ở từng mức giá.':
+    {
+      en: 'Leave the busy city behind and feel the fresh breeze of our Lotus Field Culinary Garden. At Lotus Restaurant, every dish brings together fresh ingredients chosen each morning and the skilled hands of our passionate chefs — refined yet warm and welcoming at every price point.',
+      ko: '도시의 소음을 벗어나 연꽃 들판 정원의 시원한 바람을 느껴보세요. Lotus Restaurant의 모든 요리는 매일 아침 엄선한 신선한 식재료와 열정 넘치는 셰프들의 솜씨가 어우러진 결과입니다 — 고급스럽지만 어느 가격대에서나 편안하고 정겹습니다.',
+    },
+  'Món đặc biệt': { en: 'Signature Dishes', ko: '시그니처 요리' },
+  'Khai vị & gỏi': { en: 'Starters & Salads', ko: '전채 & 샐러드' },
+  'Món lai rai': { en: 'Bar Bites', ko: '안주 요리' },
+  'Món đồng quê': { en: 'Countryside Dishes', ko: '베트남 시골 요리' },
+  'Món gà': { en: 'Chicken', ko: '닭 요리' },
+  'Món bò': { en: 'Beef', ko: '소고기 요리' },
+  'Món heo': { en: 'Pork', ko: '돼지고기 요리' },
+  'Hải sản': { en: 'Seafood', ko: '해산물' },
+  'Đặc sản (đặt trước)': { en: 'Specialties (Pre-Order)', ko: '특선 요리 (사전 주문)' },
+  'Cơm – canh – cháo – mì': { en: 'Rice, Soups, Porridge & Noodles', ko: '밥 · 국 · 죽 · 면' },
+  'Ăn trưa & takeaway': { en: 'Lunch & Takeaway', ko: '점심 & 테이크아웃' },
+  'Nước ép & sinh tố': { en: 'Juices & Smoothies', ko: '주스 & 스무디' },
+  'Nước suối & nước ngọt': { en: 'Water & Soft Drinks', ko: '생수 & 음료' },
+  Bia: { en: 'Beer', ko: '맥주' },
+  'Cà phê': { en: 'Coffee', ko: '커피' },
+
+  // ---- Đơn vị món
+  '1 lạng': { en: '100 g', ko: '100g' },
+  '12 cuốn': { en: '12 rolls', ko: '12줄' },
+  Chai: { en: 'Bottle', ko: '병' },
+  'Chai / Lon': { en: 'Bottle / Can', ko: '병 / 캔' },
+  Chén: { en: 'Bowl', ko: '공기' },
+  'Chén / Thố': { en: 'Bowl / Pot', ko: '공기 / 뚝배기' },
+  'Keng 1L': { en: '1 L tank', ko: '1L 케그' },
+  Lon: { en: 'Can', ko: '캔' },
+  Ly: { en: 'Glass', ko: '잔' },
+  'Mẹt 4–6 khách': { en: 'Platter for 4–6', ko: '4–6인 플래터' },
+  'Nguyên con': { en: 'Whole', ko: '통마리' },
+  'Nhỏ / Lớn': { en: 'Small / Large', ko: '소 / 대' },
+  'Nướng / Chiên mắm': { en: 'Grilled / Fried with fish sauce', ko: '구이 / 느억맘 튀김' },
+  Nồi: { en: 'Pot', ko: '냄비' },
+  'Nửa / Nguyên con': { en: 'Half / Whole', ko: '반 마리 / 한 마리' },
+  Phần: { en: 'Portion', ko: '인분' },
+  'Theo kg': { en: 'Per kg', ko: 'kg당' },
+  Thố: { en: 'Clay pot', ko: '뚝배기' },
+  'Thống nhất giá': { en: 'Same price', ko: '단일 가격' },
+  Trái: { en: 'Whole fruit', ko: '개' },
+  'Trọn con 2 món': { en: 'Whole, cooked 2 ways', ko: '통마리 2가지 요리' },
+  Tô: { en: 'Bowl', ko: '그릇' },
+  'Vừa / Nguyên cái': { en: 'Medium / Whole', ko: '중 / 통째' },
+  'Theo thời giá': { en: 'Market price', ko: '시가' },
+};

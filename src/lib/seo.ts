@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 
 import { MEDIA } from '@/constants/media';
 import { CONTACT, SITE } from '@/constants/site';
+import { isTranslatedPath, localePath, type SiteLang } from '@/lib/i18n/site';
 
 /** Tạo metadata cho một trang, kế thừa cấu hình chung của site. */
 export function buildMetadata({
@@ -11,7 +12,10 @@ export function buildMetadata({
   image,
   keywords,
   noIndex,
+  lang = 'vi',
 }: {
+  /** Ngôn ngữ của trang; trang có bản dịch tự thêm liên kết hreflang. */
+  lang?: SiteLang;
   title: string;
   description: string;
   path: string;
@@ -19,17 +23,26 @@ export function buildMetadata({
   keywords?: string[];
   noIndex?: boolean;
 }): Metadata {
-  const url = `${SITE.url}${path === '/' ? '' : path}`;
+  const abs = (p: string) => `${SITE.url}${p === '/' ? '' : p}`;
+  const url = abs(localePath(lang, path));
+  const languages = isTranslatedPath(path)
+    ? {
+        vi: abs(path),
+        en: abs(localePath('en', path)),
+        ko: abs(localePath('ko', path)),
+        'x-default': abs(path),
+      }
+    : undefined;
   const ogImage = image ?? MEDIA.ogDefault;
 
   return {
     title,
     description,
     keywords,
-    alternates: { canonical: url },
+    alternates: { canonical: url, ...(languages ? { languages } : {}) },
     openGraph: {
       type: 'website',
-      locale: SITE.locale,
+      locale: { vi: SITE.locale, en: 'en_US', ko: 'ko_KR' }[lang],
       url,
       siteName: SITE.name,
       title,
@@ -75,15 +88,7 @@ export function localBusinessJsonLd() {
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
-        dayOfWeek: [
-          'Monday',
-          'Tuesday',
-          'Wednesday',
-          'Thursday',
-          'Friday',
-          'Saturday',
-          'Sunday',
-        ],
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
         opens: CONTACT.openTime,
         closes: CONTACT.closeTime,
       },

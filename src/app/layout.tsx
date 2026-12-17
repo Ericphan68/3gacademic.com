@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Be_Vietnam_Pro, Playfair_Display } from 'next/font/google';
+import { Be_Vietnam_Pro, Noto_Sans_KR, Noto_Serif_KR, Playfair_Display } from 'next/font/google';
 
 import './globals.css';
 
@@ -26,6 +26,24 @@ const beVietnam = Be_Vietnam_Pro({
   subsets: ['latin', 'latin-ext', 'vietnamese'],
   weight: ['300', '400', '500', '600', '700'],
   display: 'swap',
+});
+
+/**
+ * Font tiếng Hàn cho bản /ko — đứng sau font Latin trong CSS, nên trình duyệt
+ * chỉ tải phần chữ Hàn khi trang thật sự có chữ Hàn (không preload).
+ */
+const notoSerifKr = Noto_Serif_KR({
+  variable: '--font-noto-serif-kr',
+  weight: ['500', '600', '700'],
+  display: 'swap',
+  preload: false,
+});
+
+const notoSansKr = Noto_Sans_KR({
+  variable: '--font-noto-sans-kr',
+  weight: ['400', '500', '700'],
+  display: 'swap',
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -80,7 +98,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       lang="vi"
       data-theme="light"
       suppressHydrationWarning
-      className={`${playfair.variable} ${beVietnam.variable} h-full`}
+      className={`${playfair.variable} ${beVietnam.variable} ${notoSerifKr.variable} ${notoSansKr.variable} h-full`}
     >
       <body className="flex min-h-full flex-col">
         <JsonLd data={localBusinessJsonLd()} />

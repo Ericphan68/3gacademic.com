@@ -4,6 +4,7 @@ import { ArrowRight, Sparkles, X } from 'lucide-react';
 import Link from 'next/link';
 
 import { useHydrated } from '@/hooks/useHydrated';
+import { useSiteLang } from '@/hooks/useSiteLang';
 import { useUiStore } from '@/store/useUiStore';
 
 export function AnnouncementBar({
@@ -20,14 +21,19 @@ export function AnnouncementBar({
   const hydrated = useHydrated();
   const dismissed = useUiStore((state) => state.announcementDismissed);
   const dismiss = useUiStore((state) => state.dismissAnnouncement);
+  const { lang } = useSiteLang();
 
-  if (!enabled) return null;
+  // Nội dung thông báo nhập ở Admin bằng tiếng Việt → chỉ hiện ở bản tiếng Việt.
+  if (!enabled || lang !== 'vi') return null;
   if (hydrated && dismissed) return null;
 
   return (
     <div className="relative z-50 bg-[var(--color-navy-800)] text-[var(--color-champagne-50)]">
       <div className="container-lotus flex items-center justify-center gap-3 py-2.5 pr-10 text-center">
-        <Sparkles className="hidden size-4 shrink-0 text-[var(--color-champagne-300)] sm:block" aria-hidden />
+        <Sparkles
+          className="hidden size-4 shrink-0 text-[var(--color-champagne-300)] sm:block"
+          aria-hidden
+        />
         <p className="text-[13px] leading-snug">{text}</p>
         {ctaText && ctaLink ? (
           <Link

@@ -1,6 +1,6 @@
 /** Kiểu dùng chung cho toàn hệ thống Lotus Golf Center. */
 
-export type Locale = 'vi' | 'en';
+export type Locale = 'vi' | 'en' | 'ko';
 
 /** Chuỗi song ngữ. Giai đoạn hiện tại hiển thị mặc định `vi`. */
 export interface I18nText {

@@ -5,6 +5,7 @@ import { Toaster } from 'sonner';
 
 import { TooltipProvider } from '@/components/ui/overlays';
 import { useHydrated } from '@/hooks/useHydrated';
+import { useSiteLang } from '@/hooks/useSiteLang';
 import { buildCustomerDemoData } from '@/services/demoSeedService';
 import { useAccountStore } from '@/store/useAccountStore';
 import { useAuthStore } from '@/store/useAuthStore';
@@ -56,13 +57,13 @@ function AccountOwnerSync() {
   return null;
 }
 
-/** Đồng bộ ngôn ngữ đang chọn vào thuộc tính lang của <html>. */
+/** Đồng bộ ngôn ngữ của trang (theo đường dẫn /en, /ko) vào thuộc tính lang của <html>. */
 function LocaleSync() {
-  const locale = useUiStore((state) => state.locale);
+  const { lang } = useSiteLang();
 
   useEffect(() => {
-    document.documentElement.lang = locale;
-  }, [locale]);
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   return null;
 }

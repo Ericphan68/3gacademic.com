@@ -5,12 +5,14 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 import { DesktopNav } from './desktop-nav';
+import { LanguageSwitcher } from './language-switcher';
 import { Logo } from './logo';
 import { MobileNav } from './mobile-nav';
 
 import { Button } from '@/components/ui/button';
 import { useHydrated } from '@/hooks/useHydrated';
-import { useLocale } from '@/hooks/useLocale';
+import { useSiteLang } from '@/hooks/useSiteLang';
+import { localePath } from '@/lib/i18n/site';
 import { useScrolled } from '@/hooks/useScrollPosition';
 import { cn } from '@/lib/utils';
 import { useUiStore } from '@/store/useUiStore';
@@ -22,7 +24,7 @@ export function Header() {
   const pathname = usePathname();
   const scrolled = useScrolled(24);
   const hydrated = useHydrated();
-  const { locale, toggleLocale } = useLocale();
+  const { lang, path } = useSiteLang();
 
   const theme = useUiStore((state) => state.theme);
   const toggleTheme = useUiStore((state) => state.toggleTheme);
@@ -39,36 +41,30 @@ export function Header() {
           : 'border-b border-[var(--color-border)] bg-[var(--color-background)]/92 backdrop-blur-md',
       )}
     >
-      <div className="container-lotus flex h-16 items-center gap-4 md:h-[4.5rem]">
-        <Logo inverse={inverse} />
+      <div className="container-lotus flex h-16 items-center gap-2 sm:gap-4 md:h-[4.5rem]">
+        <Logo inverse={inverse} href={localePath(lang, '/')} />
 
-        <DesktopNav inverse={inverse} locale={locale} />
+        <DesktopNav inverse={inverse} lang={lang} path={path} />
 
         <div className="ml-auto flex shrink-0 items-center gap-1 xl:gap-1.5">
-          <button
-            type="button"
-            onClick={toggleLocale}
-            aria-label={`Chuyển ngôn ngữ, hiện tại ${locale === 'vi' ? 'tiếng Việt' : 'tiếng Anh'}`}
-            className={cn(
-              'hidden h-9 cursor-pointer items-center rounded-full border px-2.5 text-xs font-semibold tracking-wide transition-colors sm:flex',
-              inverse
-                ? 'border-white/30 text-white hover:bg-white/10'
-                : 'border-[var(--color-border-strong)] text-[var(--color-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]',
-            )}
-          >
-            <span className={cn(locale === 'vi' && 'text-[var(--color-accent)]', inverse && locale === 'vi' && 'text-[var(--color-champagne-300)]')}>
-              VI
-            </span>
-            <span className="mx-1 opacity-40">/</span>
-            <span className={cn(locale === 'en' && 'text-[var(--color-accent)]', inverse && locale === 'en' && 'text-[var(--color-champagne-300)]')}>
-              EN
-            </span>
-          </button>
+          <LanguageSwitcher inverse={inverse} />
 
           <Button
             variant="ghost"
             size="icon-sm"
-            aria-label={theme === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
+            aria-label={
+              theme === 'dark'
+                ? {
+                    vi: 'Chuyển sang giao diện sáng',
+                    en: 'Switch to light mode',
+                    ko: '라이트 모드로 전환',
+                  }[lang]
+                : {
+                    vi: 'Chuyển sang giao diện tối',
+                    en: 'Switch to dark mode',
+                    ko: '다크 모드로 전환',
+                  }[lang]
+            }
             onClick={toggleTheme}
             className={cn('hidden sm:inline-flex', inverse && 'text-white hover:bg-white/10')}
           >
@@ -77,9 +73,9 @@ export function Header() {
 
           {/* Bản tối giản: không có tài khoản khách — chỉ một nút đặt lịch nổi bật. */}
           <Button asChild variant={inverse ? 'gold' : 'accent'} size="sm" className="ml-1">
-            <Link href="/dat-lich">
+            <Link href={localePath(lang, '/dat-lich')}>
               <CalendarCheck aria-hidden className="hidden sm:block" />
-              Đặt lịch
+              {{ vi: 'Đặt lịch', en: 'Book', ko: '예약' }[lang]}
             </Link>
           </Button>
 

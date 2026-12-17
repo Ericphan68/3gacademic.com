@@ -1,0 +1,297 @@
+import { ArrowRight, Car, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import type { Metadata } from 'next';
+import Image from 'next/image';
+import Link from 'next/link';
+
+import { PageHero } from '@/components/common/page-hero';
+import { Section, SectionHeader } from '@/components/common/section';
+import { Button } from '@/components/ui/button';
+import { BLUR_DATA_URL, MEDIA } from '@/constants/media';
+import { CONTACT } from '@/constants/site';
+import { ContactForm } from '@/features/contact/contact-form';
+import { localePath, type SiteLang } from '@/lib/i18n/site';
+import { buildMetadata } from '@/lib/seo';
+
+const T = {
+  vi: {
+    metaTitle: 'Liên hệ',
+    metaDescription:
+      'Thông tin liên hệ Lotus Golf Center: địa chỉ, hotline, Zalo, email, giờ mở cửa 06:00–22:00 và hướng dẫn đỗ xe. Gửi câu hỏi trực tiếp qua biểu mẫu liên hệ.',
+    keywords: ['liên hệ Lotus Golf Center', 'địa chỉ sân tập golf', 'hotline golf'],
+    eyebrow: 'Liên hệ',
+    title: 'Lotus luôn sẵn sàng hỗ trợ bạn',
+    description:
+      'Gọi hotline, nhắn Zalo hoặc gửi biểu mẫu. Đội chăm sóc khách hàng phản hồi trong giờ làm việc, thường dưới 30 phút.',
+    breadcrumb: 'Liên hệ',
+    hotlineHint: 'Trực từ 06:00 đến 22:00 mỗi ngày',
+    zaloValue: 'Nhắn tin qua Zalo',
+    zaloHint: 'Phản hồi nhanh nhất trong giờ làm việc',
+    emailHint: 'Dành cho yêu cầu doanh nghiệp và hợp tác',
+    locationEyebrow: 'Địa điểm',
+    locationTitle: 'Tìm đường đến Lotus',
+    locationDescription: 'Trung tâm nằm trong nội thành, thuận tiện di chuyển sau giờ làm.',
+    address: 'Địa chỉ',
+    openHours: 'Giờ mở cửa',
+    openHoursPrefix: 'Tất cả các ngày trong tuần, ',
+    parking: 'Đỗ xe',
+    parkingNote: CONTACT.parkingNote as string,
+    mapNote: 'Bản đồ tương tác sẽ được nhúng ở phiên bản chính thức. Toạ độ demo:',
+    entranceAlt: 'Lối vào Lotus Golf Center',
+    loungeAlt: 'Khu vực sảnh và Lounge',
+    ctaTitle: 'Muốn đến thử ngay?',
+    ctaText:
+      'Bạn không cần gọi trước. Đặt lịch trực tuyến mất chưa tới hai phút và bạn nhận mã QR check-in ngay sau đó.',
+    ctaButton: 'Đặt lịch trải nghiệm',
+    ctaHref: '/booking',
+  },
+  en: {
+    metaTitle: 'Contact us',
+    metaDescription:
+      'Contact Lotus Golf Center: address, hotline, Zalo, email, opening hours 06:00–22:00 and parking information. Send us your questions directly through the contact form.',
+    keywords: [
+      'contact Lotus Golf Center',
+      'golf driving range address',
+      'golf hotline Ho Chi Minh City',
+    ],
+    eyebrow: 'Contact',
+    title: "We're here to help",
+    description:
+      'Call our hotline, message us on Zalo or send the form. Our customer care team replies during opening hours, usually within 30 minutes.',
+    breadcrumb: 'Contact',
+    hotlineHint: 'Staffed daily from 06:00 to 22:00',
+    zaloValue: 'Message us on Zalo',
+    zaloHint: 'Fastest replies during opening hours',
+    emailHint: 'For corporate enquiries and partnerships',
+    locationEyebrow: 'Location',
+    locationTitle: 'Getting to Lotus',
+    locationDescription: "We're right in the city, an easy trip after work.",
+    address: 'Address',
+    openHours: 'Opening hours',
+    openHoursPrefix: 'Every day, ',
+    parking: 'Parking',
+    parkingNote:
+      'Private on-site parking, free for guests with a booking. Cars enter through Gate 2, motorbikes through Gate 1.',
+    mapNote: 'An interactive map will be embedded in the live version. Demo coordinates:',
+    entranceAlt: 'Entrance to Lotus Golf Center',
+    loungeAlt: 'Lobby and lounge area',
+    ctaTitle: 'Want to try it out?',
+    ctaText:
+      "No need to call ahead. Booking online takes less than two minutes, and we'll call you shortly to confirm.",
+    ctaButton: 'Book a visit',
+    ctaHref: '/dat-lich',
+  },
+  ko: {
+    metaTitle: '문의하기',
+    metaDescription:
+      'Lotus Golf Center 연락처: 주소, 핫라인, Zalo, 이메일, 영업시간 06:00–22:00, 주차 안내. 문의 양식으로 궁금한 점을 바로 보내 주세요.',
+    keywords: ['Lotus Golf Center 문의', '호치민 골프 연습장 주소', '호치민 골프 핫라인'],
+    eyebrow: '문의',
+    title: 'Lotus가 언제든 도와드립니다',
+    description:
+      '핫라인으로 전화하시거나 Zalo 메시지 또는 문의 양식을 보내 주세요. 고객 지원팀이 영업시간 내에 보통 30분 이내로 답변해 드립니다.',
+    breadcrumb: '문의',
+    hotlineHint: '매일 06:00부터 22:00까지 운영',
+    zaloValue: 'Zalo로 메시지 보내기',
+    zaloHint: '영업시간 내 가장 빠른 답변',
+    emailHint: '기업 문의 및 제휴 문의',
+    locationEyebrow: '위치',
+    locationTitle: 'Lotus 오시는 길',
+    locationDescription: '시내에 위치해 퇴근 후에도 편하게 방문하실 수 있습니다.',
+    address: '주소',
+    openHours: '영업시간',
+    openHoursPrefix: '연중무휴, ',
+    parking: '주차',
+    parkingNote:
+      '단지 내 전용 주차장이 있으며, 예약 고객은 무료입니다. 승용차는 2번 게이트, 오토바이는 1번 게이트로 진입해 주세요.',
+    mapNote: '정식 버전에서는 인터랙티브 지도가 표시됩니다. 데모 좌표:',
+    entranceAlt: 'Lotus Golf Center 입구',
+    loungeAlt: '로비 및 라운지',
+    ctaTitle: '지금 바로 방문해 보시겠어요?',
+    ctaText:
+      '미리 전화하실 필요 없습니다. 온라인 예약은 2분이면 충분하며, 곧 전화로 예약을 확인해 드립니다.',
+    ctaButton: '체험 예약하기',
+    ctaHref: '/dat-lich',
+  },
+} satisfies Record<SiteLang, unknown>;
+
+export function contactMetadata(lang: SiteLang): Metadata {
+  const t = T[lang];
+  return buildMetadata({
+    lang,
+    title: t.metaTitle,
+    description: t.metaDescription,
+    path: '/contact',
+    image: MEDIA.hero.contact,
+    keywords: t.keywords,
+  });
+}
+
+export function ContactPage({ lang }: { lang: SiteLang }) {
+  const t = T[lang];
+  const href = (path: string) => localePath(lang, path);
+
+  const channels = [
+    {
+      icon: Phone,
+      label: 'Hotline',
+      value: CONTACT.hotline,
+      href: `tel:${CONTACT.hotline.replace(/\s/g, '')}`,
+      hint: t.hotlineHint,
+    },
+    {
+      icon: MessageCircle,
+      label: 'Zalo',
+      value: t.zaloValue,
+      href: CONTACT.zalo,
+      hint: t.zaloHint,
+      external: true,
+    },
+    {
+      icon: Mail,
+      label: 'Email',
+      value: CONTACT.email,
+      href: `mailto:${CONTACT.email}`,
+      hint: t.emailHint,
+    },
+  ];
+
+  return (
+    <>
+      <PageHero
+        eyebrow={t.eyebrow}
+        title={t.title}
+        description={t.description}
+        image={MEDIA.hero.contact}
+        breadcrumbs={[{ label: t.breadcrumb }]}
+        size="sm"
+        lang={lang}
+      />
+
+      {/* Kênh liên hệ */}
+      <Section className="!pb-0">
+        <div className="grid gap-5 md:grid-cols-3">
+          {channels.map((channel) => (
+            <a
+              key={channel.label}
+              href={channel.href}
+              {...(channel.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              className="group rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--color-accent)] hover:shadow-[var(--shadow-card)]"
+            >
+              <span className="mb-4 flex size-11 items-center justify-center rounded-full bg-[var(--color-golf-50)] text-[var(--color-accent)]">
+                <channel.icon className="size-5" aria-hidden />
+              </span>
+              <p className="text-xs tracking-widest text-[var(--color-muted)] uppercase">
+                {channel.label}
+              </p>
+              <p className="mt-1 text-lg font-medium transition-colors group-hover:text-[var(--color-accent)]">
+                {channel.value}
+              </p>
+              <p className="mt-2 text-sm text-[var(--color-muted)]">{channel.hint}</p>
+            </a>
+          ))}
+        </div>
+      </Section>
+
+      {/* Địa chỉ, bản đồ, đỗ xe */}
+      <Section>
+        <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <SectionHeader
+              eyebrow={t.locationEyebrow}
+              title={t.locationTitle}
+              description={t.locationDescription}
+              className="!mb-8"
+            />
+
+            <ul className="space-y-5">
+              <li className="flex gap-4">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-muted-surface)] text-[var(--color-accent)]">
+                  <MapPin className="size-4" aria-hidden />
+                </span>
+                <div>
+                  <p className="font-medium">{t.address}</p>
+                  <p className="mt-1 text-sm text-[var(--color-muted)]">{CONTACT.addressLine}</p>
+                </div>
+              </li>
+
+              <li className="flex gap-4">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-muted-surface)] text-[var(--color-accent)]">
+                  <Clock className="size-4" aria-hidden />
+                </span>
+                <div>
+                  <p className="font-medium">{t.openHours}</p>
+                  <p className="mt-1 text-sm text-[var(--color-muted)]">
+                    {t.openHoursPrefix}
+                    {CONTACT.openHours}
+                  </p>
+                </div>
+              </li>
+
+              <li className="flex gap-4">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-muted-surface)] text-[var(--color-accent)]">
+                  <Car className="size-4" aria-hidden />
+                </span>
+                <div>
+                  <p className="font-medium">{t.parking}</p>
+                  <p className="mt-1 text-sm text-[var(--color-muted)]">{t.parkingNote}</p>
+                </div>
+              </li>
+            </ul>
+
+            {/* Bản đồ placeholder */}
+            <div className="mt-8 overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)]">
+              <div className="surface-grid relative flex aspect-[16/10] items-center justify-center bg-[var(--color-surface)]">
+                <div className="relative z-10 max-w-xs px-6 text-center">
+                  <span className="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-[var(--color-accent)] text-white">
+                    <MapPin className="size-6" aria-hidden />
+                  </span>
+                  <p className="font-medium">{CONTACT.addressShort}</p>
+                  <p className="mt-2 text-sm text-[var(--color-muted)]">
+                    {t.mapNote} {CONTACT.geo.lat}, {CONTACT.geo.lng}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Ảnh lối vào */}
+            <div className="mt-6 grid grid-cols-2 gap-4">
+              {[MEDIA.hero.contact, MEDIA.facility.lounge].map((src, index) => (
+                <div
+                  key={src}
+                  className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-lg)] bg-[var(--color-muted-surface)]"
+                >
+                  <Image
+                    src={src}
+                    alt={index === 0 ? t.entranceAlt : t.loungeAlt}
+                    fill
+                    sizes="(min-width: 1024px) 24vw, 45vw"
+                    placeholder="blur"
+                    blurDataURL={BLUR_DATA_URL}
+                    className="object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <ContactForm lang={lang} />
+
+            <div className="mt-6 rounded-[var(--radius-lg)] border border-[var(--color-champagne-200)] bg-[var(--color-champagne-50)] p-6">
+              <h3 className="text-lg">{t.ctaTitle}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--color-champagne-800)]">
+                {t.ctaText}
+              </p>
+              <Button asChild variant="primary" className="mt-5">
+                <Link href={href(t.ctaHref)}>
+                  {t.ctaButton}
+                  <ArrowRight aria-hidden />
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </Section>
+    </>
+  );
+}

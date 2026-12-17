@@ -5,6 +5,7 @@ import { Breadcrumbs } from './breadcrumbs';
 
 import { BLUR_DATA_URL } from '@/constants/media';
 import { cn } from '@/lib/utils';
+import type { SiteLang } from '@/lib/i18n/site';
 import type { BreadcrumbItem } from '@/types';
 
 /** Hero dùng chung cho các trang con: ảnh nền + overlay + breadcrumb. */
@@ -18,7 +19,9 @@ export function PageHero({
   align = 'left',
   size = 'md',
   children,
+  lang = 'vi',
 }: {
+  lang?: SiteLang;
   eyebrow?: string;
   title: string;
   description?: string;
@@ -54,8 +57,10 @@ export function PageHero({
 
       <div className="container-lotus relative">
         <div className={cn('max-w-3xl', align === 'center' && 'mx-auto text-center')}>
-          <Breadcrumbs items={breadcrumbs} inverse className="mb-6" />
-          {eyebrow ? <p className="eyebrow mb-3 text-[var(--color-champagne-300)]">{eyebrow}</p> : null}
+          <Breadcrumbs items={breadcrumbs} inverse className="mb-6" lang={lang} />
+          {eyebrow ? (
+            <p className="eyebrow mb-3 text-[var(--color-champagne-300)]">{eyebrow}</p>
+          ) : null}
           <h1 className="text-4xl text-white md:text-5xl lg:text-[3.5rem]">{title}</h1>
           {description ? (
             <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-[var(--color-navy-100)] md:text-lg">
@@ -63,7 +68,9 @@ export function PageHero({
             </p>
           ) : null}
           {actions ? (
-            <div className={cn('mt-8 flex flex-wrap gap-3', align === 'center' && 'justify-center')}>
+            <div
+              className={cn('mt-8 flex flex-wrap gap-3', align === 'center' && 'justify-center')}
+            >
               {actions}
             </div>
           ) : null}

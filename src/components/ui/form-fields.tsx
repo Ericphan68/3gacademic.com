@@ -47,7 +47,15 @@ export interface FieldProps {
   children: React.ReactNode;
 }
 
-export function Field({ label, htmlFor, required, helper, error, className, children }: FieldProps) {
+export function Field({
+  label,
+  htmlFor,
+  required,
+  helper,
+  error,
+  className,
+  children,
+}: FieldProps) {
   const helperId = htmlFor ? `${htmlFor}-helper` : undefined;
   const errorId = htmlFor ? `${htmlFor}-error` : undefined;
 
@@ -65,7 +73,11 @@ export function Field({ label, htmlFor, required, helper, error, className, chil
         </p>
       ) : null}
       {error ? (
-        <p id={errorId} className="flex items-center gap-1.5 text-xs text-[var(--color-danger)]" role="alert">
+        <p
+          id={errorId}
+          className="flex items-center gap-1.5 text-xs text-[var(--color-danger)]"
+          role="alert"
+        >
           <AlertCircle className="size-3.5 shrink-0" aria-hidden />
           {error}
         </p>
@@ -81,18 +93,19 @@ export function Field({ label, htmlFor, required, helper, error, className, chil
 const controlClass =
   'w-full rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-surface-raised)] px-3.5 text-sm text-[var(--color-foreground)] transition-colors duration-200 placeholder:text-[var(--color-stone-400)] focus:border-[var(--color-accent)] disabled:cursor-not-allowed disabled:opacity-60';
 
-export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement> & { invalid?: boolean }>(
-  function Input({ className, invalid, ...props }, ref) {
-    return (
-      <input
-        ref={ref}
-        aria-invalid={invalid || undefined}
-        className={cn(controlClass, 'h-11', invalid && 'border-[var(--color-danger)]', className)}
-        {...props}
-      />
-    );
-  },
-);
+export const Input = React.forwardRef<
+  HTMLInputElement,
+  React.InputHTMLAttributes<HTMLInputElement> & { invalid?: boolean }
+>(function Input({ className, invalid, ...props }, ref) {
+  return (
+    <input
+      ref={ref}
+      aria-invalid={invalid || undefined}
+      className={cn(controlClass, 'h-11', invalid && 'border-[var(--color-danger)]', className)}
+      {...props}
+    />
+  );
+});
 
 export const Textarea = React.forwardRef<
   HTMLTextAreaElement,
@@ -103,7 +116,12 @@ export const Textarea = React.forwardRef<
       ref={ref}
       rows={rows}
       aria-invalid={invalid || undefined}
-      className={cn(controlClass, 'resize-y py-2.5 leading-relaxed', invalid && 'border-[var(--color-danger)]', className)}
+      className={cn(
+        controlClass,
+        'resize-y py-2.5 leading-relaxed',
+        invalid && 'border-[var(--color-danger)]',
+        className,
+      )}
       {...props}
     />
   );
@@ -212,12 +230,17 @@ export function QuantityStepper({
   min = 0,
   max = 20,
   label,
+  decreaseLabel = 'Giảm',
+  increaseLabel = 'Tăng',
 }: {
   value: number;
   onChange: (value: number) => void;
   min?: number;
   max?: number;
   label: string;
+  /** Chữ cho trình đọc màn hình (đổi theo ngôn ngữ trang). */
+  decreaseLabel?: string;
+  increaseLabel?: string;
 }) {
   return (
     <div className="flex items-center gap-1 rounded-full border border-[var(--color-border-strong)] p-1">
@@ -225,7 +248,7 @@ export function QuantityStepper({
         type="button"
         onClick={() => onChange(Math.max(min, value - 1))}
         disabled={value <= min}
-        aria-label={`Giảm ${label}`}
+        aria-label={`${decreaseLabel} ${label}`}
         className="flex size-8 cursor-pointer items-center justify-center rounded-full text-lg leading-none transition-colors hover:bg-[var(--color-muted-surface)] disabled:cursor-not-allowed disabled:opacity-40"
       >
         −
@@ -237,7 +260,7 @@ export function QuantityStepper({
         type="button"
         onClick={() => onChange(Math.min(max, value + 1))}
         disabled={value >= max}
-        aria-label={`Tăng ${label}`}
+        aria-label={`${increaseLabel} ${label}`}
         className="flex size-8 cursor-pointer items-center justify-center rounded-full text-lg leading-none transition-colors hover:bg-[var(--color-muted-surface)] disabled:cursor-not-allowed disabled:opacity-40"
       >
         +

@@ -2,6 +2,7 @@ import { AnnouncementBar } from './announcement-bar';
 import { Footer } from './footer';
 import { Header } from './header';
 import { SearchDialog } from './search-dialog';
+import { SkipLink } from './skip-link';
 import { SmartAssistant } from './smart-assistant';
 
 import { IntroExperience } from '@/features/intro/intro-experience';
@@ -24,12 +25,7 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
   const { announcement } = await getHomeContent();
   return (
     <>
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-[var(--radius-md)] focus:bg-[var(--color-navy-800)] focus:px-4 focus:py-2.5 focus:text-sm focus:text-white"
-      >
-        Bỏ qua điều hướng, tới nội dung chính
-      </a>
+      <SkipLink />
       <AnnouncementBar
         text={announcement.text}
         ctaText={announcement.ctaText}

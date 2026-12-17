@@ -25,12 +25,21 @@ export function PromoTiles({ tiles }: { tiles: PromoTile[] }) {
             />
             {tile.title || tile.label ? (
               <>
-                <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-navy-950)]/85 via-[var(--color-navy-900)]/25 to-transparent" aria-hidden />
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-[var(--color-navy-950)]/85 via-[var(--color-navy-900)]/25 to-transparent"
+                  aria-hidden
+                />
                 <div className="absolute inset-x-0 bottom-0 p-3 md:p-4">
                   {tile.label ? (
-                    <p className="text-[11px] font-semibold tracking-widest text-[var(--color-champagne-300)] uppercase">{tile.label}</p>
+                    <p className="text-[11px] font-semibold tracking-widest text-[var(--color-champagne-300)] uppercase">
+                      {tile.label}
+                    </p>
                   ) : null}
-                  {tile.title ? <p className="mt-1 text-sm leading-snug font-medium text-white md:text-base">{tile.title}</p> : null}
+                  {tile.title ? (
+                    <p className="mt-1 text-sm leading-snug font-medium text-white md:text-base">
+                      {tile.title}
+                    </p>
+                  ) : null}
                 </div>
               </>
             ) : null}
@@ -45,7 +54,12 @@ export function PromoTiles({ tiles }: { tiles: PromoTile[] }) {
         const className =
           'group relative block aspect-[4/3] overflow-hidden rounded-[var(--radius-lg)] bg-[var(--color-navy-900)] md:aspect-[16/10]';
         return tile.link ? (
-          <Link key={tile.id} href={tile.link} className={className} aria-label={tile.title || tile.label || 'Xem chi tiết'}>
+          <Link
+            key={tile.id}
+            href={tile.link}
+            className={className}
+            aria-label={tile.title || tile.label || 'Lotus Golf'}
+          >
             {body}
           </Link>
         ) : (

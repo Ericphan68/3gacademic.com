@@ -7,19 +7,48 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { BLUR_DATA_URL } from '@/constants/media';
 import { isUploadedImage } from '@/data/home-banners';
-import {
-  menuPriceText,
-  priceText,
-  type Catalog,
-  type MenuItem,
-  type Promo,
-  type ServiceItem,
-} from '@/data/catalog';
+import { type Catalog, type MenuItem, type Promo, type ServiceItem } from '@/data/catalog';
+import { localePath, type SiteLang } from '@/lib/i18n/site';
+import { menuPriceTextFor, priceTextFor } from '@/lib/i18n/translate-catalog';
 import { cn } from '@/lib/utils';
 
+const UI = {
+  vi: {
+    popular: 'Phổ biến',
+    enroll: 'Đăng ký',
+    book: 'Đặt ngay',
+    consult: 'Tư vấn',
+    consultLabel: (name: string) => `Tư vấn gói ${name} qua Zalo`,
+    clubRental: 'Thuê gậy',
+    noPromos:
+      'Hiện chưa có chương trình khuyến mãi. Theo dõi Zalo của Lotus Golf để nhận ưu đãi mới nhất.',
+    menuNav: 'Nhóm món',
+  },
+  en: {
+    popular: 'Popular',
+    enroll: 'Sign up',
+    book: 'Book now',
+    consult: 'Ask us',
+    consultLabel: (name: string) => `Ask about ${name} on Zalo`,
+    clubRental: 'Club rental',
+    noPromos: 'No promotions right now. Follow Lotus Golf on Zalo for the latest offers.',
+    menuNav: 'Menu sections',
+  },
+  ko: {
+    popular: '인기',
+    enroll: '신청하기',
+    book: '예약하기',
+    consult: '상담',
+    consultLabel: (name: string) => `Zalo로 ${name} 상담하기`,
+    clubRental: '클럽 대여',
+    noPromos: '현재 진행 중인 프로모션이 없습니다. 최신 혜택은 Lotus Golf Zalo에서 확인하세요.',
+    menuNav: '메뉴 카테고리',
+  },
+};
+
 /** Link tới form đặt lịch, chọn sẵn dịch vụ. */
-export const bookingHref = (serviceId?: string) =>
-  serviceId ? `/dat-lich?dich-vu=${serviceId}` : '/dat-lich';
+export const bookingHref = (serviceId?: string, lang: SiteLang = 'vi') =>
+  localePath(lang, serviceId ? `/dat-lich?dich-vu=${serviceId}` : '/dat-lich');
 
 /**
  * Thẻ một gói. `consultHref` (Zalo/điện thoại) thêm nút "Tư vấn" bên cạnh nút đặt.
@@ -27,10 +56,13 @@ export const bookingHref = (serviceId?: string) =>
 export function ServiceCard({
   service,
   consultHref,
+  lang = 'vi',
 }: {
   service: ServiceItem;
   consultHref?: string;
+  lang?: SiteLang;
 }) {
+  const t = UI[lang];
   return (
     <Card
       id={service.id}
@@ -41,11 +73,11 @@ export function ServiceCard({
     >
       <div className="flex items-start justify-between gap-3">
         <h3 className="text-lg leading-snug font-medium">{service.name}</h3>
-        {service.featured ? <Badge variant="accent">Phổ biến</Badge> : null}
+        {service.featured ? <Badge variant="accent">{t.popular}</Badge> : null}
       </div>
       <p className="mt-4">
         <span className="text-3xl font-semibold text-[var(--color-accent)] tabular-nums">
-          {priceText(service.price)}
+          {priceTextFor(lang, service.price)}
         </span>
         {service.price ? (
           <span className="ml-1 text-sm text-[var(--color-muted)]">/ {service.unit}</span>
@@ -62,8 +94,8 @@ export function ServiceCard({
       </p>
       <div className="mt-6 flex gap-2">
         <Button asChild variant={service.featured ? 'accent' : 'outline'} className="flex-1">
-          <Link href={bookingHref(service.id)}>
-            {service.group === 'lesson' ? 'Đăng ký' : 'Đặt ngay'}
+          <Link href={bookingHref(service.id, lang)}>
+            {service.group === 'lesson' ? t.enroll : t.book}
             <ArrowRight aria-hidden />
           </Link>
         </Button>
@@ -73,10 +105,10 @@ export function ServiceCard({
               href={consultHref}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Tư vấn gói ${service.name} qua Zalo`}
+              aria-label={t.consultLabel(service.name)}
             >
               <MessageCircle aria-hidden />
-              Tư vấn
+              {t.consult}
             </a>
           </Button>
         ) : null}
@@ -85,17 +117,29 @@ export function ServiceCard({
   );
 }
 
-export function ServiceGrid({ services }: { services: ServiceItem[] }) {
+export function ServiceGrid({
+  services,
+  lang = 'vi',
+}: {
+  services: ServiceItem[];
+  lang?: SiteLang;
+}) {
   return (
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {services.map((service) => (
-        <ServiceCard key={service.id} service={service} />
+        <ServiceCard key={service.id} service={service} lang={lang} />
       ))}
     </div>
   );
 }
 
-export function ClubRentalCard({ clubRental }: { clubRental: Catalog['clubRental'] }) {
+export function ClubRentalCard({
+  clubRental,
+  lang = 'vi',
+}: {
+  clubRental: Catalog['clubRental'];
+  lang?: SiteLang;
+}) {
   if (!clubRental.visible) return null;
   return (
     <Card
@@ -103,12 +147,12 @@ export function ClubRentalCard({ clubRental }: { clubRental: Catalog['clubRental
       className="flex scroll-mt-28 flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between"
     >
       <div>
-        <h3 className="text-lg font-medium">Thuê gậy</h3>
+        <h3 className="text-lg font-medium">{UI[lang].clubRental}</h3>
         <p className="mt-1 text-sm text-[var(--color-muted)]">{clubRental.description}</p>
       </div>
       <p className="shrink-0">
         <span className="text-2xl font-semibold text-[var(--color-accent)] tabular-nums">
-          {priceText(clubRental.price)}
+          {priceTextFor(lang, clubRental.price)}
         </span>
         {clubRental.price ? (
           <span className="ml-1 text-sm text-[var(--color-muted)]">/ {clubRental.unit}</span>
@@ -118,14 +162,10 @@ export function ClubRentalCard({ clubRental }: { clubRental: Catalog['clubRental
   );
 }
 
-export function PromoGrid({ promos }: { promos: Promo[] }) {
+export function PromoGrid({ promos, lang = 'vi' }: { promos: Promo[]; lang?: SiteLang }) {
   const items = promos.filter((p) => p.visible);
   if (!items.length) {
-    return (
-      <Card className="p-8 text-center text-[var(--color-muted)]">
-        Hiện chưa có chương trình khuyến mãi. Theo dõi Zalo của Lotus Golf để nhận ưu đãi mới nhất.
-      </Card>
-    );
+    return <Card className="p-8 text-center text-[var(--color-muted)]">{UI[lang].noPromos}</Card>;
   }
   return (
     <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -168,25 +208,29 @@ export function MenuSection({
   menu,
   limit,
   withNav = false,
+  lang = 'vi',
 }: {
   menu: MenuItem[];
   limit?: number;
   withNav?: boolean;
+  lang?: SiteLang;
 }) {
   const items = menu.filter((m) => m.visible).slice(0, limit);
   const categories = [...new Set(items.map((m) => m.category))];
+  // Tên nhóm tiếng Hàn không tạo được id chữ Latin → dùng số thứ tự.
+  const anchor = (c: string) => menuCategoryId(c) || `nhom-${categories.indexOf(c) + 1}`;
   return (
     <div>
       {withNav && categories.length > 1 ? (
         <nav
-          aria-label="Nhóm món"
+          aria-label={UI[lang].menuNav}
           className="sticky top-16 z-20 -mx-4 mb-8 overflow-x-auto border-b border-[var(--color-border)] bg-[var(--color-background)]/95 px-4 py-3 backdrop-blur md:top-[4.5rem]"
         >
           <ul className="flex gap-2 md:flex-wrap">
             {categories.map((c) => (
               <li key={c} className="shrink-0">
                 <a
-                  href={`#${menuCategoryId(c)}`}
+                  href={`#${anchor(c)}`}
                   className="block rounded-full border border-[var(--color-border-strong)] bg-[var(--color-surface-raised)] px-4 py-1.5 text-sm whitespace-nowrap transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
                 >
                   {c}
@@ -202,7 +246,7 @@ export function MenuSection({
           return (
             <section
               key={category}
-              id={menuCategoryId(category)}
+              id={anchor(category)}
               className="scroll-mt-20"
               aria-label={category}
             >
@@ -214,7 +258,7 @@ export function MenuSection({
                     className="flex gap-4 border-b border-dashed border-[var(--color-border)] py-4"
                   >
                     <MenuThumb item={item} />
-                    <MenuItemText item={item} />
+                    <MenuItemText item={item} lang={lang} />
                   </li>
                 ))}
               </ul>
@@ -258,14 +302,14 @@ function MenuThumb({ item }: { item: MenuItem }) {
   );
 }
 
-function MenuItemText({ item }: { item: MenuItem }) {
+function MenuItemText({ item, lang }: { item: MenuItem; lang: SiteLang }) {
   return (
     <div className="min-w-0 flex-1">
       <div className="flex items-start justify-between gap-4">
         <p className="font-medium">{item.name}</p>
         <div className="max-w-[45%] shrink-0 text-right sm:max-w-none">
           <p className="font-semibold text-[var(--color-accent)] tabular-nums sm:whitespace-nowrap">
-            {menuPriceText(item)}
+            {menuPriceTextFor(lang, item)}
           </p>
           {item.unit ? <p className="text-xs text-[var(--color-muted)]">{item.unit}</p> : null}
         </div>

@@ -8,6 +8,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { BLUR_DATA_URL } from '@/constants/media';
 import { isUploadedImage, type HeroSlide } from '@/data/home-banners';
 import { cn } from '@/lib/utils';
+import type { SiteLang } from '@/lib/i18n/site';
 
 const AUTOPLAY_MS = 5500;
 
@@ -16,7 +17,24 @@ const AUTOPLAY_MS = 5500;
  * vuốt trên điện thoại và phím ←/→. Dừng khi rê chuột/focus và khi người
  * dùng bật "giảm chuyển động".
  */
-export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
+const LABELS = {
+  vi: {
+    region: 'Banner nổi bật',
+    prev: 'Banner trước',
+    next: 'Banner tiếp theo',
+    go: 'Xem banner',
+  },
+  en: {
+    region: 'Featured banners',
+    prev: 'Previous banner',
+    next: 'Next banner',
+    go: 'Show banner',
+  },
+  ko: { region: '주요 배너', prev: '이전 배너', next: '다음 배너', go: '배너 보기' },
+};
+
+export function HeroCarousel({ slides, lang = 'vi' }: { slides: HeroSlide[]; lang?: SiteLang }) {
+  const L = LABELS[lang];
   const count = slides.length;
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -36,7 +54,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
   return (
     <section
       aria-roledescription="carousel"
-      aria-label="Banner nổi bật"
+      aria-label={L.region}
       /* overflow-clip (không phải hidden): chặn trình duyệt tự cuộn ngang khi focus vào nút/link của slide khác */
       className="relative overflow-clip rounded-[var(--radius-xl)] bg-[var(--color-navy-900)]"
       onMouseEnter={() => setPaused(true)}
@@ -63,7 +81,13 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
         style={{ transform: `translateX(-${index * 100}%)` }}
       >
         {slides.map((slide, i) => (
-          <Slide key={slide.id} slide={slide} active={i === index} priority={i === 0} position={`${i + 1}/${count}`} />
+          <Slide
+            key={slide.id}
+            slide={slide}
+            active={i === index}
+            priority={i === 0}
+            position={`${i + 1}/${count}`}
+          />
         ))}
       </div>
 
@@ -71,7 +95,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
         <>
           <button
             type="button"
-            aria-label="Banner trước"
+            aria-label={L.prev}
             onClick={() => go(index - 1)}
             className="absolute top-1/2 left-3 hidden size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/85 text-[var(--color-navy-800)] shadow-md transition hover:bg-white sm:flex"
           >
@@ -79,7 +103,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
           </button>
           <button
             type="button"
-            aria-label="Banner tiếp theo"
+            aria-label={L.next}
             onClick={() => go(index + 1)}
             className="absolute top-1/2 right-3 hidden size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/85 text-[var(--color-navy-800)] shadow-md transition hover:bg-white sm:flex"
           >
@@ -90,7 +114,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
               <button
                 key={slide.id}
                 type="button"
-                aria-label={`Xem banner ${i + 1}`}
+                aria-label={`${L.go} ${i + 1}`}
                 aria-current={i === index ? 'true' : undefined}
                 onClick={() => go(i)}
                 className={cn(
@@ -150,9 +174,13 @@ function Slide({
           />
           <div className="absolute inset-0 flex items-center">
             <div className="max-w-xl px-6 pb-8 sm:px-14 md:px-20">
-              <h2 className="text-3xl leading-tight text-white sm:text-4xl lg:text-5xl">{slide.title}</h2>
+              <h2 className="text-3xl leading-tight text-white sm:text-4xl lg:text-5xl">
+                {slide.title}
+              </h2>
               {slide.subtitle ? (
-                <p className="mt-3 text-sm leading-relaxed text-[var(--color-navy-100)] sm:text-base md:text-lg">{slide.subtitle}</p>
+                <p className="mt-3 text-sm leading-relaxed text-[var(--color-navy-100)] sm:text-base md:text-lg">
+                  {slide.subtitle}
+                </p>
               ) : null}
               {slide.buttonText && slide.link ? (
                 <Link
@@ -167,7 +195,11 @@ function Slide({
           </div>
         </>
       ) : slide.link ? (
-        <Link href={slide.link} className="absolute inset-0" aria-label={slide.subtitle || 'Xem chi tiết'}>
+        <Link
+          href={slide.link}
+          className="absolute inset-0"
+          aria-label={slide.subtitle || slide.title || 'Lotus Golf'}
+        >
           {image}
         </Link>
       ) : (

@@ -82,8 +82,8 @@
   --color-ring: #2f6b4f;
 
   /* --- Typography --- */
-  --font-display: var(--font-playfair), Georgia, 'Times New Roman', serif;
-  --font-sans: var(--font-be-vietnam), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-playfair), var(--font-noto-serif-kr), Georgia, 'Times New Roman', serif;
+  --font-sans: var(--font-be-vietnam), var(--font-noto-sans-kr), ui-sans-serif, system-ui, -apple-system, sans-serif;
 
   /* --- Radius --- */
   --radius-xs: 4px;
@@ -372,4 +372,13 @@
     background: #fff;
     color: #000;
   }
+}
+
+/* Tiếng Hàn: ngắt dòng theo cụm từ (không cắt giữa "9홀"), bỏ giãn chữ của tiêu đề. */
+:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+:lang(ko) :is(h1, h2, h3) {
+  letter-spacing: 0;
 }

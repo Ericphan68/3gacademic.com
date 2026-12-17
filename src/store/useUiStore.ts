@@ -33,7 +33,7 @@ export const useUiStore = create<UiState>()(
       assistantOpen: false,
 
       setLocale: (locale) => set({ locale }),
-      toggleLocale: () => set((state) => ({ locale: state.locale === 'vi' ? 'en' : 'vi' })),
+      toggleLocale: () => set((state) => ({ locale: state.locale === 'vi' ? 'en' : 'vi' })), // giữ cho code cũ
       setTheme: (theme) => set({ theme }),
       toggleTheme: () => set((state) => ({ theme: state.theme === 'light' ? 'dark' : 'light' })),
       dismissAnnouncement: () => set({ announcementDismissed: true }),

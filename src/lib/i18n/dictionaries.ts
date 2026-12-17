@@ -7,7 +7,7 @@
  * khi đó chỉ cần chuyển object này thành file JSON theo namespace.
  */
 
-export const LOCALES = ['vi', 'en'] as const;
+export const LOCALES = ['vi', 'en', 'ko'] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = 'vi';
 
@@ -163,5 +163,6 @@ export const dictionaries = {
 export type Dictionary = (typeof dictionaries)['vi'];
 
 export function getDictionary(locale: Locale): Dictionary {
-  return dictionaries[locale] as Dictionary;
+  // Tiếng Hàn chưa có bộ nhãn UI riêng → tạm dùng tiếng Anh.
+  return (locale === 'ko' ? dictionaries.en : dictionaries[locale]) as Dictionary;
 }

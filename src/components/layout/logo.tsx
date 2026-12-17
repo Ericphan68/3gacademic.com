@@ -21,7 +21,11 @@ export function LotusMark({ className }: { className?: string }) {
         fill="currentColor"
         opacity=".6"
       />
-      <path d="M8 33.6h32c-2.4 5.4-7.9 8.4-16 8.4S10.4 39 8 33.6Z" fill="currentColor" opacity=".3" />
+      <path
+        d="M8 33.6h32c-2.4 5.4-7.9 8.4-16 8.4S10.4 39 8 33.6Z"
+        fill="currentColor"
+        opacity=".3"
+      />
     </svg>
   );
 }
@@ -29,16 +33,19 @@ export function LotusMark({ className }: { className?: string }) {
 export function Logo({
   inverse = false,
   className,
+  href = '/',
 }: {
   inverse?: boolean;
   /** Giữ để tương thích chỗ gọi cũ — logo mới chỉ có chữ LOTUS GOLF. */
   compact?: boolean;
   className?: string;
+  /** Trang chủ theo ngôn ngữ (/ , /en, /ko). */
+  href?: string;
 }) {
   return (
     <Link
-      href="/"
-      aria-label="Lotus Golf — về trang chủ"
+      href={href}
+      aria-label="Lotus Golf"
       className={cn('group flex shrink-0 items-center gap-2.5', className)}
     >
       {/* Khiên Lotus Golf: bản trắng trên nền tối, bản xanh trên nền sáng. */}
@@ -61,7 +68,7 @@ export function Logo({
       ) : null}
       <span
         className={cn(
-          'font-[family-name:var(--font-display)] text-[19px] font-semibold tracking-[0.08em] whitespace-nowrap',
+          'font-[family-name:var(--font-display)] text-[16px] font-semibold tracking-[0.08em] whitespace-nowrap sm:text-[19px]',
           inverse ? 'text-white' : 'text-[var(--color-foreground)]',
         )}
       >

@@ -1,0 +1,99 @@
+import { ArrowRight } from 'lucide-react';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+
+import { PageHero } from '@/components/common/page-hero';
+import { Section } from '@/components/common/section';
+import { PromoGrid } from '@/components/services/catalog-blocks';
+import { Button } from '@/components/ui/button';
+import { MEDIA } from '@/constants/media';
+import { localePath, type SiteLang } from '@/lib/i18n/site';
+import { localizeCatalog } from '@/lib/i18n/translate-catalog';
+import { buildMetadata } from '@/lib/seo';
+import { getCatalog } from '@/server/services/serviceCatalogService';
+
+const T = {
+  vi: {
+    metaTitle: 'Khuyến mãi',
+    metaDescription:
+      'Chương trình khuyến mãi đang áp dụng tại Lotus Golf: gói bóng tập, ra sân 9 hố, học golf và nhà hàng.',
+    keywords: ['khuyến mãi golf', 'ưu đãi sân golf', 'Lotus Golf'],
+    eyebrow: 'Khuyến mãi',
+    title: 'Ưu đãi đang áp dụng',
+    description:
+      'Nhắc nhân viên chương trình bạn muốn dùng khi được gọi xác nhận hoặc khi thanh toán tại quầy.',
+    breadcrumb: 'Khuyến mãi',
+    bookNow: 'Đặt lịch ngay',
+  },
+  en: {
+    metaTitle: 'Offers',
+    metaDescription:
+      'Current offers at Lotus Golf: practice ball buckets, 9-hole rounds, golf lessons and the restaurant.',
+    keywords: [
+      'golf offers',
+      'golf course deals',
+      'Ho Chi Minh City golf promotions',
+      'Lotus Golf',
+    ],
+    eyebrow: 'Offers',
+    title: 'Current offers',
+    description:
+      'Just mention the offer you’d like to use when our staff call to confirm your booking, or when you pay at the counter.',
+    breadcrumb: 'Offers',
+    bookNow: 'Book now',
+  },
+  ko: {
+    metaTitle: '프로모션',
+    metaDescription:
+      'Lotus Golf에서 진행 중인 프로모션: 연습볼 패키지, 9홀 라운드, 골프 레슨, 레스토랑.',
+    keywords: ['골프 프로모션', '골프장 할인', '호치민 골프 할인', 'Lotus Golf'],
+    eyebrow: '프로모션',
+    title: '진행 중인 혜택',
+    description:
+      '이용하실 프로모션은 직원의 예약 확인 전화 때나 현장 카운터에서 결제하실 때 말씀해 주세요.',
+    breadcrumb: '프로모션',
+    bookNow: '지금 예약',
+  },
+} satisfies Record<SiteLang, unknown>;
+
+export function offersMetadata(lang: SiteLang): Metadata {
+  const t = T[lang];
+  return buildMetadata({
+    lang,
+    title: t.metaTitle,
+    description: t.metaDescription,
+    path: '/khuyen-mai',
+    image: MEDIA.hero.membership,
+    keywords: t.keywords,
+  });
+}
+
+export async function OffersPage({ lang }: { lang: SiteLang }) {
+  const t = T[lang];
+  const catalog = localizeCatalog(await getCatalog(), lang);
+
+  return (
+    <>
+      <PageHero
+        lang={lang}
+        eyebrow={t.eyebrow}
+        title={t.title}
+        description={t.description}
+        image={MEDIA.hero.membership}
+        breadcrumbs={[{ label: t.breadcrumb }]}
+        size="sm"
+      />
+      <Section>
+        <PromoGrid promos={catalog.promos} lang={lang} />
+        <div className="mt-10 text-center">
+          <Button asChild variant="accent" size="lg">
+            <Link href={localePath(lang, '/dat-lich')}>
+              {t.bookNow}
+              <ArrowRight aria-hidden />
+            </Link>
+          </Button>
+        </div>
+      </Section>
+    </>
+  );
+}
