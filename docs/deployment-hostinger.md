@@ -193,6 +193,7 @@ Sau đó bấm **Restart** trong hPanel.
 | App không khởi động, log báo lỗi cú pháp | Node.js dưới 20.9 | Đổi Node version sang 22.x rồi Restart |
 | Trang trắng, log báo `Could not find a production build` | Chưa chạy `npm run build` | Chạy build rồi Restart |
 | Ảnh không hiển thị | Thư mục `public/images` chưa được đưa lên | Kiểm tra thư mục tồn tại, hoặc chạy `npm run generate:images` |
+| Build lỗi `TurbopackInternalError … globals.css … node process exited before we could connect` | Hostinger không cho Turbopack mở tiến trình phụ để chạy PostCSS | Lệnh build đã dùng `next build --webpack` (trong `package.json`); giữ nguyên, đừng bỏ `--webpack` |
 | Build bị kill giữa chừng | Hết RAM | Build ở máy cá nhân rồi upload kèm thư mục `.next` |
 | Canonical/sitemap trỏ về `localhost` | Thiếu `NEXT_PUBLIC_SITE_URL` | Thêm biến môi trường rồi build lại |
 | Thay đổi không hiện sau khi push | Chưa build lại hoặc chưa Restart | Chạy `npm run build` rồi Restart |
