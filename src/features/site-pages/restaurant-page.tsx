@@ -7,9 +7,11 @@ import { Section, SectionHeader } from '@/components/common/section';
 import { MenuSection } from '@/components/services/catalog-blocks';
 import { Button } from '@/components/ui/button';
 import { BLUR_DATA_URL, MEDIA } from '@/constants/media';
+import { isUploadedImage } from '@/data/home-banners';
+import { COMBO_CATEGORY } from '@/data/restaurant-menu';
 import { ReservationForm } from '@/features/restaurant/reservation-form';
 import type { SiteLang } from '@/lib/i18n/site';
-import { localizeCatalog } from '@/lib/i18n/translate-catalog';
+import { localizeCatalog, menuPriceTextFor } from '@/lib/i18n/translate-catalog';
 import { buildMetadata } from '@/lib/seo';
 import { getCatalog } from '@/server/services/serviceCatalogService';
 import { getContactSettings } from '@/server/services/settingsService';
@@ -42,9 +44,22 @@ const T = {
     groupsText: 'Bàn cho nhóm bạn, gia đình, khách đi cùng golfer.',
     partiesTitle: 'Tiệc & sự kiện',
     partiesText: 'Sinh nhật, liên hoan công ty, tiệc sau giải golf.',
-    imageAlt: 'Không gian nhà hàng Lotus Golf',
+    imageAlt: 'Lối đi lát gạch giữa sân vườn Lotus Restaurant, nắng xuyên qua rặng tre',
+    galleryEyebrow: 'Không gian',
+    galleryTitle: 'Ăn ngon giữa hồ sen và sân vườn',
+    galleryDescription:
+      'Chòi lá trên mặt hồ, bàn dài bên đồng sen, lối gạch dưới tán tre — đẹp nhất lúc hoàng hôn khi dây đèn bắt đầu sáng.',
+    gallery: [
+      'Bàn tiệc dài bên hồ sen',
+      'Lối gạch lên đèn lúc chiều tối',
+      'Sân vườn và chòi lá buổi tối',
+    ],
     aboutEyebrow: 'Giới thiệu',
     aboutTitle: 'Lánh xa phố thị, giữa cánh đồng sen',
+    comboEyebrow: 'Combo',
+    comboTitle: 'Combo tiệc cho cả nhóm',
+    comboReserve: 'Đặt bàn combo',
+    comboHint: 'Ghi tên combo vào ô “Yêu cầu thêm” khi đặt bàn.',
     menuEyebrow: 'Thực đơn',
     menuTitle: 'Thực đơn Lotus Restaurant',
     menuDescription:
@@ -87,9 +102,22 @@ const T = {
     groupsText: 'Tables for friends, families and guests joining golfers.',
     partiesTitle: 'Parties & events',
     partiesText: 'Birthdays, company gatherings and post-tournament dinners.',
-    imageAlt: 'Inside the Lotus Golf restaurant',
+    imageAlt: 'Brick path through the Lotus Restaurant garden, sunlight through the bamboo',
+    galleryEyebrow: 'The space',
+    galleryTitle: 'Dine between the lotus pond and the garden',
+    galleryDescription:
+      'Thatched huts over the water, long tables beside the lotus field, brick paths under the bamboo — loveliest at sunset when the string lights come on.',
+    gallery: [
+      'Long tables beside the lotus pond',
+      'The brick path as the lights come on',
+      'The garden and thatched huts at night',
+    ],
     aboutEyebrow: 'About us',
     aboutTitle: 'Away from the city, amid the lotus fields',
+    comboEyebrow: 'Combo',
+    comboTitle: 'Set menus for the whole group',
+    comboReserve: 'Reserve this combo',
+    comboHint: 'Add the combo name to the “Special requests” box when you reserve.',
     menuEyebrow: 'Menu',
     menuTitle: 'Lotus Restaurant menu',
     menuDescription:
@@ -132,9 +160,22 @@ const T = {
     groupsText: '친구 모임, 가족, 골퍼와 동행하신 분들을 위한 테이블을 준비해 드립니다.',
     partiesTitle: '연회 & 이벤트',
     partiesText: '생일, 회사 회식, 골프 대회 후 연회.',
-    imageAlt: 'Lotus Golf 레스토랑 내부',
+    imageAlt: '대나무 사이로 햇살이 비치는 Lotus Restaurant 정원의 벽돌길',
+    galleryEyebrow: '공간',
+    galleryTitle: '연꽃 호수와 정원 사이에서 즐기는 식사',
+    galleryDescription:
+      '호수 위 초가 정자, 연꽃밭 옆의 긴 테이블, 대나무 그늘 아래 벽돌길 — 해 질 녘 전구가 하나둘 켜질 때 가장 아름답습니다.',
+    gallery: [
+      '연꽃 호수 옆 연회 테이블',
+      '불이 켜진 저녁의 벽돌길',
+      '저녁 무렵의 정원과 초가 정자',
+    ],
     aboutEyebrow: '소개',
     aboutTitle: '도심을 벗어나 연꽃 들판 한가운데로',
+    comboEyebrow: '콤보',
+    comboTitle: '일행 모두를 위한 콤보 세트',
+    comboReserve: '콤보 예약하기',
+    comboHint: '테이블 예약 시 “추가 요청사항”란에 콤보 이름을 적어 주세요.',
     menuEyebrow: '메뉴',
     menuTitle: 'Lotus Restaurant 메뉴',
     menuDescription:
@@ -158,7 +199,7 @@ export function restaurantMetadata(lang: SiteLang): Metadata {
     title: t.metaTitle,
     description: t.metaDescription,
     path: '/nha-hang',
-    image: MEDIA.hero.lounge,
+    image: MEDIA.restaurant.pond,
     keywords: t.keywords,
   });
 }
@@ -167,6 +208,14 @@ export async function RestaurantPage({ lang }: { lang: SiteLang }) {
   const t = T[lang];
   const [rawCatalog, contact] = await Promise.all([getCatalog(), getContactSettings()]);
   const catalog = localizeCatalog(rawCatalog, lang);
+  // Combo: nhóm "Combo" (theo bản tiếng Việt) → mục nổi bật riêng, không lặp trong thực đơn.
+  const comboIds = new Set(
+    rawCatalog.restaurant.menu
+      .filter((m) => m.visible && m.category.trim().toLowerCase() === COMBO_CATEGORY.toLowerCase())
+      .map((m) => m.id),
+  );
+  const combos = catalog.restaurant.menu.filter((m) => comboIds.has(m.id));
+  const menu = catalog.restaurant.menu.filter((m) => !comboIds.has(m.id));
 
   const highlights = [
     { icon: Clock, title: t.hoursTitle, text: t.hoursText(contact.openHours) },
@@ -182,7 +231,7 @@ export async function RestaurantPage({ lang }: { lang: SiteLang }) {
         eyebrow={t.heroEyebrow}
         title={t.heroTitle}
         description={t.heroDescription}
-        image={MEDIA.hero.lounge}
+        image={MEDIA.restaurant.pond}
         breadcrumbs={[{ label: t.breadcrumb }]}
         actions={
           <>
@@ -204,7 +253,7 @@ export async function RestaurantPage({ lang }: { lang: SiteLang }) {
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-xl)]">
             <Image
-              src={MEDIA.facility.lounge}
+              src={MEDIA.restaurant.gardenPath}
               alt={t.imageAlt}
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
@@ -238,6 +287,100 @@ export async function RestaurantPage({ lang }: { lang: SiteLang }) {
         </div>
       </Section>
 
+      {/* Không gian — ảnh thật nhà hàng (điện thoại: vuốt ngang) */}
+      <Section tone="surface" id="khong-gian" className="scroll-mt-20">
+        <SectionHeader
+          eyebrow={t.galleryEyebrow}
+          title={t.galleryTitle}
+          description={t.galleryDescription}
+        />
+        <ul className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0">
+          {[
+            MEDIA.restaurant.lakeTerrace,
+            MEDIA.restaurant.eveningPath,
+            MEDIA.restaurant.eveningGarden,
+          ].map((src, i) => (
+            <li
+              key={src}
+              className="relative aspect-[3/4] w-[78%] shrink-0 snap-center overflow-hidden rounded-[var(--radius-xl)] sm:w-[45%] md:w-auto"
+            >
+              <Image
+                src={src}
+                alt={t.gallery[i] ?? ''}
+                fill
+                sizes="(min-width: 768px) 33vw, 80vw"
+                className="object-cover transition-transform duration-700 hover:scale-[1.03]"
+              />
+              <div
+                className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-5 pt-16"
+                aria-hidden
+              >
+                <p className="text-sm font-medium text-white">{t.gallery[i]}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      {/* Combo — poster lớn */}
+      {combos.length ? (
+        <Section tone="ivory" id="combo" className="scroll-mt-20">
+          <SectionHeader eyebrow={t.comboEyebrow} title={t.comboTitle} />
+          <div className="space-y-6">
+            {combos.map((combo) => (
+              <article
+                key={combo.id}
+                className="grid overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] md:grid-cols-2"
+              >
+                {combo.image ? (
+                  <div className="relative aspect-square">
+                    <Image
+                      src={combo.image}
+                      alt={combo.name}
+                      fill
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                      className="object-cover"
+                      unoptimized={isUploadedImage(combo.image)}
+                    />
+                  </div>
+                ) : null}
+                <div className="flex flex-col justify-center p-6 md:p-10">
+                  <h3 className="text-2xl md:text-3xl">{combo.name}</h3>
+                  <p className="mt-4 text-3xl font-semibold text-[var(--color-accent)] tabular-nums md:text-4xl">
+                    {menuPriceTextFor(lang, combo)}
+                    {combo.unit ? (
+                      <span className="ml-2 text-base font-normal text-[var(--color-muted)]">
+                        / {combo.unit}
+                      </span>
+                    ) : null}
+                  </p>
+                  {combo.description ? (
+                    <p className="mt-4 leading-relaxed text-[var(--color-muted)]">
+                      {combo.description}
+                    </p>
+                  ) : null}
+                  <div className="mt-8 flex flex-wrap gap-3">
+                    <Button asChild variant="accent" size="lg">
+                      <a href="#dat-ban">
+                        {t.comboReserve}
+                        <ArrowRight aria-hidden />
+                      </a>
+                    </Button>
+                    <Button asChild variant="outline" size="lg">
+                      <a href={`tel:${contact.hotline.replace(/\s/g, '')}`}>
+                        <Phone aria-hidden />
+                        {t.call(contact.hotline)}
+                      </a>
+                    </Button>
+                  </div>
+                  <p className="mt-4 text-xs text-[var(--color-muted)]">{t.comboHint}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </Section>
+      ) : null}
+
       {/* Thực đơn */}
       <Section tone="surface" id="thuc-don" className="scroll-mt-20">
         <SectionHeader
@@ -245,7 +388,7 @@ export async function RestaurantPage({ lang }: { lang: SiteLang }) {
           title={t.menuTitle}
           description={t.menuDescription}
         />
-        <MenuSection menu={catalog.restaurant.menu} withNav lang={lang} />
+        <MenuSection menu={menu} withNav lang={lang} />
         <p className="mt-10 rounded-[var(--radius-lg)] bg-[var(--color-surface-raised)] p-5 text-sm text-[var(--color-muted)]">
           {t.menuNote(contact.hotline)}
         </p>

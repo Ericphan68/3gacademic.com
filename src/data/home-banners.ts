@@ -85,10 +85,11 @@ export const DEFAULT_HOME_BANNERS: HomeBanners = {
     },
   ],
   tiles: [
-    { id: 'tile-1', image: MEDIA.hero.events, label: 'Khuyến mãi', title: 'Ưu đãi tháng này', link: '/khuyen-mai', visible: true },
-    { id: 'tile-2', image: MEDIA.facility.academy, label: 'Học golf', title: 'Lớp cho người mới bắt đầu', link: '/hoc-golf', visible: true },
-    { id: 'tile-3', image: MEDIA.facility.networking, label: 'Nhà hàng', title: 'Đặt tiệc & sự kiện', link: '/nha-hang#dat-ban', visible: true },
-    { id: 'tile-4', image: MEDIA.hero.about, label: 'Tin tức', title: 'Tin mới từ Lotus Golf', link: '/thu-vien', visible: true },
+    // Poster khuyến mãi đã có chữ → để trống nhãn & tiêu đề: ảnh hiện trọn, không phủ chữ.
+    { id: 'tile-1', image: '/images/promos/khuyen-mai-thu-tu.jpg', label: '', title: '', link: '/khuyen-mai', visible: true },
+    { id: 'tile-2', image: '/images/promos/gio-vang-luyen-tap.jpg', label: '', title: '', link: '/khuyen-mai', visible: true },
+    { id: 'tile-3', image: MEDIA.facility.academy, label: 'Học golf', title: 'Lớp cho người mới bắt đầu', link: '/hoc-golf', visible: true },
+    { id: 'tile-4', image: MEDIA.restaurant.lakeTerrace, label: 'Nhà hàng', title: 'Đặt tiệc & sự kiện', link: '/nha-hang#dat-ban', visible: true },
   ],
 };
 

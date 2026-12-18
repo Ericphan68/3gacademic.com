@@ -91,6 +91,28 @@ export const CATALOG_PHRASES: PhraseMap = {
   '5 giờ': { en: '5 hours', ko: '5시간' },
 
   // ---- Khuyến mãi
+  'Giờ vàng luyện tập — 100 bóng 150.000đ': {
+    en: 'Golden Practice Hours — 100 balls for 150,000đ',
+    ko: '골든 연습 타임 — 연습볼 100개 150,000đ',
+  },
+  'Thứ 2 đến thứ 6, trong khung 09:00 – 15:00: gói 100 bóng tập chỉ 150.000đ. Ưu đãi tập luyện mỗi ngày.':
+    {
+      en: 'Monday to Friday, 09:00 – 15:00: a 100-ball practice bucket for just 150,000đ. A practice deal every weekday.',
+      ko: '월요일~금요일 09:00 – 15:00: 연습볼 100개 패키지가 단 150,000đ. 매일 즐기는 연습 혜택.',
+    },
+  'Thứ 2 – Thứ 6, 09:00 – 15:00': { en: 'Mon – Fri, 09:00 – 15:00', ko: '월 – 금, 09:00 – 15:00' },
+  'Ngày Thứ Tư — 1 vòng 9 hố 200.000đ': {
+    en: 'Wednesday Special — 9 holes for 200,000đ',
+    ko: '수요일 특가 — 9홀 라운드 200,000đ',
+  },
+  'Mỗi thứ Tư, ra sân một vòng 9 hố chỉ 200.000đ/người. Thỏa sức chơi golf, lan tỏa niềm vui!': {
+    en: 'Every Wednesday, play a 9-hole round for just 200,000đ per person. Play all you like and share the fun!',
+    ko: '매주 수요일, 9홀 라운드를 1인 200,000đ에 즐기세요. 마음껏 골프를 치고 즐거움을 나누세요!',
+  },
+  'Thứ 4 hằng tuần, 09:00 – 15:00': {
+    en: 'Every Wednesday, 09:00 – 15:00',
+    ko: '매주 수요일, 09:00 – 15:00',
+  },
   'Giờ vàng buổi sáng': { en: 'Morning Golden Hours', ko: '아침 골든타임' },
   'Giảm 20% gói bóng tập khi đến trước 09:00.': {
     en: '20% off practice buckets when you arrive before 09:00.',
@@ -157,6 +179,16 @@ export const CATALOG_PHRASES: PhraseMap = {
       ko: '도시의 소음을 벗어나 연꽃 들판 정원의 시원한 바람을 느껴보세요. Lotus Restaurant의 모든 요리는 매일 아침 엄선한 신선한 식재료와 열정 넘치는 셰프들의 솜씨가 어우러진 결과입니다 — 고급스럽지만 어느 가격대에서나 편안하고 정겹습니다.',
     },
   'Món đặc biệt': { en: 'Signature Dishes', ko: '시그니처 요리' },
+  Combo: { en: 'Combo', ko: '콤보' },
+  'Combo 599 — Đại tiệc sum vầy': {
+    en: 'Combo 599 — Family Feast',
+    ko: '콤보 599 — 다 함께 즐기는 만찬',
+  },
+  'Thưởng thức trọn vẹn hương vị Việt — một bàn tiệc đủ món cho cả nhóm, giữa không gian sân vườn ngoài trời. Nhân viên tư vấn món khi gọi xác nhận đặt bàn.':
+    {
+      en: 'Savour the full flavours of Vietnam — a table-filling feast for the whole group in our open-air garden. Our staff will go through the dishes when they call to confirm your reservation.',
+      ko: '베트남의 맛을 온전히 즐기세요 — 야외 정원에서 일행 모두를 위한 푸짐한 한 상 차림입니다. 예약 확인 전화 시 직원이 메뉴를 안내해 드립니다.',
+    },
   'Khai vị & gỏi': { en: 'Starters & Salads', ko: '전채 & 샐러드' },
   'Món lai rai': { en: 'Bar Bites', ko: '안주 요리' },
   'Món đồng quê': { en: 'Countryside Dishes', ko: '베트남 시골 요리' },

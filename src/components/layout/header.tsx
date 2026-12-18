@@ -66,7 +66,11 @@ export function Header() {
                   }[lang]
             }
             onClick={toggleTheme}
-            className={cn('hidden sm:inline-flex', inverse && 'text-white hover:bg-white/10')}
+            // Màn 1280–1535px: ẩn để menu 8 mục có khoảng thở (vẫn có ở điện thoại và màn lớn).
+            className={cn(
+              'hidden sm:inline-flex xl:hidden 2xl:inline-flex',
+              inverse && 'text-white hover:bg-white/10',
+            )}
           >
             {hydrated && theme === 'dark' ? <Sun aria-hidden /> : <Moon aria-hidden />}
           </Button>

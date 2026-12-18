@@ -70,10 +70,12 @@ export function DesktopNav({
     <nav
       ref={navRef}
       aria-label={{ vi: 'Điều hướng chính', en: 'Main navigation', ko: '주요 메뉴' }[lang]}
-      className="ml-2 hidden min-w-0 flex-1 xl:block"
+      className="mr-2 ml-6 hidden min-w-0 flex-1 xl:block 2xl:mr-5 2xl:ml-8"
     >
-      <ul className="flex items-center gap-0.5">
+      <ul className="flex items-center justify-end gap-0.5 2xl:gap-1.5">
         {MAIN_NAV.map((entry, index) => {
+          // Bản EN/KO ẩn mục chưa có bản dịch (Kiến thức, tin tức…).
+          if (lang !== 'vi' && !isTranslatedPath(entry.href)) return null;
           const active = isActive(entry);
           const open = openIndex === index;
           // Bản EN/KO chỉ hiện mục con đã có bản dịch (tin tức, FAQ… chỉ có tiếng Việt).
@@ -96,8 +98,9 @@ export function DesktopNav({
                   href={localePath(lang, entry.href)}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'relative rounded-[var(--radius-sm)] py-2 pl-2 text-[15px] font-medium whitespace-nowrap capitalize transition-colors',
-                    hasChildren ? 'pr-1' : 'pr-2',
+                    // Màn 1280–1535px: chữ và đệm nhỏ hơn chút để 8 mục vừa một hàng.
+                    'relative rounded-[var(--radius-sm)] py-2 pl-1.5 text-[14px] font-medium whitespace-nowrap capitalize transition-colors 2xl:pl-2 2xl:text-[15px]',
+                    hasChildren ? 'pr-0.5 2xl:pr-1' : 'pr-1.5 2xl:pr-2',
                     inverse
                       ? 'text-white/85 hover:text-white'
                       : active

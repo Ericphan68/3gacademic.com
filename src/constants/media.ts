@@ -7,6 +7,14 @@
  * /public/images với cùng tên.
  */
 export const MEDIA = {
+  /** Ảnh thật Lotus Restaurant — Vườn Ẩm Thực Cánh Đồng Sen. */
+  restaurant: {
+    pond: '/images/restaurant/ho-sen-choi-la.jpg',
+    gardenPath: '/images/restaurant/loi-di-san-vuon.jpg',
+    lakeTerrace: '/images/restaurant/ban-tiec-ben-ho-sen.jpg',
+    eveningPath: '/images/restaurant/loi-di-len-den.jpg',
+    eveningGarden: '/images/restaurant/san-vuon-buoi-toi.jpg',
+  },
   hero: {
     home: '/images/hero-range.jpg',
     academy: '/images/hero-academy.jpg',

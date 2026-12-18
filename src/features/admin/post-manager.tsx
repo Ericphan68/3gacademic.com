@@ -1,6 +1,17 @@
 'use client';
 
-import { ArrowLeft, BookOpen, ExternalLink, FilePlus2, ImagePlus, Pencil, Save, Trash2, X } from 'lucide-react';
+import {
+  ArrowLeft,
+  BookOpen,
+  ExternalLink,
+  FilePlus2,
+  ImagePlus,
+  Library,
+  Pencil,
+  Save,
+  Trash2,
+  X,
+} from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useRef, useState } from 'react';
@@ -10,6 +21,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Field, Input, Label, Switch, Textarea } from '@/components/ui/form-fields';
 import { EmptyState } from '@/components/ui/states';
+import { ALL_TOPICS } from '@/constants/blog';
 import { uploadAdminImage } from '@/lib/image-upload';
 
 export interface PostRow {
@@ -58,6 +70,36 @@ const uploadImageFile = uploadAdminImage;
 export function PostManager({ posts }: { posts: PostRow[] }) {
   const router = useRouter();
   const [form, setForm] = useState<FormState | null>(null);
+  const [addingSamples, setAddingSamples] = useState(false);
+
+  /** Chèn bộ bài mẫu (kiến thức: đăng ngay; tin tức/sự kiện: bản nháp). Bài đã có giữ nguyên. */
+  const addSamples = async () => {
+    if (
+      !window.confirm(
+        'Thêm bộ bài mẫu?\n\n• 15 bài kiến thức golf — đăng ngay\n• 3 tin tức + 3 sự kiện — lưu BẢN NHÁP để bạn sửa ngày giờ rồi mới đăng\n\nBài đã có sẽ không bị thay đổi.',
+      )
+    )
+      return;
+    setAddingSamples(true);
+    try {
+      const res = await fetch('/api/admin/posts/samples', { method: 'POST' });
+      const data = (await res.json().catch(() => ({}))) as {
+        error?: string;
+        added?: number;
+        skipped?: number;
+      };
+      if (!res.ok) {
+        toast.error(data.error ?? 'Không thêm được bài mẫu.');
+        return;
+      }
+      toast.success(
+        data.added ? `Đã thêm ${data.added} bài mẫu.` : 'Bài mẫu đã có đủ — không thêm gì mới.',
+      );
+      router.refresh();
+    } finally {
+      setAddingSamples(false);
+    }
+  };
   const [saving, setSaving] = useState(false);
   const [confirmId, setConfirmId] = useState<string | null>(null);
   const [coverUploading, setCoverUploading] = useState(false);
@@ -185,23 +227,57 @@ export function PostManager({ posts }: { posts: PostRow[] }) {
 
         <div className="space-y-4 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] p-6">
           <Field label="Tiêu đề *" htmlFor="p-title">
-            <Input id="p-title" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="Tiêu đề bài viết" />
+            <Input
+              id="p-title"
+              value={form.title}
+              onChange={(e) => setForm({ ...form, title: e.target.value })}
+              placeholder="Tiêu đề bài viết"
+            />
           </Field>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Danh mục" htmlFor="p-cat" helper="Vd: Kiến thức, Sự kiện…">
-              <Input id="p-cat" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} />
+            <Field
+              label="Danh mục"
+              htmlFor="p-cat"
+              helper="Chọn một chủ đề có sẵn để bài hiện đúng mục trên trang Khám phá & tin tức."
+            >
+              <Input
+                id="p-cat"
+                list="p-cat-options"
+                value={form.category}
+                onChange={(e) => setForm({ ...form, category: e.target.value })}
+                placeholder="Vd: Kỹ thuật & luyện tập, Sự kiện…"
+              />
+              <datalist id="p-cat-options">
+                {ALL_TOPICS.map((t) => (
+                  <option key={t.slug} value={t.label} />
+                ))}
+              </datalist>
             </Field>
             <Field label="Tác giả" htmlFor="p-author">
-              <Input id="p-author" value={form.author} onChange={(e) => setForm({ ...form, author: e.target.value })} placeholder="Lotus Golf" />
+              <Input
+                id="p-author"
+                value={form.author}
+                onChange={(e) => setForm({ ...form, author: e.target.value })}
+                placeholder="Lotus Golf"
+              />
             </Field>
           </div>
 
           <Field label="Đường dẫn (slug)" htmlFor="p-slug" helper="Để trống sẽ tự tạo từ tiêu đề.">
-            <Input id="p-slug" value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} placeholder="vd: meo-choi-golf-cho-nguoi-moi" />
+            <Input
+              id="p-slug"
+              value={form.slug}
+              onChange={(e) => setForm({ ...form, slug: e.target.value })}
+              placeholder="vd: meo-choi-golf-cho-nguoi-moi"
+            />
           </Field>
 
-          <Field label="Ảnh bìa" htmlFor="p-cover" helper="Tải ảnh từ máy, hoặc dán link ảnh (https://…). Để trống dùng ảnh mặc định.">
+          <Field
+            label="Ảnh bìa"
+            htmlFor="p-cover"
+            helper="Tải ảnh từ máy, hoặc dán link ảnh (https://…). Để trống dùng ảnh mặc định."
+          >
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-2">
                 <input
@@ -211,12 +287,23 @@ export function PostManager({ posts }: { posts: PostRow[] }) {
                   className="hidden"
                   onChange={(e) => handleCoverFile(e.target.files?.[0])}
                 />
-                <Button type="button" variant="outline" size="sm" loading={coverUploading} onClick={() => coverInputRef.current?.click()}>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  loading={coverUploading}
+                  onClick={() => coverInputRef.current?.click()}
+                >
                   <ImagePlus aria-hidden />
                   Tải ảnh bìa từ máy
                 </Button>
                 {form.coverImage ? (
-                  <Button type="button" variant="ghost" size="sm" onClick={() => setForm({ ...form, coverImage: '' })}>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setForm({ ...form, coverImage: '' })}
+                  >
                     <X aria-hidden />
                     Bỏ ảnh
                   </Button>
@@ -224,17 +311,35 @@ export function PostManager({ posts }: { posts: PostRow[] }) {
               </div>
               {form.coverImage ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={form.coverImage} alt="Ảnh bìa" className="h-40 w-full rounded-[var(--radius-md)] border border-[var(--color-border)] object-cover" />
+                <img
+                  src={form.coverImage}
+                  alt="Ảnh bìa"
+                  className="h-40 w-full rounded-[var(--radius-md)] border border-[var(--color-border)] object-cover"
+                />
               ) : null}
-              <Input id="p-cover" value={form.coverImage} onChange={(e) => setForm({ ...form, coverImage: e.target.value })} placeholder="https://… (hoặc để trống)" />
+              <Input
+                id="p-cover"
+                value={form.coverImage}
+                onChange={(e) => setForm({ ...form, coverImage: e.target.value })}
+                placeholder="https://… (hoặc để trống)"
+              />
             </div>
           </Field>
 
           <Field label="Tóm tắt" htmlFor="p-sum" helper="1–2 câu hiển thị ở danh sách.">
-            <Textarea id="p-sum" rows={2} value={form.summary} onChange={(e) => setForm({ ...form, summary: e.target.value })} />
+            <Textarea
+              id="p-sum"
+              rows={2}
+              value={form.summary}
+              onChange={(e) => setForm({ ...form, summary: e.target.value })}
+            />
           </Field>
 
-          <Field label="Nội dung *" htmlFor="p-content" helper="Xuống dòng để tách đoạn. Bấm “Chèn ảnh” để thêm ảnh vào giữa bài.">
+          <Field
+            label="Nội dung *"
+            htmlFor="p-content"
+            helper="Xuống dòng để tách đoạn. Bấm “Chèn ảnh” để thêm ảnh vào giữa bài."
+          >
             <div className="space-y-2">
               <div className="flex items-center gap-2">
                 <input
@@ -244,12 +349,24 @@ export function PostManager({ posts }: { posts: PostRow[] }) {
                   className="hidden"
                   onChange={(e) => handleBodyFile(e.target.files?.[0])}
                 />
-                <Button type="button" variant="outline" size="sm" loading={bodyUploading} onClick={() => bodyInputRef.current?.click()}>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  loading={bodyUploading}
+                  onClick={() => bodyInputRef.current?.click()}
+                >
                   <ImagePlus aria-hidden />
                   Chèn ảnh vào nội dung
                 </Button>
               </div>
-              <Textarea id="p-content" rows={14} value={form.content} onChange={(e) => setForm({ ...form, content: e.target.value })} placeholder="Nội dung bài viết…" />
+              <Textarea
+                id="p-content"
+                rows={14}
+                value={form.content}
+                onChange={(e) => setForm({ ...form, content: e.target.value })}
+                placeholder="Nội dung bài viết…"
+              />
             </div>
           </Field>
 
@@ -257,7 +374,11 @@ export function PostManager({ posts }: { posts: PostRow[] }) {
             <Label htmlFor="p-pub" className="font-normal">
               Xuất bản (hiện trên website)
             </Label>
-            <Switch id="p-pub" checked={form.isPublished} onCheckedChange={(v) => setForm({ ...form, isPublished: v })} />
+            <Switch
+              id="p-pub"
+              checked={form.isPublished}
+              onCheckedChange={(v) => setForm({ ...form, isPublished: v })}
+            />
           </div>
 
           <div className="flex items-center justify-end gap-3 border-t border-[var(--color-border)] pt-4">
@@ -277,7 +398,11 @@ export function PostManager({ posts }: { posts: PostRow[] }) {
   /* ------- LIST ------- */
   return (
     <div>
-      <div className="mb-6 flex justify-end">
+      <div className="mb-6 flex flex-wrap justify-end gap-3">
+        <Button variant="outline" onClick={addSamples} loading={addingSamples}>
+          <Library aria-hidden />
+          Thêm bài mẫu
+        </Button>
         <Button variant="accent" onClick={() => setForm({ ...EMPTY })}>
           <FilePlus2 aria-hidden />
           Bài viết mới
@@ -315,12 +440,18 @@ export function PostManager({ posts }: { posts: PostRow[] }) {
                       {p.isPublished ? 'Đã xuất bản' : 'Nháp'}
                     </Badge>
                   </td>
-                  <td className="px-4 py-3 whitespace-nowrap text-[var(--color-muted)]">{fmt(p.updatedAt)}</td>
+                  <td className="px-4 py-3 whitespace-nowrap text-[var(--color-muted)]">
+                    {fmt(p.updatedAt)}
+                  </td>
                   <td className="px-4 py-3">
                     <div className="flex items-center justify-end gap-1.5">
                       {p.isPublished ? (
                         <Button asChild variant="ghost" size="icon-sm" aria-label="Xem bài">
-                          <Link href={`/thu-vien/${p.slug}`} target="_blank" rel="noopener noreferrer">
+                          <Link
+                            href={`/thu-vien/${p.slug}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
                             <ExternalLink aria-hidden />
                           </Link>
                         </Button>
@@ -330,11 +461,21 @@ export function PostManager({ posts }: { posts: PostRow[] }) {
                         Sửa
                       </Button>
                       {confirmId === p.id ? (
-                        <Button variant="ghost" size="sm" className="text-[var(--color-danger)]" onClick={() => remove(p)}>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="text-[var(--color-danger)]"
+                          onClick={() => remove(p)}
+                        >
                           Chắc chắn?
                         </Button>
                       ) : (
-                        <Button variant="ghost" size="icon-sm" aria-label="Xoá" onClick={() => setConfirmId(p.id)}>
+                        <Button
+                          variant="ghost"
+                          size="icon-sm"
+                          aria-label="Xoá"
+                          onClick={() => setConfirmId(p.id)}
+                        >
                           <Trash2 aria-hidden />
                         </Button>
                       )}

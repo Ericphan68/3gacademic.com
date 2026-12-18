@@ -37,6 +37,25 @@ function ArticleBody({ content }: { content: string }) {
             />
           );
         }
+        // "## Tiêu đề nhỏ" và "- gạch đầu dòng" (bài mẫu dùng hai kiểu này).
+        if (line.startsWith('## ')) {
+          return (
+            <h2 key={i} className="pt-4 text-2xl leading-snug">
+              {line.slice(3)}
+            </h2>
+          );
+        }
+        if (line.startsWith('- ')) {
+          return (
+            <p key={i} className="relative mt-2! pl-6">
+              <span
+                className="absolute top-[0.8em] left-1.5 size-1.5 rounded-full bg-[var(--color-accent)]"
+                aria-hidden
+              />
+              {line.slice(2)}
+            </p>
+          );
+        }
         return (
           <p key={i} className="whitespace-pre-line">
             {raw}
@@ -51,7 +70,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const post = await getPublishedPost(slug);
   if (!post) {
-    return buildMetadata({ title: 'Bài viết', description: 'Thư Viện Lotus Golf Center', path: `/thu-vien/${slug}` });
+    return buildMetadata({
+      title: 'Bài viết',
+      description: 'Khám phá & tin tức — Lotus Golf',
+      path: `/thu-vien/${slug}`,
+    });
   }
   return buildMetadata({
     title: post.title,
@@ -73,7 +96,10 @@ export default async function PostDetailPage({ params }: { params: Promise<{ slu
         className="relative flex min-h-[18rem] items-end bg-cover bg-center md:min-h-[24rem]"
         style={{ backgroundImage: `url(${post.coverImage || MEDIA.hero.about})` }}
       >
-        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/40 to-black/20" aria-hidden />
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/40 to-black/20"
+          aria-hidden
+        />
         <div className="container-lotus relative py-10 md:py-14">
           {post.category ? (
             <Badge variant="gold" size="sm" className="mb-3">
@@ -108,13 +134,11 @@ export default async function PostDetailPage({ params }: { params: Promise<{ slu
 
           <ArticleBody content={post.content} />
 
-
-
           <div className="mt-10 border-t border-[var(--color-border)] pt-6">
             <Button asChild variant="outline">
               <Link href="/thu-vien">
                 <ArrowLeft aria-hidden />
-                Về Thư Viện
+                Về Khám phá & tin tức
               </Link>
             </Button>
           </div>

@@ -216,7 +216,7 @@ export async function HomePage({ lang }: { lang: SiteLang }) {
             />
             <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-xl)]">
               <Image
-                src={MEDIA.facility.lounge}
+                src={MEDIA.restaurant.pond}
                 alt={t.restaurantAlt}
                 fill
                 sizes="(min-width: 1024px) 40vw, 100vw"

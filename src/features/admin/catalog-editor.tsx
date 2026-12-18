@@ -302,47 +302,56 @@ export function CatalogEditor({ initial }: { initial: Catalog }) {
           {catalog.promos.map((p) => (
             <div
               key={p.id}
-              className="grid gap-3 rounded-[var(--radius-md)] border border-[var(--color-border)] p-3 md:grid-cols-[2fr_3fr_2fr_auto] md:items-end"
+              className="flex gap-3 rounded-[var(--radius-md)] border border-[var(--color-border)] p-3"
             >
-              <Field label="Tiêu đề" htmlFor={`${p.id}-title`}>
-                <Input
-                  id={`${p.id}-title`}
-                  value={p.title}
-                  onChange={(e) => setPromo(p.id, { title: e.target.value })}
-                />
-              </Field>
-              <Field label="Nội dung" htmlFor={`${p.id}-desc`}>
-                <Input
-                  id={`${p.id}-desc`}
-                  value={p.description}
-                  onChange={(e) => setPromo(p.id, { description: e.target.value })}
-                />
-              </Field>
-              <Field label="Thời gian áp dụng" htmlFor={`${p.id}-period`}>
-                <Input
-                  id={`${p.id}-period`}
-                  value={p.period}
-                  onChange={(e) => setPromo(p.id, { period: e.target.value })}
-                />
-              </Field>
-              <div className="flex items-center gap-3 pb-2">
-                <Toggle
-                  id={`${p.id}-vis`}
-                  label="Hiện"
-                  checked={p.visible}
-                  onChange={(visible) => setPromo(p.id, { visible })}
-                />
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  aria-label={`Xoá ${p.title}`}
-                  className="text-[var(--color-danger)]"
-                  onClick={() =>
-                    setCatalog((c) => ({ ...c, promos: c.promos.filter((x) => x.id !== p.id) }))
-                  }
-                >
-                  <Trash2 aria-hidden />
-                </Button>
+              <ImagePicker
+                id={`${p.id}-img`}
+                shape="square"
+                value={p.image}
+                onChange={(image) => setPromo(p.id, { image })}
+                onRemove={() => setPromo(p.id, { image: undefined })}
+              />
+              <div className="grid min-w-0 flex-1 gap-3 md:grid-cols-[2fr_3fr_2fr_auto] md:items-end">
+                <Field label="Tiêu đề" htmlFor={`${p.id}-title`}>
+                  <Input
+                    id={`${p.id}-title`}
+                    value={p.title}
+                    onChange={(e) => setPromo(p.id, { title: e.target.value })}
+                  />
+                </Field>
+                <Field label="Nội dung" htmlFor={`${p.id}-desc`}>
+                  <Input
+                    id={`${p.id}-desc`}
+                    value={p.description}
+                    onChange={(e) => setPromo(p.id, { description: e.target.value })}
+                  />
+                </Field>
+                <Field label="Thời gian áp dụng" htmlFor={`${p.id}-period`}>
+                  <Input
+                    id={`${p.id}-period`}
+                    value={p.period}
+                    onChange={(e) => setPromo(p.id, { period: e.target.value })}
+                  />
+                </Field>
+                <div className="flex items-center gap-3 pb-2">
+                  <Toggle
+                    id={`${p.id}-vis`}
+                    label="Hiện"
+                    checked={p.visible}
+                    onChange={(visible) => setPromo(p.id, { visible })}
+                  />
+                  <Button
+                    variant="ghost"
+                    size="icon-sm"
+                    aria-label={`Xoá ${p.title}`}
+                    className="text-[var(--color-danger)]"
+                    onClick={() =>
+                      setCatalog((c) => ({ ...c, promos: c.promos.filter((x) => x.id !== p.id) }))
+                    }
+                  >
+                    <Trash2 aria-hidden />
+                  </Button>
+                </div>
               </div>
             </div>
           ))}

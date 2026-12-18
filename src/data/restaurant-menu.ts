@@ -567,11 +567,34 @@ const MENU: Record<string, MenuRow[]> = {
   ],
 };
 
+/**
+ * Combo — hiện thành mục nổi bật (ảnh lớn) trên trang Nhà hàng, phía trên thực đơn.
+ * Món nào trong Admin có nhóm "Combo" đều được hiện ở mục này.
+ */
+export const COMBO_CATEGORY = 'Combo';
+
+const COMBOS: MenuItem[] = [
+  {
+    id: 'nh-combo-599',
+    name: 'Combo 599 — Đại tiệc sum vầy',
+    category: COMBO_CATEGORY,
+    price: 599_000,
+    unit: 'Combo',
+    description:
+      'Thưởng thức trọn vẹn hương vị Việt — một bàn tiệc đủ món cho cả nhóm, giữa không gian sân vườn ngoài trời. Nhân viên tư vấn món khi gọi xác nhận đặt bàn.',
+    image: '/images/restaurant/combo-599.jpg',
+    visible: true,
+  },
+];
+
 // Ảnh minh hoạ có sẵn — thay bằng ảnh thật trong Admin → Dịch vụ & giá.
-export const RESTAURANT_MENU: MenuItem[] = withImages(buildMenu('nh', MENU), {
-  'Nước ép cam': fnbImage(4),
-  'Nước ép cà rốt': fnbImage(6),
-  'Cà phê đen (đá / nóng)': fnbImage(3),
-  'Cà phê sữa đá': fnbImage(7),
-  'Bạc sỉu (đá / nóng)': fnbImage(5),
-});
+export const RESTAURANT_MENU: MenuItem[] = [
+  ...COMBOS,
+  ...withImages(buildMenu('nh', MENU), {
+    'Nước ép cam': fnbImage(4),
+    'Nước ép cà rốt': fnbImage(6),
+    'Cà phê đen (đá / nóng)': fnbImage(3),
+    'Cà phê sữa đá': fnbImage(7),
+    'Bạc sỉu (đá / nóng)': fnbImage(5),
+  }),
+];

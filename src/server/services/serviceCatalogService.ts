@@ -67,6 +67,7 @@ export const catalogSchema = z.object({
         title: text(120).min(1),
         description: text(500),
         period: text(120),
+        image: text(300).optional(),
         visible: z.boolean(),
       }),
     )

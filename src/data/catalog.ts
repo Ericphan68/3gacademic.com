@@ -50,6 +50,8 @@ export interface Promo {
   description: string;
   /** Thời gian áp dụng hiển thị, ví dụ "Thứ 2 – Thứ 6, 06:00 – 09:00". */
   period: string;
+  /** Ảnh poster khuyến mãi (tuỳ chọn). */
+  image?: string;
   visible: boolean;
 }
 
@@ -114,7 +116,8 @@ export const DEFAULT_CATALOG: Catalog = {
       price: 500000,
       unit: 'người',
       duration: '4 giờ',
-      description: 'HLV trưởng hướng dẫn theo nhóm từ cầm gậy, swing đến chơi thử mini golf. Có suất ăn nhẹ.',
+      description:
+        'HLV trưởng hướng dẫn theo nhóm từ cầm gậy, swing đến chơi thử mini golf. Có suất ăn nhẹ.',
       featured: true,
       visible: true,
     },
@@ -134,7 +137,8 @@ export const DEFAULT_CATALOG: Catalog = {
       name: 'Khoá cơ bản cho người mới',
       price: 0,
       unit: 'khoá',
-      description: 'Từ cách cầm gậy, tư thế đứng bóng đến cú swing hoàn chỉnh. Số buổi theo tiến độ của bạn.',
+      description:
+        'Từ cách cầm gậy, tư thế đứng bóng đến cú swing hoàn chỉnh. Số buổi theo tiến độ của bạn.',
       visible: true,
     },
     {
@@ -143,7 +147,8 @@ export const DEFAULT_CATALOG: Catalog = {
       name: 'Học nhóm 2 – 4 người',
       price: 0,
       unit: 'nhóm',
-      description: 'Học cùng bạn bè, gia đình hoặc đồng nghiệp — vui hơn và tiết kiệm hơn học riêng.',
+      description:
+        'Học cùng bạn bè, gia đình hoặc đồng nghiệp — vui hơn và tiết kiệm hơn học riêng.',
       visible: true,
     },
     {
@@ -161,7 +166,8 @@ export const DEFAULT_CATALOG: Catalog = {
       name: 'Kèm ra sân 9 hố',
       price: 0,
       unit: 'vòng',
-      description: 'Huấn luyện viên đi cùng bạn một vòng 9 hố, hướng dẫn luật chơi, cách tính điểm và chiến thuật.',
+      description:
+        'Huấn luyện viên đi cùng bạn một vòng 9 hố, hướng dẫn luật chơi, cách tính điểm và chiến thuật.',
       visible: true,
     },
     {
@@ -170,7 +176,8 @@ export const DEFAULT_CATALOG: Catalog = {
       name: 'Kèm riêng 1 kèm 1',
       price: 0,
       unit: 'buổi',
-      description: 'Lộ trình riêng theo trình độ và mục tiêu của bạn. Lotus sẽ gọi tư vấn và báo giá.',
+      description:
+        'Lộ trình riêng theo trình độ và mục tiêu của bạn. Lotus sẽ gọi tư vấn và báo giá.',
       visible: true,
     },
   ],
@@ -190,11 +197,30 @@ export const DEFAULT_CATALOG: Catalog = {
   },
   promos: [
     {
+      id: 'km-thu-tu',
+      title: 'Ngày Thứ Tư — 1 vòng 9 hố 200.000đ',
+      description:
+        'Mỗi thứ Tư, ra sân một vòng 9 hố chỉ 200.000đ/người. Thỏa sức chơi golf, lan tỏa niềm vui!',
+      period: 'Thứ 4 hằng tuần, 09:00 – 15:00',
+      image: '/images/promos/khuyen-mai-thu-tu.jpg',
+      visible: true,
+    },
+    {
+      id: 'km-gio-vang-luyen-tap',
+      title: 'Giờ vàng luyện tập — 100 bóng 150.000đ',
+      description:
+        'Thứ 2 đến thứ 6, trong khung 09:00 – 15:00: gói 100 bóng tập chỉ 150.000đ. Ưu đãi tập luyện mỗi ngày.',
+      period: 'Thứ 2 – Thứ 6, 09:00 – 15:00',
+      image: '/images/promos/gio-vang-luyen-tap.jpg',
+      visible: true,
+    },
+    // Chương trình mẫu cũ — tạm ẩn vì trùng tên "Giờ vàng"; bật lại trong Admin nếu cần.
+    {
       id: 'km-gio-sang',
       title: 'Giờ vàng buổi sáng',
       description: 'Giảm 20% gói bóng tập khi đến trước 09:00.',
       period: 'Thứ 2 – Thứ 6, 06:00 – 09:00',
-      visible: true,
+      visible: false,
     },
     {
       id: 'km-nhom-4',
@@ -242,7 +268,10 @@ export function estimatePrice(catalog: Catalog, input: EstimateInput): Estimate 
   const people = Math.max(1, Math.floor(input.people));
   const lines = [{ label: `${service.name} × ${people}`, amount: service.price * people }];
   if (input.clubRental && catalog.clubRental.visible && catalog.clubRental.price > 0) {
-    lines.push({ label: `Thuê gậy × ${people} ${catalog.clubRental.unit}`, amount: catalog.clubRental.price * people });
+    lines.push({
+      label: `Thuê gậy × ${people} ${catalog.clubRental.unit}`,
+      amount: catalog.clubRental.price * people,
+    });
   }
   return { total: lines.reduce((sum, l) => sum + l.amount, 0), lines };
 }

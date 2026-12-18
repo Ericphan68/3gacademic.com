@@ -48,13 +48,6 @@ export const MAIN_NAV: MainNavEntry[] = [
         description: 'Câu chuyện, giá trị và đội ngũ',
       },
       {
-        label: 'Tin tức',
-        labelEn: 'News',
-        labelKo: '뉴스',
-        href: '/thu-vien',
-        description: 'Tin mới, sự kiện và bài viết',
-      },
-      {
         label: 'Câu hỏi thường gặp',
         labelEn: 'FAQ',
         labelKo: '자주 묻는 질문',
@@ -187,6 +180,36 @@ export const MAIN_NAV: MainNavEntry[] = [
     ],
   },
   { label: 'Khuyến mãi', labelEn: 'Offers', labelKo: '프로모션', href: '/khuyen-mai' },
+  // Trang /thu-vien chỉ có tiếng Việt → bản EN/KO ẩn mục này.
+  {
+    label: 'Khám phá & tin tức',
+    labelEn: 'Discover & news',
+    labelKo: '골프 지식 & 뉴스',
+    href: '/thu-vien',
+    children: [
+      {
+        label: 'Kiến thức golf',
+        labelEn: 'Golf knowledge',
+        labelKo: '골프 지식',
+        href: '/thu-vien#kien-thuc',
+        description: 'Nhập môn, kỹ thuật, luật, dụng cụ, văn hoá sân',
+      },
+      {
+        label: 'Tin tức & sự kiện',
+        labelEn: 'News & events',
+        labelKo: '뉴스 & 이벤트',
+        href: '/thu-vien#tin-tuc',
+        description: 'Thông báo, giải đấu, ngày hội',
+      },
+      {
+        label: 'Câu hỏi thường gặp',
+        labelEn: 'FAQ',
+        labelKo: '자주 묻는 질문',
+        href: '/faq',
+        description: 'Giải đáp nhanh trước khi đến sân',
+      },
+    ],
+  },
   { label: 'Liên hệ', labelEn: 'Contact', labelKo: '문의하기', href: '/contact' },
 ];
 
@@ -204,7 +227,7 @@ export const MOBILE_NAV_GROUPS: NavGroup[] = [
         labelKo: '로터스 골프 소개',
         href: '/about',
       },
-      { label: 'Tin tức', labelEn: 'News', labelKo: '뉴스', href: '/thu-vien' },
+      { label: 'Khám phá & tin tức', labelEn: 'News', labelKo: '뉴스', href: '/thu-vien' },
     ],
   },
   {
@@ -361,7 +384,7 @@ export const FOOTER_NAV: NavGroup[] = [
     titleKo: '정보',
     items: [
       { label: 'Về chúng tôi', labelEn: 'About', labelKo: '회사 소개', href: '/about' },
-      { label: 'Tin tức', labelEn: 'News', labelKo: '뉴스', href: '/thu-vien' },
+      { label: 'Khám phá & tin tức', labelEn: 'News', labelKo: '뉴스', href: '/thu-vien' },
       { label: 'Câu hỏi thường gặp', labelEn: 'FAQ', labelKo: '자주 묻는 질문', href: '/faq' },
       { label: 'Liên hệ', labelEn: 'Contact', labelKo: '문의하기', href: '/contact' },
     ],

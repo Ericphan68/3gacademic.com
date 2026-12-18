@@ -11,8 +11,22 @@ export function PromoTiles({ tiles }: { tiles: PromoTile[] }) {
   return (
     <div className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
       {tiles.map((tile) => {
+        // Không nhãn, không tiêu đề = poster đã thiết kế sẵn chữ → hiện trọn ảnh,
+        // phần thừa hai bên lấp bằng chính ảnh đó làm mờ.
+        const poster = !tile.title && !tile.label;
         const body = (
           <>
+            {poster ? (
+              <Image
+                src={tile.image}
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 25vw, 50vw"
+                unoptimized={isUploadedImage(tile.image)}
+                className="scale-125 object-cover opacity-70 blur-xl"
+                aria-hidden
+              />
+            ) : null}
             <Image
               src={tile.image}
               alt=""
@@ -21,7 +35,11 @@ export function PromoTiles({ tiles }: { tiles: PromoTile[] }) {
               placeholder="blur"
               blurDataURL={BLUR_DATA_URL}
               unoptimized={isUploadedImage(tile.image)}
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
+              className={
+                poster
+                  ? 'object-contain transition-transform duration-500 group-hover:scale-[1.03]'
+                  : 'object-cover transition-transform duration-500 group-hover:scale-105'
+              }
             />
             {tile.title || tile.label ? (
               <>
@@ -58,7 +76,7 @@ export function PromoTiles({ tiles }: { tiles: PromoTile[] }) {
             key={tile.id}
             href={tile.link}
             className={className}
-            aria-label={tile.title || tile.label || 'Lotus Golf'}
+            aria-label={tile.title || tile.label || (tile.link.includes('khuyen-mai') ? 'Xem khuyến mãi' : 'Lotus Golf')}
           >
             {body}
           </Link>

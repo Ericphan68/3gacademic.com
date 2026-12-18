@@ -73,7 +73,10 @@ export async function listPublishedPosts(): Promise<PostCard[]> {
         publishedAt: true,
       },
     });
-    return rows.map((r) => ({ ...r, publishedAt: r.publishedAt ? r.publishedAt.toISOString() : null }));
+    return rows.map((r) => ({
+      ...r,
+      publishedAt: r.publishedAt ? r.publishedAt.toISOString() : null,
+    }));
   } catch {
     return [];
   }
@@ -103,7 +106,10 @@ export async function getPublishedPost(slug: string): Promise<PostFull | null> {
 /** Slug của các bài đã xuất bản — cho generateStaticParams. */
 export async function getPublishedSlugs(): Promise<string[]> {
   try {
-    const rows = await prisma.post.findMany({ where: { isPublished: true }, select: { slug: true } });
+    const rows = await prisma.post.findMany({
+      where: { isPublished: true },
+      select: { slug: true },
+    });
     return rows.map((r) => r.slug);
   } catch {
     return [];
@@ -202,7 +208,10 @@ export async function createPost(input: PostInput) {
 }
 
 export async function updatePost(id: string, input: PostInput) {
-  const current = await prisma.post.findUnique({ where: { id }, select: { publishedAt: true, isPublished: true } });
+  const current = await prisma.post.findUnique({
+    where: { id },
+    select: { publishedAt: true, isPublished: true },
+  });
   const slug = await uniqueSlug(input.slug || input.title, id);
   return prisma.post.update({
     where: { id },
@@ -216,7 +225,9 @@ export async function updatePost(id: string, input: PostInput) {
       author: input.author || null,
       isPublished: input.isPublished,
       // Ghi mốc xuất bản lần đầu; giữ nguyên nếu đã có.
-      publishedAt: input.isPublished ? (current?.publishedAt ?? new Date()) : current?.publishedAt ?? null,
+      publishedAt: input.isPublished
+        ? (current?.publishedAt ?? new Date())
+        : (current?.publishedAt ?? null),
     },
     select: { id: true, slug: true },
   });
@@ -224,4 +235,37 @@ export async function updatePost(id: string, input: PostInput) {
 
 export async function deletePost(id: string) {
   return prisma.post.delete({ where: { id } });
+}
+
+/**
+ * Chèn bài mẫu (src/data/sample-posts.ts) — chỉ thêm bài CHƯA có (theo slug), không
+ * sửa / xoá bài nào đang có. Bài đăng ngay được xếp ngày lùi dần để giữ thứ tự.
+ */
+export async function insertSamplePosts(
+  samples: (PostInput & { slug: string })[],
+): Promise<{ added: number; skipped: number }> {
+  const existing = await prisma.post.findMany({
+    where: { slug: { in: samples.map((s) => s.slug) } },
+    select: { slug: true },
+  });
+  const have = new Set(existing.map((e) => e.slug));
+  const fresh = samples.filter((s) => !have.has(s.slug));
+  const now = Date.now();
+  if (fresh.length) {
+    await prisma.post.createMany({
+      data: fresh.map((s, i) => ({
+        slug: s.slug,
+        title: s.title,
+        summary: s.summary || null,
+        content: s.content,
+        coverImage: s.coverImage || null,
+        category: s.category || null,
+        author: s.author || null,
+        isPublished: s.isPublished,
+        publishedAt: s.isPublished ? new Date(now - i * 60_000) : null,
+      })),
+      skipDuplicates: true,
+    });
+  }
+  return { added: fresh.length, skipped: samples.length - fresh.length };
 }

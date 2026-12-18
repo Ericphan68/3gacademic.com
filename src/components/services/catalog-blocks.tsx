@@ -170,17 +170,33 @@ export function PromoGrid({ promos, lang = 'vi' }: { promos: Promo[]; lang?: Sit
   return (
     <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {items.map((promo) => (
-        <Card key={promo.id} className="flex flex-col p-6">
-          <Tag className="size-6 text-[var(--color-champagne-500)]" aria-hidden />
-          <h3 className="mt-4 text-lg font-medium">{promo.title}</h3>
-          <p className="mt-2 flex-1 text-sm leading-relaxed text-[var(--color-muted)]">
-            {promo.description}
-          </p>
-          {promo.period ? (
-            <p className="mt-4 text-xs font-medium tracking-wide text-[var(--color-accent)] uppercase">
-              {promo.period}
-            </p>
+        <Card key={promo.id} className="flex flex-col overflow-hidden">
+          {promo.image ? (
+            // Poster giữ nguyên tỉ lệ (vuông hay ngang đều không bị cắt chữ).
+            <Image
+              src={promo.image}
+              alt={promo.title}
+              width={1600}
+              height={1600}
+              sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+              className="h-auto w-full bg-[var(--color-muted-surface)]"
+              unoptimized={isUploadedImage(promo.image)}
+            />
           ) : null}
+          <div className="flex flex-1 flex-col p-6">
+            {promo.image ? null : (
+              <Tag className="mb-4 size-6 text-[var(--color-champagne-500)]" aria-hidden />
+            )}
+            <h3 className="text-lg font-medium">{promo.title}</h3>
+            <p className="mt-2 flex-1 text-sm leading-relaxed text-[var(--color-muted)]">
+              {promo.description}
+            </p>
+            {promo.period ? (
+              <p className="mt-4 text-xs font-medium tracking-wide text-[var(--color-accent)] uppercase">
+                {promo.period}
+              </p>
+            ) : null}
+          </div>
         </Card>
       ))}
     </div>
