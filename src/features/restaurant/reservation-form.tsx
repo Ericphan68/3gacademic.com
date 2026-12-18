@@ -15,6 +15,7 @@ import {
 import { RESTAURANT_SERVICE_ID, TIME_SLOTS } from '@/data/catalog';
 import type { SiteLang } from '@/lib/i18n/site';
 import { cn } from '@/lib/utils';
+import { isValidPhone } from '@/lib/phone';
 
 /** Giá trị gửi về Admin — luôn bằng tiếng Việt để nhân viên đọc. */
 const OCCASIONS = [
@@ -56,7 +57,8 @@ const T = {
     occasions: ['Casual dining', 'Birthday', 'Company party', 'Post-tournament dinner', 'Other'],
     errDateTime: 'Please choose a date and time.',
     errName: 'Please enter your full name.',
-    errPhone: 'Please enter a valid Vietnamese phone number (starting with 0 or +84).',
+    errPhone:
+      'Please enter a valid phone number (Vietnamese, or international with country code, e.g. +82…).',
     errSend: "We couldn't send your request. Please try again or call our hotline.",
     errNetwork: 'Connection lost. Please try again or call our hotline.',
     doneTitle: 'Reservation request received',
@@ -83,7 +85,7 @@ const T = {
     occasions: ['일반 식사', '생일', '회사 회식', '골프 대회 후 연회', '기타'],
     errDateTime: '날짜와 시간을 선택해 주세요.',
     errName: '성함을 입력해 주세요.',
-    errPhone: '올바른 베트남 전화번호를 입력해 주세요 (0 또는 +84로 시작).',
+    errPhone: '올바른 전화번호를 입력해 주세요 (베트남 번호 또는 국가번호 포함, 예: +82…).',
     errSend: '요청을 보내지 못했습니다. 다시 시도하시거나 핫라인으로 전화해 주세요.',
     errNetwork: '연결이 끊어졌습니다. 다시 시도하시거나 핫라인으로 전화해 주세요.',
     doneTitle: '테이블 예약 요청이 접수되었습니다',
@@ -136,7 +138,7 @@ export function ReservationForm({ hotline, lang = 'vi' }: { hotline: string; lan
     setError(null);
     if (!date || !time) return setError(t.errDateTime);
     if (fullName.trim().length < 2) return setError(t.errName);
-    if (!/^(0|\+84)\d{9,10}$/.test(phone.replace(/[\s.-]/g, ''))) return setError(t.errPhone);
+    if (!isValidPhone(phone)) return setError(t.errPhone);
 
     setSending(true);
     try {

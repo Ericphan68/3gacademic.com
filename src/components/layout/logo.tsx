@@ -34,46 +34,45 @@ export function Logo({
   inverse = false,
   className,
   href = '/',
+  size = 'md',
 }: {
+  /** Nền tối: chữ LOTUS GOLF màu trắng. */
   inverse?: boolean;
-  /** Giữ để tương thích chỗ gọi cũ — logo mới chỉ có chữ LOTUS GOLF. */
+  /** Giữ để tương thích chỗ gọi cũ. */
   compact?: boolean;
   className?: string;
   /** Trang chủ theo ngôn ngữ (/ , /en, /ko). */
   href?: string;
+  /** md: thanh menu; lg: chân trang. */
+  size?: 'md' | 'lg';
 }) {
+  /*
+   * Logo gốc: khiên nền xanh, chữ L + hoa sen + cờ màu trắng; bên ngoài khiên trong suốt.
+   * Chữ LOTUS GOLF bên dưới: xanh logo trên nền sáng, trắng trên nền tối.
+   */
+  const dims = size === 'lg' ? { width: 110, height: 96 } : { width: 74, height: 64 };
+  const imgClass = cn('w-auto', size === 'lg' ? 'h-24' : 'h-14 md:h-16');
   return (
     <Link
       href={href}
       aria-label="Lotus Golf"
-      className={cn('group flex shrink-0 items-center gap-2.5', className)}
+      className={cn('flex shrink-0 items-center', className)}
     >
-      {/* Khiên Lotus Golf: bản trắng trên nền tối, bản xanh trên nền sáng. */}
       <Image
-        src={inverse ? '/images/logo-mark-white.png' : '/images/logo-mark-green.png'}
+        src={inverse ? '/images/logo-full-white.png' : '/images/logo-full-green.png'}
         alt=""
-        width={260}
-        height={256}
-        priority
-        className={cn('h-10 w-auto md:h-11', !inverse && 'dark:hidden')}
+        {...dims}
+        priority={size === 'md'}
+        className={cn(imgClass, !inverse && 'dark:hidden')}
       />
       {!inverse ? (
         <Image
-          src="/images/logo-mark-white.png"
+          src="/images/logo-full-white.png"
           alt=""
-          width={260}
-          height={256}
-          className="hidden h-10 w-auto md:h-11 dark:block"
+          {...dims}
+          className={cn(imgClass, 'hidden dark:block')}
         />
       ) : null}
-      <span
-        className={cn(
-          'font-[family-name:var(--font-display)] text-[16px] font-semibold tracking-[0.08em] whitespace-nowrap sm:text-[19px]',
-          inverse ? 'text-white' : 'text-[var(--color-foreground)]',
-        )}
-      >
-        LOTUS GOLF
-      </span>
     </Link>
   );
 }

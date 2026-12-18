@@ -58,7 +58,7 @@ export function FooterBody({ contact }: { contact: ContactSettings }) {
         <div className="grid gap-12 lg:grid-cols-[1.15fr_2fr]">
           {/* Cột thương hiệu */}
           <div>
-            <Logo inverse href={localePath(lang, '/')} />
+            <Logo inverse size="lg" href={localePath(lang, '/')} />
             <p className="mt-5 max-w-sm text-sm leading-relaxed">{t.tagline}</p>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-[var(--color-navy-200)]">
               {t.description}

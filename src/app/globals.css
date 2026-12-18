@@ -82,8 +82,11 @@
   --color-ring: #2f6b4f;
 
   /* --- Typography --- */
-  --font-display: var(--font-playfair), var(--font-noto-serif-kr), Georgia, 'Times New Roman', serif;
-  --font-sans: var(--font-be-vietnam), var(--font-noto-sans-kr), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display:
+    var(--font-playfair), var(--font-noto-serif-kr), Georgia, 'Times New Roman', serif;
+  --font-sans:
+    var(--font-be-vietnam), var(--font-noto-sans-kr), ui-sans-serif, system-ui, -apple-system,
+    sans-serif;
 
   /* --- Radius --- */
   --radius-xs: 4px;
@@ -209,31 +212,16 @@
    Components / utilities dùng lại
    ============================================================ */
 @layer components {
+  /*
+   * Khung nội dung — lề hai bên hẹp, nội dung rộng (giống Vina Seafood):
+   * lề = 2,6% chiều rộng màn hình (tối thiểu 20px, tối đa 48px),
+   * nội dung rộng tối đa ~1384px.
+   */
   .container-lotus {
     width: 100%;
     margin-inline: auto;
-    padding-inline: 1.25rem;
-    max-width: 80rem;
-  }
-
-  @media (min-width: 768px) {
-    .container-lotus {
-      padding-inline: 2rem;
-    }
-  }
-
-  @media (min-width: 1280px) {
-    .container-lotus {
-      padding-inline: 2.5rem;
-    }
-  }
-
-  /* Màn hình lớn: nới container để bố cục thoáng hơn và menu ngang đủ chỗ. */
-  @media (min-width: 1536px) {
-    .container-lotus {
-      max-width: 88rem;
-      padding-inline: 3rem;
-    }
+    padding-inline: clamp(1.25rem, 2.6vw, 3rem);
+    max-width: 92.5rem;
   }
 
   /* Khoảng cách giữa các phần — gọn, kiểu trang bán hàng (trước: 4 / 5.5 / 7rem) */
