@@ -17,7 +17,8 @@ const buttonVariants = cva(
         gold: 'bg-[var(--color-champagne-300)] text-[var(--color-navy-800)] shadow-[var(--shadow-subtle)] hover:bg-[var(--color-champagne-400)] active:scale-[0.98]',
         outline:
           'border border-[var(--color-border-strong)] bg-transparent text-[var(--color-foreground)] hover:border-[var(--color-accent)] hover:bg-[var(--color-golf-50)] active:scale-[0.98]',
-        ghost: 'bg-transparent text-[var(--color-foreground)] hover:bg-[var(--color-muted-surface)]',
+        ghost:
+          'bg-transparent text-[var(--color-foreground)] hover:bg-[var(--color-muted-surface)]',
         subtle:
           'bg-[var(--color-muted-surface)] text-[var(--color-foreground)] hover:bg-[var(--color-stone-200)]',
         link: 'bg-transparent text-[var(--color-accent)] underline-offset-4 hover:underline',
@@ -25,7 +26,7 @@ const buttonVariants = cva(
         inverse:
           'bg-white/95 text-[var(--color-navy-800)] backdrop-blur-sm hover:bg-white active:scale-[0.98]',
         'inverse-outline':
-          'border border-white/50 bg-white/5 text-white backdrop-blur-sm hover:border-white hover:bg-white/15 active:scale-[0.98]',
+          'border border-white/70 bg-black/25 text-white backdrop-blur-sm hover:border-white hover:bg-white/15 active:scale-[0.98]',
       },
       size: {
         sm: 'h-9 px-3.5 text-[13px] [&_svg]:size-4',
@@ -47,21 +48,34 @@ const buttonVariants = cva(
 );
 
 export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
+  extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
   asChild?: boolean;
   loading?: boolean;
 }
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  { className, variant, size, block, asChild = false, loading = false, children, disabled, ...props },
+  {
+    className,
+    variant,
+    size,
+    block,
+    asChild = false,
+    loading = false,
+    children,
+    disabled,
+    ...props
+  },
   ref,
 ) {
   const Comp = asChild ? Slot : 'button';
 
   if (asChild) {
     return (
-      <Comp ref={ref} className={cn(buttonVariants({ variant, size, block, className }))} {...props}>
+      <Comp
+        ref={ref}
+        className={cn(buttonVariants({ variant, size, block, className }))}
+        {...props}
+      >
         {children}
       </Comp>
     );

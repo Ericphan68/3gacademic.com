@@ -333,6 +333,22 @@ export function CatalogEditor({ initial }: { initial: Catalog }) {
                     onChange={(e) => setPromo(p.id, { period: e.target.value })}
                   />
                 </Field>
+                <Field label="Link nút (tuỳ chọn)" htmlFor={`${p.id}-link`}>
+                  <Input
+                    id={`${p.id}-link`}
+                    value={p.link ?? ''}
+                    placeholder="/dat-lich hoặc tel:0917999148"
+                    onChange={(e) => setPromo(p.id, { link: e.target.value || undefined })}
+                  />
+                </Field>
+                <Field label="Tự ẩn sau ngày (tuỳ chọn)" htmlFor={`${p.id}-until`}>
+                  <Input
+                    id={`${p.id}-until`}
+                    type="date"
+                    value={p.until ?? ''}
+                    onChange={(e) => setPromo(p.id, { until: e.target.value || undefined })}
+                  />
+                </Field>
                 <div className="flex items-center gap-3 pb-2">
                   <Toggle
                     id={`${p.id}-vis`}

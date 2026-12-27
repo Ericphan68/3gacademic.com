@@ -1,4 +1,4 @@
-import { fnbImage } from '@/constants/media';
+import { fnbImage, MEDIA } from '@/constants/media';
 import type { FnbCategory, FnbItem } from '@/types';
 
 /**
@@ -214,7 +214,7 @@ export const LOUNGE_SPACES = [
     description:
       'Không gian trong nhà điều hoà, ghế sofa thấp và bàn làm việc nhỏ. Phù hợp để nghỉ giữa buổi hoặc trao đổi công việc ngắn.',
     features: ['Điều hoà', 'Wifi tốc độ cao', 'Ổ cắm tại mỗi bàn', 'Khu yên tĩnh'],
-    image: '/images/facility-lounge.jpg',
+    image: MEDIA.lotus.hutChairs,
   },
   {
     id: 'lounge-outdoor',
@@ -222,7 +222,7 @@ export const LOUNGE_SPACES = [
     description:
       'Khu ghế ngoài trời nhìn thẳng ra thảm tập, có mái che và quạt phun sương. Đây là nơi phần lớn khách chọn ngồi vào buổi chiều muộn.',
     features: ['Mái che', 'Quạt phun sương', 'Nhìn ra sân tập', 'Cho phép nhóm đông'],
-    image: '/images/facility-networking.jpg',
+    image: MEDIA.lotus.hutTable,
   },
   {
     id: 'lounge-delivery',
@@ -230,6 +230,6 @@ export const LOUNGE_SPACES = [
     description:
       'Đặt món qua website hoặc báo nhân viên, đồ được mang đến tận vị trí tập của bạn trong khoảng 10–15 phút.',
     features: ['Giao tận bay', 'Đặt trước theo giờ', 'Không cần rời thảm tập'],
-    image: '/images/facility-private-bay.jpg',
+    image: MEDIA.lotus.range,
   },
 ];

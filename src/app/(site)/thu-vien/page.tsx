@@ -30,7 +30,7 @@ export const metadata = buildMetadata({
   description:
     'Kiến thức golf cho người mới: nhập môn, kỹ thuật, luật và thuật ngữ, dụng cụ, văn hoá sân golf — cùng tin tức và sự kiện tại Lotus Golf.',
   path: '/thu-vien',
-  image: MEDIA.hero.about,
+  image: MEDIA.lotus.lotusPair,
   keywords: [
     'kiến thức golf',
     'học golf cho người mới',
@@ -82,20 +82,20 @@ export default async function ThuVienPage({
         eyebrow="Khám phá"
         title="Khám phá & tin tức"
         description="Kiến thức golf từ nhập môn đến luật chơi, cùng tin tức và sự kiện mới nhất tại Lotus Golf."
-        image={MEDIA.hero.about}
+        image={MEDIA.lotus.lotusPair}
         breadcrumbs={[{ label: 'Khám phá & tin tức' }]}
         size="sm"
         actions={
           <div className="flex flex-wrap gap-2 text-sm">
             <a
               href="#kien-thuc"
-              className="rounded-full bg-white/15 px-4 py-2 text-white backdrop-blur transition-colors hover:bg-white/25"
+              className="rounded-full bg-black/40 px-4 py-2 font-medium text-white backdrop-blur transition-colors hover:bg-black/55"
             >
               Kiến thức golf · {knowledge.length} bài
             </a>
             <a
               href="#tin-tuc"
-              className="rounded-full bg-white/15 px-4 py-2 text-white backdrop-blur transition-colors hover:bg-white/25"
+              className="rounded-full bg-black/40 px-4 py-2 font-medium text-white backdrop-blur transition-colors hover:bg-black/55"
             >
               Tin tức & sự kiện · {news.length} bài
             </a>

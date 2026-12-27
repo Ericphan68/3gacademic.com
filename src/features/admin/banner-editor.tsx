@@ -8,6 +8,7 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Field, Input, Label, Switch } from '@/components/ui/form-fields';
+import { MEDIA } from '@/constants/media';
 import { MAX_SLIDES, type HeroSlide, type HomeBanners, type PromoTile } from '@/data/home-banners';
 import { generateId } from '@/lib/utils';
 
@@ -124,7 +125,7 @@ export function BannerEditor({ initial, links }: { initial: HomeBanners; links: 
                   ...b.slides,
                   {
                     id: generateId('slide'),
-                    image: b.slides[0]?.image ?? '/images/hero-range.jpg',
+                    image: b.slides[0]?.image ?? MEDIA.hero.home,
                     title: 'Tiêu đề banner',
                     subtitle: '',
                     buttonText: 'Xem ngay',
@@ -141,7 +142,7 @@ export function BannerEditor({ initial, links }: { initial: HomeBanners; links: 
         </div>
         <p className="mb-5 text-sm text-[var(--color-muted)]">
           Ảnh ngang, khuyến nghị 1920×730. Nếu ảnh đã thiết kế sẵn chữ, hãy{' '}
-          <strong>để trống Tiêu đề</strong> — cả banner sẽ bấm được và dẫn tới Link.
+          <strong>để trống Tiêu đề</strong> — ảnh hiện trọn, cả banner bấm được và dẫn tới Link.
         </p>
         <div className="space-y-5">
           {banners.slides.map((s, i) => (
@@ -182,6 +183,14 @@ export function BannerEditor({ initial, links }: { initial: HomeBanners; links: 
                     id={`${s.id}-link`}
                     value={s.link}
                     onChange={(link) => setSlide(s.id, { link })}
+                  />
+                </Field>
+                <Field label="Tự ẩn sau ngày (tuỳ chọn)" htmlFor={`${s.id}-until`}>
+                  <Input
+                    id={`${s.id}-until`}
+                    type="date"
+                    value={s.until ?? ''}
+                    onChange={(e) => setSlide(s.id, { until: e.target.value || undefined })}
                   />
                 </Field>
                 <div className="flex flex-wrap items-center gap-2 sm:col-span-2">

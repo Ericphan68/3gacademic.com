@@ -46,7 +46,7 @@ const T = {
       },
     ],
     openHours: (hours: string) => `Mở cửa ${hours}`,
-    imageAlt: 'Sân golf Lotus Golf',
+    imageAlt: 'Sân tập bóng nhìn ra hồ tại Lotus Golf',
   },
   en: {
     metaTitle: 'Play golf — Practice buckets, club rental & 9-hole rounds',
@@ -84,7 +84,7 @@ const T = {
       },
     ],
     openHours: (hours: string) => `Open ${hours}`,
-    imageAlt: 'Lotus Golf course',
+    imageAlt: 'Driving range overlooking the lake at Lotus Golf',
   },
   ko: {
     metaTitle: '골프 플레이 — 연습볼 패키지, 클럽 대여, 9홀 라운드',
@@ -116,7 +116,7 @@ const T = {
       },
     ],
     openHours: (hours: string) => `영업시간 ${hours}`,
-    imageAlt: 'Lotus Golf 코스',
+    imageAlt: '호수가 보이는 Lotus Golf 연습장',
   },
 } satisfies Record<SiteLang, unknown>;
 

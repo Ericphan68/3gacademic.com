@@ -50,3 +50,6 @@ next-env.d.ts
 
 # Media uploads (Media Library — local storage driver)
 /public/uploads
+
+# Kho ảnh gốc + bảng kiểm kê nội bộ (repo công khai) — bản dùng trên web ở public/images/lotus
+/assets/bo-anh-lotus/

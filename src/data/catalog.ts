@@ -52,6 +52,10 @@ export interface Promo {
   period: string;
   /** Ảnh poster khuyến mãi (tuỳ chọn). */
   image?: string;
+  /** Nút trên thẻ: trang trong web (/...), https:// hoặc tel:... */
+  link?: string;
+  /** Ngày cuối còn hiện (YYYY-MM-DD, giờ Việt Nam); trống = luôn hiện. */
+  until?: string;
   visible: boolean;
 }
 
@@ -196,6 +200,37 @@ export const DEFAULT_CATALOG: Catalog = {
     menu: RESTAURANT_MENU,
   },
   promos: [
+    {
+      id: 'km-golf-night-2026',
+      title: 'Lotus Golf Night — Golf thả ga, nướng mê say',
+      description:
+        'Đêm tiệc nướng BBQ và mini game putting có quà tặng. Đặt trước 799.000đ/người, không đặt trước 899.000đ/người. Khách không chơi golf 449.000đ/người, trẻ em dưới 1,3 m giảm 50%.',
+      period: 'Thứ Ba 29/12/2026, 18:30 – 22:00',
+      image: '/images/promos/lotus-golf-night-29-12.jpg',
+      link: 'tel:0917999148',
+      until: '2026-12-29',
+      visible: true,
+    },
+    {
+      id: 'km-dai-tiec-cuoi-nam',
+      title: 'Đại tiệc cuối năm đón xuân 2027',
+      description:
+        'Bốn combo từ 599.000đ tại Lotus Restaurant cho tiệc gia đình, sinh nhật, thôi nôi, tất niên. Đặt tiệc theo nhóm được tặng món, giảm hóa đơn hoặc trang trí.',
+      period: 'Đón xuân 2027',
+      image: '/images/promos/dai-tiec-cuoi-nam.jpg',
+      link: '/nha-hang#combo',
+      visible: true,
+    },
+    {
+      id: 'km-tet-duong-lich-2027',
+      title: 'Tết Dương lịch: Lotus Golf vẫn mở cửa',
+      description: 'Lotus Golf vẫn mở cửa đón khách ngày 01/01/2027. Hẹn gặp anh chị đầu năm!',
+      period: 'Thứ Sáu 01/01/2027',
+      image: '/images/promos/tet-duong-lich-2027.jpg',
+      link: '/dat-lich',
+      until: '2027-01-01',
+      visible: true,
+    },
     {
       id: 'km-thu-tu',
       title: 'Ngày Thứ Tư — 1 vòng 9 hố 200.000đ',

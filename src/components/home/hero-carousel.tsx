@@ -56,7 +56,7 @@ export function HeroCarousel({ slides, lang = 'vi' }: { slides: HeroSlide[]; lan
       aria-roledescription="carousel"
       aria-label={L.region}
       /* overflow-clip (không phải hidden): chặn trình duyệt tự cuộn ngang khi focus vào nút/link của slide khác */
-      className="relative overflow-clip rounded-[var(--radius-xl)] bg-[var(--color-navy-900)]"
+      className="relative overflow-clip bg-[var(--color-navy-900)]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -143,17 +143,31 @@ function Slide({
 }) {
   const hasText = Boolean(slide.title);
   const image = (
-    <Image
-      src={slide.image}
-      alt={hasText ? '' : slide.subtitle || 'Banner Lotus Golf'}
-      fill
-      priority={priority}
-      sizes="(min-width: 1280px) 1200px, 100vw"
-      placeholder="blur"
-      blurDataURL={BLUR_DATA_URL}
-      unoptimized={isUploadedImage(slide.image)}
-      className="object-cover"
-    />
+    <>
+      {/* Poster có sẵn chữ: hiện trọn ảnh, hai bên lấp bằng chính ảnh đó làm mờ. */}
+      {hasText ? null : (
+        <Image
+          src={slide.image}
+          alt=""
+          fill
+          sizes="50vw"
+          unoptimized={isUploadedImage(slide.image)}
+          className="scale-110 object-cover opacity-60 blur-2xl"
+          aria-hidden
+        />
+      )}
+      <Image
+        src={slide.image}
+        alt={hasText ? '' : slide.subtitle || 'Banner Lotus Golf'}
+        fill
+        priority={priority}
+        sizes="100vw"
+        placeholder={hasText ? 'blur' : 'empty'}
+        blurDataURL={hasText ? BLUR_DATA_URL : undefined}
+        unoptimized={isUploadedImage(slide.image)}
+        className={hasText ? 'object-cover' : 'object-contain'}
+      />
+    </>
   );
 
   return (
@@ -163,34 +177,33 @@ function Slide({
       aria-label={position}
       aria-hidden={!active}
       inert={!active}
-      className="relative aspect-[4/3] w-full shrink-0 sm:aspect-[16/7] lg:aspect-[21/8]"
+      className="relative aspect-[4/3] w-full shrink-0 overflow-hidden sm:aspect-[16/7] lg:aspect-[21/8] lg:max-h-[42rem]"
     >
       {hasText ? (
         <>
           {image}
-          <div
-            className="absolute inset-0 bg-gradient-to-r from-[var(--color-navy-950)]/85 via-[var(--color-navy-900)]/50 to-transparent"
-            aria-hidden
-          />
           <div className="absolute inset-0 flex items-center">
-            <div className="max-w-xl px-6 pb-8 sm:px-14 md:px-20">
-              <h2 className="text-3xl leading-tight text-white sm:text-4xl lg:text-5xl">
-                {slide.title}
-              </h2>
-              {slide.subtitle ? (
-                <p className="mt-3 text-sm leading-relaxed text-[var(--color-navy-100)] sm:text-base md:text-lg">
-                  {slide.subtitle}
-                </p>
-              ) : null}
-              {slide.buttonText && slide.link ? (
-                <Link
-                  href={slide.link}
-                  className="mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-[var(--color-champagne-300)] px-6 text-sm font-semibold text-[var(--color-navy-800)] transition hover:bg-[var(--color-champagne-400)]"
-                >
-                  {slide.buttonText}
-                  <ArrowRight className="size-4" aria-hidden />
-                </Link>
-              ) : null}
+            {/* Chữ canh theo khung trang; lùi thêm từ sm trở lên để không đè lên nút mũi tên. */}
+            <div className="container-lotus">
+              <div className="max-w-xl pb-8 sm:pl-10">
+                <h2 className="on-photo text-3xl leading-tight text-white sm:text-4xl lg:text-5xl">
+                  {slide.title}
+                </h2>
+                {slide.subtitle ? (
+                  <p className="on-photo mt-3 text-sm leading-relaxed font-medium text-white sm:text-base md:text-lg">
+                    {slide.subtitle}
+                  </p>
+                ) : null}
+                {slide.buttonText && slide.link ? (
+                  <Link
+                    href={slide.link}
+                    className="mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-[var(--color-champagne-300)] px-6 text-sm font-semibold text-[var(--color-navy-800)] transition hover:bg-[var(--color-champagne-400)]"
+                  >
+                    {slide.buttonText}
+                    <ArrowRight className="size-4" aria-hidden />
+                  </Link>
+                ) : null}
+              </div>
             </div>
           </div>
         </>

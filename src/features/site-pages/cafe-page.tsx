@@ -7,7 +7,7 @@ import { Section, SectionHeader } from '@/components/common/section';
 import { MenuSection } from '@/components/services/catalog-blocks';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { fnbImage } from '@/constants/media';
+import { MEDIA } from '@/constants/media';
 import { CAFE_MENU_NOTES } from '@/data/cafe-menu';
 import { localePath, type SiteLang } from '@/lib/i18n/site';
 import { localizeCatalog, tr } from '@/lib/i18n/translate-catalog';
@@ -15,7 +15,7 @@ import { buildMetadata } from '@/lib/seo';
 import { getCatalog } from '@/server/services/serviceCatalogService';
 import { getContactSettings } from '@/server/services/settingsService';
 
-const HERO_IMAGE = fnbImage(1);
+const HERO_IMAGE = MEDIA.lotus.hutBridge;
 
 const T = {
   vi: {

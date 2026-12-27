@@ -241,6 +241,15 @@
     }
   }
 
+  /* Chữ trắng đặt thẳng lên ảnh (không phủ màu tối): bóng chữ giữ độ rõ nét. */
+  .on-photo {
+    text-shadow:
+      0 0 1px rgb(0 0 0 / 0.9),
+      0 1px 2px rgb(0 0 0 / 0.75),
+      0 0 8px rgb(0 0 0 / 0.55),
+      0 0 24px rgb(0 0 0 / 0.5);
+  }
+
   /* Nhãn nhỏ in hoa cho eyebrow của section */
   .eyebrow {
     font-size: 0.75rem;

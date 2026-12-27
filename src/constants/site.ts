@@ -12,7 +12,7 @@ const PRODUCTION_URL = 'https://lotusgolfcenter.com';
 export const SITE_URL =
   process.env.NODE_ENV === 'production'
     ? PRODUCTION_URL
-    : process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
+    : (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000');
 
 export const SITE = {
   name: 'Lotus Golf Center',
@@ -25,15 +25,18 @@ export const SITE = {
     'Sân golf 9 hố, sân tập bóng, học golf cùng huấn luyện viên và nhà hàng ngay cạnh sân. Đặt lịch online, thanh toán tại quầy.',
   url: SITE_URL,
   locale: 'vi_VN',
-  ogImage: '/images/og-default.jpg',
+  ogImage: '/images/lotus/og-lotus-golf.jpg',
 } as const;
 
 export const CONTACT = {
-  hotline: process.env.NEXT_PUBLIC_HOTLINE ?? '1900 1990',
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? 'hello@lotusgolf.vn',
+  // Không đọc từ biến môi trường: trên máy chủ các biến này còn giữ số/email mẫu.
+  hotline: '0917 999 148',
+  email: 'info@lotusgolfcenter.com',
   zalo: process.env.NEXT_PUBLIC_ZALO_URL ?? 'https://zalo.me/lotusgolf',
-  addressLine: 'Số 8 Đại lộ Sen Vàng, Phường Lotus, TP. Hồ Chí Minh',
-  addressShort: 'Đại lộ Sen Vàng, TP. Hồ Chí Minh',
+  /** Đường dây đặt tiệc của Lotus Restaurant (theo poster nhà hàng). */
+  restaurantHotline: '0918 898 481',
+  addressLine: 'Số 9 Liên Phường, Bình Trưng, TP. Hồ Chí Minh',
+  addressShort: '9 Liên Phường, TP. Hồ Chí Minh',
   district: 'TP. Hồ Chí Minh',
   country: 'VN',
   postalCode: '700000',

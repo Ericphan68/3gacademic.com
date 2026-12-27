@@ -101,6 +101,38 @@ export const CATALOG_PHRASES: PhraseMap = {
       ko: '월요일~금요일 09:00 – 15:00: 연습볼 100개 패키지가 단 150,000đ. 매일 즐기는 연습 혜택.',
     },
   'Thứ 2 – Thứ 6, 09:00 – 15:00': { en: 'Mon – Fri, 09:00 – 15:00', ko: '월 – 금, 09:00 – 15:00' },
+  'Lotus Golf Night — Golf thả ga, nướng mê say': {
+    en: 'Lotus Golf Night — Golf, BBQ & good times',
+    ko: 'Lotus Golf Night — 골프와 BBQ의 밤',
+  },
+  'Đêm tiệc nướng BBQ và mini game putting có quà tặng. Đặt trước 799.000đ/người, không đặt trước 899.000đ/người. Khách không chơi golf 449.000đ/người, trẻ em dưới 1,3 m giảm 50%.':
+    {
+      en: 'A BBQ night with a putting mini game and prizes. 799,000đ per person in advance, 899,000đ for walk-ins. Non-golfers 449,000đ per person; children under 1.3 m get 50% off.',
+      ko: 'BBQ 파티와 경품이 걸린 퍼팅 미니 게임. 사전 예약 1인 799,000đ, 현장 899,000đ. 골프를 치지 않는 손님 1인 449,000đ, 키 1.3m 미만 어린이 50% 할인.',
+    },
+  'Thứ Ba 29/12/2026, 18:30 – 22:00': {
+    en: 'Tuesday 29 December 2026, 18:30 – 22:00',
+    ko: '2026년 12월 29일(화) 18:30 – 22:00',
+  },
+  'Đại tiệc cuối năm đón xuân 2027': {
+    en: 'Year-end feast to welcome spring 2027',
+    ko: '2027 새봄맞이 연말 만찬',
+  },
+  'Bốn combo từ 599.000đ tại Lotus Restaurant cho tiệc gia đình, sinh nhật, thôi nôi, tất niên. Đặt tiệc theo nhóm được tặng món, giảm hóa đơn hoặc trang trí.':
+    {
+      en: 'Four combos from 599,000đ at Lotus Restaurant for family meals, birthdays, first birthdays and year-end parties. Group bookings get free dishes, a bill discount or decorations.',
+      ko: 'Lotus Restaurant의 콤보 4종, 599,000đ부터. 가족 모임, 생일, 돌잔치, 송년회에 좋습니다. 단체 예약 시 요리 증정, 할인 또는 장식 혜택을 드립니다.',
+    },
+  'Đón xuân 2027': { en: 'Welcoming spring 2027', ko: '2027 새봄맞이' },
+  'Tết Dương lịch: Lotus Golf vẫn mở cửa': {
+    en: 'New Year’s Day: Lotus Golf is open',
+    ko: '새해 첫날에도 Lotus Golf는 영업합니다',
+  },
+  'Lotus Golf vẫn mở cửa đón khách ngày 01/01/2027. Hẹn gặp anh chị đầu năm!': {
+    en: 'Lotus Golf is open as usual on 1 January 2027. See you in the new year!',
+    ko: '2027년 1월 1일에도 Lotus Golf는 문을 엽니다. 새해에 뵙겠습니다!',
+  },
+  'Thứ Sáu 01/01/2027': { en: 'Friday 1 January 2027', ko: '2027년 1월 1일(금)' },
   'Ngày Thứ Tư — 1 vòng 9 hố 200.000đ': {
     en: 'Wednesday Special — 9 holes for 200,000đ',
     ko: '수요일 특가 — 9홀 라운드 200,000đ',
@@ -180,14 +212,85 @@ export const CATALOG_PHRASES: PhraseMap = {
     },
   'Món đặc biệt': { en: 'Signature Dishes', ko: '시그니처 요리' },
   Combo: { en: 'Combo', ko: '콤보' },
-  'Combo 599 — Đại tiệc sum vầy': {
-    en: 'Combo 599 — Family Feast',
-    ko: '콤보 599 — 다 함께 즐기는 만찬',
+  'Combo 01 — Đại tiệc sum vầy': {
+    en: 'Combo 01 — Family Feast',
+    ko: '콤보 01 — 다 함께 즐기는 만찬',
   },
-  'Thưởng thức trọn vẹn hương vị Việt — một bàn tiệc đủ món cho cả nhóm, giữa không gian sân vườn ngoài trời. Nhân viên tư vấn món khi gọi xác nhận đặt bàn.':
+  'Combo 02': { en: 'Combo 02', ko: '콤보 02' },
+  'Combo 03': { en: 'Combo 03', ko: '콤보 03' },
+  'Combo 04': { en: 'Combo 04', ko: '콤보 04' },
+  'Gỏi ngó sen · Chả giò sen · Mẹt cá lóc chiên xù · Bắp bò nhúng mẻ': {
+    en: 'Lotus stem salad · Lotus spring rolls · Crispy fried snakehead fish platter · Beef shank hotpot in fermented rice broth',
+    ko: '연꽃 줄기 샐러드 · 연꽃 스프링롤 · 바삭한 가물치 튀김 플래터 · 발효 쌀 육수 소 아롱사태 샤부샤부',
+  },
+  'Gỏi củ hủ dừa · Củ sen kẹp thịt chiên giòn · Cá diêu hồng chiên giòn · Lẩu gà lá giang': {
+    en: 'Coconut heart salad · Crispy lotus root stuffed with pork · Crispy fried red tilapia · Chicken hotpot with sour giang leaves',
+    ko: '코코넛 순 샐러드 · 고기 채운 연근 튀김 · 바삭한 홍틸라피아 튀김 · 새콤한 장 잎 닭 전골',
+  },
+  'Gỏi bò bóp thấu · Cánh gà chiên mắm · Cá diêu hồng hấp Hồng Kông · Bắp bò nhúng mẻ': {
+    en: 'Tangy beef salad · Fish sauce chicken wings · Hong Kong-style steamed red tilapia · Beef shank hotpot in fermented rice broth',
+    ko: '새콤한 소고기 샐러드 · 느억맘 닭날개 튀김 · 홍콩식 홍틸라피아 찜 · 발효 쌀 육수 소 아롱사태 샤부샤부',
+  },
+  'Gỏi hải sản khoai môn · Mực rang muối Hồng Kông · Sườn heo xào chua ngọt · Lẩu cá lóc nấu chua':
     {
-      en: 'Savour the full flavours of Vietnam — a table-filling feast for the whole group in our open-air garden. Our staff will go through the dishes when they call to confirm your reservation.',
-      ko: '베트남의 맛을 온전히 즐기세요 — 야외 정원에서 일행 모두를 위한 푸짐한 한 상 차림입니다. 예약 확인 전화 시 직원이 메뉴를 안내해 드립니다.',
+      en: 'Seafood and taro salad · Hong Kong-style salt-roasted squid · Sweet and sour pork ribs · Sour snakehead fish hotpot',
+      ko: '해산물 토란 샐러드 · 홍콩식 소금 볶음 오징어 · 새콤달콤 돼지갈비 · 새콤한 가물치 전골',
+    },
+  'Thực đơn tiệc': { en: 'Party menus', ko: '연회 메뉴' },
+  'Bàn 10 khách': { en: 'Table of 10', ko: '10인 테이블' },
+  'Menu 01 — An Nhiên': { en: 'Menu 01 — An Nhiên (Serenity)', ko: '메뉴 01 — 안 니엔(평온)' },
+  'Gỏi ngó sen tôm thịt + bánh phồng tôm · Chả giò sen chiên giòn · Gà ta nướng muối ớt + xôi chiên phồng · Cá tai tượng chiên xù cuốn bánh tráng rau sống · Lẩu riêu cua đồng bắp bò + bún tươi · Trái cây tươi theo mùa':
+    {
+      en: 'Lotus stem salad with shrimp and pork + prawn crackers · Crispy lotus spring rolls · Free-range chicken grilled with chilli salt + puffed fried sticky rice · Crispy elephant ear fish with rice paper and herbs · Field crab and beef shank hotpot + fresh rice noodles · Seasonal fresh fruit',
+      ko: '새우·돼지고기 연꽃 줄기 샐러드 + 새우칩 · 바삭한 연꽃 스프링롤 · 토종닭 고추소금 구이 + 부풀린 찹쌀 튀김 · 코끼리귀고기 튀김과 라이스페이퍼·생채소 쌈 · 민물게·소 아롱사태 전골 + 생쌀국수 · 제철 생과일',
+    },
+  'Menu 02 — Sum Vầy': { en: 'Menu 02 — Sum Vầy (Togetherness)', ko: '메뉴 02 — 숨 버이(모임)' },
+  'Gỏi củ hủ dừa tôm thịt + bánh phồng tôm · Mực ống hấp hành gừng · Giò heo muối chiên giòn + dưa cải chua · Bắp bò nấu tiêu xanh + bánh mì · Lẩu Thái hải sản + bún tươi · Rau câu dừa tươi':
+    {
+      en: 'Coconut heart salad with shrimp and pork + prawn crackers · Squid steamed with ginger and spring onion · Crispy salted pork knuckle + pickled mustard greens · Beef shank in green peppercorn sauce + bread · Thai seafood hotpot + fresh rice noodles · Fresh coconut jelly',
+      ko: '새우·돼지고기 코코넛 순 샐러드 + 새우칩 · 생강·파 오징어찜 · 염장 족발 튀김 + 갓절임 · 그린페퍼 소 아롱사태 조림 + 빵 · 태국식 해산물 전골 + 생쌀국수 · 생코코넛 젤리',
+    },
+  'Menu 03 — Đoàn Viên': {
+    en: 'Menu 03 — Đoàn Viên (Reunion)',
+    ko: '메뉴 03 — 도안 비엔(가족 상봉)',
+  },
+  'Khai vị 2 món: Gỏi bò bóp thấu • Chả giò sen chiên giòn · Tôm sú hấp bia · Gà ta quay lu da giòn + bánh bao chiên · Cá chẽm hấp Triều Châu · Lẩu cá tầm măng chua + bún tươi · Chè long nhãn hạt sen':
+    {
+      en: '2 starters: Tangy beef salad • Crispy lotus spring rolls · Beer-steamed tiger prawns · Crispy jar-roasted free-range chicken + fried buns · Teochew-style steamed sea bass · Sturgeon hotpot with pickled bamboo shoots + fresh rice noodles · Longan and lotus seed sweet soup',
+      ko: '전채 2종: 새콤한 소고기 샐러드 • 바삭한 연꽃 스프링롤 · 맥주 블랙타이거 새우찜 · 항아리 토종닭 구이 + 튀긴 만두빵 · 차오저우식 농어찜 · 죽순절임 철갑상어 전골 + 생쌀국수 · 용안·연자 단탕',
+    },
+  'Menu 04 — Phúc Lộc (Gói chủ lực)': {
+    en: 'Menu 04 — Phúc Lộc (Fortune) · Signature package',
+    ko: '메뉴 04 — 푹 록(복록) · 대표 패키지',
+  },
+  'Khai vị 2 món: Gỏi tiến vua tôm thịt • Cá thác lác chiên cốm xanh · Tôm sú hoàng kim trứng muối · Bắp bò nấu lagu + bánh mì · Cá bống mú hấp Hồng Kông · Lẩu nấm hải sản tươi + mì trứng · Chè khúc bạch hạnh nhân':
+    {
+      en: '2 starters: Celtuce salad with shrimp and pork • Knifefish cakes fried in green rice flakes · Tiger prawns in golden salted egg sauce · Beef shank ragout + bread · Hong Kong-style steamed grouper · Mushroom and fresh seafood hotpot + egg noodles · Almond panna cotta sweet soup',
+      ko: '전채 2종: 새우·돼지고기 궁채 샐러드 • 풋쌀 입힌 칼고기 어묵 튀김 · 솔티드에그 블랙타이거 새우 · 소 아롱사태 라구 + 빵 · 홍콩식 우럭바리찜 · 버섯·생해산물 전골 + 에그누들 · 아몬드 밀크푸딩 단탕',
+    },
+  'Menu 05 — Thịnh Vượng': {
+    en: 'Menu 05 — Thịnh Vượng (Prosperity)',
+    ko: '메뉴 05 — 틴 브엉(번영)',
+  },
+  'Khai vị 3 món: Gỏi sứa hải sản • Mực ống xóc muối tỏi • Sụn gà chiên nước mắm · Tôm sú hấp nước dừa tươi · Gà ta hấp lá sen + xôi hạt sen · Bò Úc lúc lắc + bánh mì (hoặc khoai tây chiên) · Lẩu cá bống mú nấu ngót + bún tươi · Bánh Panna Cotta trái cây tươi':
+    {
+      en: '3 starters: Jellyfish and seafood salad • Squid tossed with garlic salt • Chicken cartilage in fish sauce · Tiger prawns steamed in fresh coconut water · Free-range chicken steamed in lotus leaf + lotus seed sticky rice · Australian shaking beef + bread (or French fries) · Sweet and sour grouper hotpot + fresh rice noodles · Panna cotta with fresh fruit',
+      ko: '전채 3종: 해파리 해산물 샐러드 • 마늘소금 오징어 • 느억맘 닭연골 튀김 · 생코코넛 워터 블랙타이거 새우찜 · 연잎 토종닭찜 + 연자 찹쌀밥 · 호주산 소고기 큐브 볶음 + 빵(또는 감자튀김) · 우럭바리 맑은 전골 + 생쌀국수 · 생과일 판나코타',
+    },
+  'Menu 06 — Hỷ Lạc': { en: 'Menu 06 — Hỷ Lạc (Joy)', ko: '메뉴 06 — 히 락(기쁨)' },
+  'Khai vị 3 món: Gỏi bồn bồn tôm thịt • Chả mực Hạ Long • Bò cuộn nấm kim châm nướng · Tôm càng xanh đút lò phô mai · Heo tộc quay lu chặt mẹt (hoặc Vịt tì bà da giòn + bánh bao) · Cá hồi Na Uy áp chảo xốt cam · Lẩu nấm hải sản đặc biệt + mì tươi · Chè tuyết nhĩ hạt sen táo đỏ':
+    {
+      en: '3 starters: Cattail shoot salad with shrimp and pork • Ha Long squid cakes • Grilled beef and enoki rolls · Baked giant river prawns with cheese · Jar-roasted heritage pork platter (or crispy pipa duck + steamed buns) · Pan-seared Norwegian salmon in orange sauce · Special mushroom and seafood hotpot + fresh noodles · Snow fungus, lotus seed and red date sweet soup',
+      ko: '전채 3종: 새우·돼지고기 부들 순 샐러드 • 하롱 오징어 어묵 • 팽이버섯 소고기말이 구이 · 치즈 민물왕새우 오븐구이 · 항아리 토종돼지 구이 플래터(또는 바삭한 비파오리 + 만두빵) · 오렌지 소스 노르웨이 연어 구이 · 스페셜 버섯·해산물 전골 + 생면 · 흰목이·연자·대추 단탕',
+    },
+  'Menu 07 — Hoàng Kim (VIP Club House)': {
+    en: 'Menu 07 — Hoàng Kim (Golden) · VIP Club House',
+    ko: '메뉴 07 — 호앙 낌(황금) · VIP 클럽하우스',
+  },
+  'Khai vị 3 món: Gỏi hải sản Thái • Mực trứng chiên nước mắm • Tôm cuộn khoai tây · Tôm càng xanh sốt bơ tỏi + bánh mì · Heo sữa quay nguyên con + bánh bao hấp · Cá bống mú hấp xì dầu Hồng Kông (nguyên con lớn) · Lẩu cá lăng măng chua + bún tươi · Chè tổ yến hạt sen (hoặc Trái cây nhập khẩu)':
+    {
+      en: '3 starters: Thai seafood salad • Roe-filled squid fried in fish sauce • Potato-wrapped prawns · Giant river prawns in garlic butter + bread · Whole roast suckling pig + steamed buns · Hong Kong-style grouper steamed in soy sauce (large, whole) · Hemibagrus catfish hotpot with pickled bamboo shoots + fresh rice noodles · Bird’s nest and lotus seed sweet soup (or imported fruit)',
+      ko: '전채 3종: 태국식 해산물 샐러드 • 알배기 오징어 느억맘 튀김 • 감자말이 새우 · 마늘버터 민물왕새우 + 빵 · 통 새끼돼지 구이 + 찐 만두빵 · 홍콩식 간장 우럭바리찜(큰 통마리) · 죽순절임 메기 전골 + 생쌀국수 · 제비집·연자 단탕(또는 수입 과일)',
     },
   'Khai vị & gỏi': { en: 'Starters & Salads', ko: '전채 & 샐러드' },
   'Món lai rai': { en: 'Bar Bites', ko: '안주 요리' },

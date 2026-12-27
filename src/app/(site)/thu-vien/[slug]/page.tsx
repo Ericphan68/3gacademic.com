@@ -96,18 +96,16 @@ export default async function PostDetailPage({ params }: { params: Promise<{ slu
         className="relative flex min-h-[18rem] items-end bg-cover bg-center md:min-h-[24rem]"
         style={{ backgroundImage: `url(${post.coverImage || MEDIA.hero.about})` }}
       >
-        <div
-          className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/40 to-black/20"
-          aria-hidden
-        />
         <div className="container-lotus relative py-10 md:py-14">
           {post.category ? (
             <Badge variant="gold" size="sm" className="mb-3">
               {post.category}
             </Badge>
           ) : null}
-          <h1 className="max-w-3xl text-3xl text-white md:text-4xl lg:text-5xl">{post.title}</h1>
-          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-white/85">
+          <h1 className="on-photo max-w-3xl text-3xl text-white md:text-4xl lg:text-5xl">
+            {post.title}
+          </h1>
+          <div className="on-photo mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-white">
             {post.author ? (
               <span className="inline-flex items-center gap-1.5">
                 <UserRound className="size-4" aria-hidden />

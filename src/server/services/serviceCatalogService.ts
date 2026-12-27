@@ -68,6 +68,13 @@ export const catalogSchema = z.object({
         description: text(500),
         period: text(120),
         image: text(300).optional(),
+        link: text(300)
+          .refine(
+            (v) => v === '' || /^(\/(?!\/)|https?:\/\/|tel:)/.test(v),
+            'Link khuyến mãi không hợp lệ',
+          )
+          .optional(),
+        until: z.iso.date().optional(),
         visible: z.boolean(),
       }),
     )

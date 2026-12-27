@@ -11,6 +11,7 @@ import { CONTACT } from '@/constants/site';
 import { ContactForm } from '@/features/contact/contact-form';
 import { localePath, type SiteLang } from '@/lib/i18n/site';
 import { buildMetadata } from '@/lib/seo';
+import { getContactSettings } from '@/server/services/settingsService';
 
 const T = {
   vi: {
@@ -35,9 +36,10 @@ const T = {
     openHoursPrefix: 'Tất cả các ngày trong tuần, ',
     parking: 'Đỗ xe',
     parkingNote: CONTACT.parkingNote as string,
-    mapNote: 'Bản đồ tương tác sẽ được nhúng ở phiên bản chính thức. Toạ độ demo:',
-    entranceAlt: 'Lối vào Lotus Golf Center',
-    loungeAlt: 'Khu vực sảnh và Lounge',
+    mapLink: 'Mở chỉ đường trên Google Maps',
+    mapAlt: 'Lotus Golf, số 9 Liên Phường, Bình Trưng, Thành phố Hồ Chí Minh',
+    entranceAlt: 'Lối đi lát gạch trong khuôn viên Lotus Golf',
+    loungeAlt: 'Ghế ngồi trong chòi lá bên đầm sen',
     ctaTitle: 'Muốn đến thử ngay?',
     ctaText:
       'Bạn không cần gọi trước. Đặt lịch trực tuyến mất chưa tới hai phút và bạn nhận mã QR check-in ngay sau đó.',
@@ -71,9 +73,10 @@ const T = {
     parking: 'Parking',
     parkingNote:
       'Private on-site parking, free for guests with a booking. Cars enter through Gate 2, motorbikes through Gate 1.',
-    mapNote: 'An interactive map will be embedded in the live version. Demo coordinates:',
-    entranceAlt: 'Entrance to Lotus Golf Center',
-    loungeAlt: 'Lobby and lounge area',
+    mapLink: 'Get directions on Google Maps',
+    mapAlt: 'Lotus Golf, 9 Lien Phuong, Binh Trung, Ho Chi Minh City',
+    entranceAlt: 'Brick path through the Lotus Golf grounds',
+    loungeAlt: 'Seating in a thatched hut by the lotus pond',
     ctaTitle: 'Want to try it out?',
     ctaText:
       "No need to call ahead. Booking online takes less than two minutes, and we'll call you shortly to confirm.",
@@ -103,9 +106,10 @@ const T = {
     parking: '주차',
     parkingNote:
       '단지 내 전용 주차장이 있으며, 예약 고객은 무료입니다. 승용차는 2번 게이트, 오토바이는 1번 게이트로 진입해 주세요.',
-    mapNote: '정식 버전에서는 인터랙티브 지도가 표시됩니다. 데모 좌표:',
-    entranceAlt: 'Lotus Golf Center 입구',
-    loungeAlt: '로비 및 라운지',
+    mapLink: 'Google 지도에서 길 찾기',
+    mapAlt: 'Lotus Golf, 9 Liên Phường, Bình Trưng, 호치민시',
+    entranceAlt: 'Lotus Golf 구내 벽돌길',
+    loungeAlt: '연못가 초가 정자 좌석',
     ctaTitle: '지금 바로 방문해 보시겠어요?',
     ctaText:
       '미리 전화하실 필요 없습니다. 온라인 예약은 2분이면 충분하며, 곧 전화로 예약을 확인해 드립니다.',
@@ -126,31 +130,34 @@ export function contactMetadata(lang: SiteLang): Metadata {
   });
 }
 
-export function ContactPage({ lang }: { lang: SiteLang }) {
+export async function ContactPage({ lang }: { lang: SiteLang }) {
   const t = T[lang];
+  // Thông tin liên hệ sửa ở Admin → Cấu hình.
+  const contact = await getContactSettings();
+  const hotline = contact.hotline.replace(/\s/g, '');
   const href = (path: string) => localePath(lang, path);
 
   const channels = [
     {
       icon: Phone,
       label: 'Hotline',
-      value: CONTACT.hotline,
-      href: `tel:${CONTACT.hotline.replace(/\s/g, '')}`,
+      value: hotline.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3'),
+      href: `tel:${hotline}`,
       hint: t.hotlineHint,
     },
     {
       icon: MessageCircle,
       label: 'Zalo',
       value: t.zaloValue,
-      href: CONTACT.zalo,
+      href: contact.zalo,
       hint: t.zaloHint,
       external: true,
     },
     {
       icon: Mail,
       label: 'Email',
-      value: CONTACT.email,
-      href: `mailto:${CONTACT.email}`,
+      value: contact.email,
+      href: `mailto:${contact.email}`,
       hint: t.emailHint,
     },
   ];
@@ -210,7 +217,7 @@ export function ContactPage({ lang }: { lang: SiteLang }) {
                 </span>
                 <div>
                   <p className="font-medium">{t.address}</p>
-                  <p className="mt-1 text-sm text-[var(--color-muted)]">{CONTACT.addressLine}</p>
+                  <p className="mt-1 text-sm text-[var(--color-muted)]">{contact.address}</p>
                 </div>
               </li>
 
@@ -222,7 +229,7 @@ export function ContactPage({ lang }: { lang: SiteLang }) {
                   <p className="font-medium">{t.openHours}</p>
                   <p className="mt-1 text-sm text-[var(--color-muted)]">
                     {t.openHoursPrefix}
-                    {CONTACT.openHours}
+                    {contact.openHours}
                   </p>
                 </div>
               </li>
@@ -238,20 +245,29 @@ export function ContactPage({ lang }: { lang: SiteLang }) {
               </li>
             </ul>
 
-            {/* Bản đồ placeholder */}
-            <div className="mt-8 overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)]">
-              <div className="surface-grid relative flex aspect-[16/10] items-center justify-center bg-[var(--color-surface)]">
-                <div className="relative z-10 max-w-xs px-6 text-center">
-                  <span className="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-[var(--color-accent)] text-white">
-                    <MapPin className="size-6" aria-hidden />
-                  </span>
-                  <p className="font-medium">{CONTACT.addressShort}</p>
-                  <p className="mt-2 text-sm text-[var(--color-muted)]">
-                    {t.mapNote} {CONTACT.geo.lat}, {CONTACT.geo.lng}
-                  </p>
-                </div>
-              </div>
-            </div>
+            {/* Ảnh địa chỉ → bấm mở chỉ đường */}
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Lotus Golf, ${CONTACT.addressLine}`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group mt-8 block overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)]"
+            >
+              <span className="relative block aspect-video">
+                <Image
+                  src={MEDIA.lotus.addressCard}
+                  alt={t.mapAlt}
+                  fill
+                  sizes="(min-width: 1024px) 48vw, 100vw"
+                  placeholder="blur"
+                  blurDataURL={BLUR_DATA_URL}
+                  className="object-cover"
+                />
+              </span>
+              <span className="flex items-center gap-2 px-4 py-3 text-sm font-medium text-[var(--color-accent)] group-hover:underline">
+                <MapPin className="size-4" aria-hidden />
+                {t.mapLink}
+              </span>
+            </a>
 
             {/* Ảnh lối vào */}
             <div className="mt-6 grid grid-cols-2 gap-4">

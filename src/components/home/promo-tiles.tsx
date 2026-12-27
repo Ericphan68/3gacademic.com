@@ -11,22 +11,11 @@ export function PromoTiles({ tiles }: { tiles: PromoTile[] }) {
   return (
     <div className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
       {tiles.map((tile) => {
-        // Không nhãn, không tiêu đề = poster đã thiết kế sẵn chữ → hiện trọn ảnh,
-        // phần thừa hai bên lấp bằng chính ảnh đó làm mờ.
+        // Không nhãn, không tiêu đề = poster đã thiết kế sẵn chữ → phủ kín khung 3:2,
+        // giữ phần trên (tên chương trình, giá); poster cao hơn khung thì cắt bớt phía dưới.
         const poster = !tile.title && !tile.label;
         const body = (
           <>
-            {poster ? (
-              <Image
-                src={tile.image}
-                alt=""
-                fill
-                sizes="(min-width: 1024px) 25vw, 50vw"
-                unoptimized={isUploadedImage(tile.image)}
-                className="scale-125 object-cover opacity-70 blur-xl"
-                aria-hidden
-              />
-            ) : null}
             <Image
               src={tile.image}
               alt=""
@@ -37,7 +26,7 @@ export function PromoTiles({ tiles }: { tiles: PromoTile[] }) {
               unoptimized={isUploadedImage(tile.image)}
               className={
                 poster
-                  ? 'object-contain transition-transform duration-500 group-hover:scale-[1.03]'
+                  ? 'object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]'
                   : 'object-cover transition-transform duration-500 group-hover:scale-105'
               }
             />
@@ -70,13 +59,17 @@ export function PromoTiles({ tiles }: { tiles: PromoTile[] }) {
           </>
         );
         const className =
-          'group relative block aspect-[4/3] overflow-hidden rounded-[var(--radius-lg)] bg-[var(--color-navy-900)] md:aspect-[16/10]';
+          'group relative block aspect-[3/2] overflow-hidden rounded-[var(--radius-lg)] bg-[var(--color-navy-900)]';
         return tile.link ? (
           <Link
             key={tile.id}
             href={tile.link}
             className={className}
-            aria-label={tile.title || tile.label || (tile.link.includes('khuyen-mai') ? 'Xem khuyến mãi' : 'Lotus Golf')}
+            aria-label={
+              tile.title ||
+              tile.label ||
+              (tile.link.includes('khuyen-mai') ? 'Xem khuyến mãi' : 'Lotus Golf')
+            }
           >
             {body}
           </Link>

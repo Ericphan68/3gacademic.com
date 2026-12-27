@@ -2,7 +2,12 @@ import 'server-only';
 
 import { z } from 'zod';
 
-import { DEFAULT_HOME_BANNERS, MAX_SLIDES, TILE_COUNT, type HomeBanners } from '@/data/home-banners';
+import {
+  DEFAULT_HOME_BANNERS,
+  MAX_SLIDES,
+  TILE_COUNT,
+  type HomeBanners,
+} from '@/data/home-banners';
 import { prisma } from '@/server/db';
 
 /**
@@ -17,7 +22,10 @@ const link = z
   .string()
   .trim()
   .max(300)
-  .refine((v) => v === '' || v.startsWith('/') || /^https?:\/\//.test(v), 'Link phải bắt đầu bằng / hoặc https://');
+  .refine(
+    (v) => v === '' || v.startsWith('/') || /^https?:\/\//.test(v),
+    'Link phải bắt đầu bằng / hoặc https://',
+  );
 const image = z
   .string()
   .trim()
@@ -35,6 +43,7 @@ export const homeBannersSchema = z.object({
         subtitle: z.string().trim().max(240),
         buttonText: z.string().trim().max(40),
         link,
+        until: z.iso.date().optional(),
         visible: z.boolean(),
       }),
     )

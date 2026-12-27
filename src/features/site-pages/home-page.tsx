@@ -16,6 +16,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { BLUR_DATA_URL, MEDIA } from '@/constants/media';
 import { RESTAURANT_SERVICE_ID, visibleServices } from '@/data/catalog';
+import { isActiveUntil } from '@/lib/active-until';
 import { localePath, type SiteLang } from '@/lib/i18n/site';
 import { localizeBanners, localizeCatalog } from '@/lib/i18n/translate-catalog';
 import { buildMetadata } from '@/lib/seo';
@@ -147,15 +148,19 @@ export async function HomePage({ lang }: { lang: SiteLang }) {
   const banners = localizeBanners(rawBanners, lang);
   const play = visibleServices(catalog, 'play');
   const lessons = visibleServices(catalog, 'lesson');
-  const hasPromos = catalog.promos.some((p) => p.visible);
+  const hasPromos = catalog.promos.some((p) => p.visible && isActiveUntil(p.until));
 
   return (
     <>
       {/* Banner lớn trượt + 4 banner nhỏ — sửa ở Admin → Banner trang chủ */}
-      <section className="pt-4 pb-10 md:pt-6 md:pb-14">
-        <div className="container-lotus space-y-3 md:space-y-4">
-          <h1 className="sr-only">{t.h1}</h1>
-          <HeroCarousel slides={banners.slides.filter((s) => s.visible)} lang={lang} />
+      <section className="pb-10 md:pb-14">
+        <h1 className="sr-only">{t.h1}</h1>
+        {/* Banner tràn hai bên rìa màn hình; hàng banner nhỏ vẫn nằm trong khung trang. */}
+        <HeroCarousel
+          slides={banners.slides.filter((s) => s.visible && isActiveUntil(s.until))}
+          lang={lang}
+        />
+        <div className="container-lotus pt-3 md:pt-4">
           <PromoTiles tiles={banners.tiles.filter((tile) => tile.visible)} />
         </div>
       </section>

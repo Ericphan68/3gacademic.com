@@ -1,4 +1,4 @@
-import { ArrowRight, Clock, MessageCircle, Tag } from 'lucide-react';
+import { ArrowRight, Clock, MessageCircle, Phone, Tag } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -8,6 +8,7 @@ import { Card } from '@/components/ui/card';
 import { BLUR_DATA_URL } from '@/constants/media';
 import { isUploadedImage } from '@/data/home-banners';
 import { type Catalog, type MenuItem, type Promo, type ServiceItem } from '@/data/catalog';
+import { isActiveUntil } from '@/lib/active-until';
 import { localePath, type SiteLang } from '@/lib/i18n/site';
 import { menuPriceTextFor, priceTextFor } from '@/lib/i18n/translate-catalog';
 import { cn } from '@/lib/utils';
@@ -23,6 +24,9 @@ const UI = {
     noPromos:
       'Hiện chưa có chương trình khuyến mãi. Theo dõi Zalo của Lotus Golf để nhận ưu đãi mới nhất.',
     menuNav: 'Nhóm món',
+    details: 'Xem chi tiết',
+    callToBook: 'Gọi đặt chỗ',
+    viewPoster: (name: string) => `Xem ảnh lớn: ${name}`,
   },
   en: {
     popular: 'Popular',
@@ -33,6 +37,9 @@ const UI = {
     clubRental: 'Club rental',
     noPromos: 'No promotions right now. Follow Lotus Golf on Zalo for the latest offers.',
     menuNav: 'Menu sections',
+    details: 'See details',
+    callToBook: 'Call to book',
+    viewPoster: (name: string) => `View full image: ${name}`,
   },
   ko: {
     popular: '인기',
@@ -43,6 +50,9 @@ const UI = {
     clubRental: '클럽 대여',
     noPromos: '현재 진행 중인 프로모션이 없습니다. 최신 혜택은 Lotus Golf Zalo에서 확인하세요.',
     menuNav: '메뉴 카테고리',
+    details: '자세히 보기',
+    callToBook: '전화 예약',
+    viewPoster: (name: string) => `큰 이미지 보기: ${name}`,
   },
 };
 
@@ -163,7 +173,7 @@ export function ClubRentalCard({
 }
 
 export function PromoGrid({ promos, lang = 'vi' }: { promos: Promo[]; lang?: SiteLang }) {
-  const items = promos.filter((p) => p.visible);
+  const items = promos.filter((p) => p.visible && isActiveUntil(p.until));
   if (!items.length) {
     return <Card className="p-8 text-center text-[var(--color-muted)]">{UI[lang].noPromos}</Card>;
   }
@@ -172,16 +182,32 @@ export function PromoGrid({ promos, lang = 'vi' }: { promos: Promo[]; lang?: Sit
       {items.map((promo) => (
         <Card key={promo.id} className="flex flex-col overflow-hidden">
           {promo.image ? (
-            // Poster giữ nguyên tỉ lệ (vuông hay ngang đều không bị cắt chữ).
-            <Image
-              src={promo.image}
-              alt={promo.title}
-              width={1600}
-              height={1600}
-              sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-              className="h-auto w-full bg-[var(--color-muted-surface)]"
-              unoptimized={isUploadedImage(promo.image)}
-            />
+            // Khung vuông đều nhau, poster hiện trọn (không cắt chữ); bấm để xem ảnh lớn.
+            <a
+              href={promo.image}
+              target="_blank"
+              rel="noopener"
+              aria-label={UI[lang].viewPoster(promo.title)}
+              className="relative block aspect-square overflow-hidden bg-[var(--color-navy-900)]"
+            >
+              <Image
+                src={promo.image}
+                alt=""
+                fill
+                sizes="200px"
+                className="scale-125 object-cover opacity-70 blur-xl"
+                unoptimized={isUploadedImage(promo.image)}
+                aria-hidden
+              />
+              <Image
+                src={promo.image}
+                alt={promo.title}
+                fill
+                sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                className="object-contain"
+                unoptimized={isUploadedImage(promo.image)}
+              />
+            </a>
           ) : null}
           <div className="flex flex-1 flex-col p-6">
             {promo.image ? null : (
@@ -196,10 +222,33 @@ export function PromoGrid({ promos, lang = 'vi' }: { promos: Promo[]; lang?: Sit
                 {promo.period}
               </p>
             ) : null}
+            {promo.link ? <PromoLink href={promo.link} lang={lang} /> : null}
           </div>
         </Card>
       ))}
     </div>
+  );
+}
+
+function PromoLink({ href, lang }: { href: string; lang: SiteLang }) {
+  const phone = href.startsWith('tel:') ? href.slice(4) : null;
+  const label = phone
+    ? `${UI[lang].callToBook} ${phone.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3')}`
+    : UI[lang].details;
+  return (
+    <Button asChild variant="outline" className="mt-5 self-start">
+      {href.startsWith('/') ? (
+        <Link href={localePath(lang, href)}>
+          {label}
+          <ArrowRight aria-hidden />
+        </Link>
+      ) : (
+        <a href={href} {...(phone ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>
+          {phone ? <Phone aria-hidden /> : null}
+          {label}
+        </a>
+      )}
+    </Button>
   );
 }
 

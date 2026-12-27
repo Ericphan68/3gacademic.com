@@ -6,7 +6,28 @@
  * `images.remotePatterns` trong next.config.ts) hoặc ghi đè file trong
  * /public/images với cùng tên.
  */
+const LOTUS = {
+  lakeGolfers: '/images/lotus/ho-sen-va-golfer.jpg',
+  putting: '/images/lotus/choi-putting.jpg',
+  puttingWide: '/images/lotus/choi-putting-ngang.jpg',
+  range: '/images/lotus/san-tap-ben-ho.jpg',
+  restaurantDeck: '/images/lotus/nha-hang-ben-dam-sen.jpg',
+  course: '/images/lotus/mat-san-co.jpg',
+  courseWide: '/images/lotus/mat-san-co-ngang.jpg',
+  practice: '/images/lotus/tap-gay-tren-co.jpg',
+  practiceWide: '/images/lotus/tap-gay-tren-co-ngang.jpg',
+  hutTable: '/images/lotus/ban-go-trong-choi-sen.jpg',
+  hutChairs: '/images/lotus/ghe-may-trong-choi-sen.jpg',
+  hutBridge: '/images/lotus/choi-sen-cau-go.jpg',
+  lotusFlower: '/images/lotus/hoa-sen.jpg',
+  gardenWalk: '/images/lotus/loi-di-khuon-vien.jpg',
+  lotusPair: '/images/lotus/hai-bong-sen.jpg',
+  addressCard: '/images/lotus/dia-chi-lien-phuong.jpg',
+} as const;
+
 export const MEDIA = {
+  /** Ảnh chụp tại Lotus Golf (kho gốc: assets/bo-anh-lotus). Các bản "Wide" có phần nền do AI mở rộng. */
+  lotus: LOTUS,
   /** Ảnh thật Lotus Restaurant — Vườn Ẩm Thực Cánh Đồng Sen. */
   restaurant: {
     pond: '/images/restaurant/ho-sen-choi-la.jpg',
@@ -14,35 +35,36 @@ export const MEDIA = {
     lakeTerrace: '/images/restaurant/ban-tiec-ben-ho-sen.jpg',
     eveningPath: '/images/restaurant/loi-di-len-den.jpg',
     eveningGarden: '/images/restaurant/san-vuon-buoi-toi.jpg',
+    partyMenu: '/images/restaurant/thuc-don-tiec.jpg',
   },
   hero: {
-    home: '/images/hero-range.jpg',
-    academy: '/images/hero-academy.jpg',
+    home: LOTUS.lakeGolfers,
+    academy: LOTUS.puttingWide,
     corporate: '/images/hero-corporate.jpg',
     tour: '/images/hero-tour.jpg',
-    events: '/images/hero-events.jpg',
-    membership: '/images/hero-membership.jpg',
-    about: '/images/hero-about.jpg',
-    lounge: '/images/hero-lounge.jpg',
-    contact: '/images/hero-contact.jpg',
+    events: LOTUS.lakeGolfers,
+    membership: LOTUS.courseWide,
+    about: LOTUS.lotusFlower,
+    lounge: LOTUS.restaurantDeck,
+    contact: LOTUS.gardenWalk,
     auth: '/images/hero-auth.jpg',
   },
   facility: {
-    'driving-range': '/images/facility-driving-range.jpg',
-    'putting-green': '/images/facility-putting-green.jpg',
-    'short-game': '/images/facility-short-game.jpg',
-    'private-bay': '/images/facility-private-bay.jpg',
+    'driving-range': LOTUS.range,
+    'putting-green': LOTUS.putting,
+    'short-game': LOTUS.practice,
+    'private-bay': LOTUS.range,
     'vip-area': '/images/facility-vip-area.jpg',
-    lounge: '/images/facility-lounge.jpg',
-    academy: '/images/facility-academy.jpg',
-    networking: '/images/facility-networking.jpg',
+    lounge: LOTUS.hutChairs,
+    academy: LOTUS.practiceWide,
+    networking: LOTUS.hutTable,
   },
   section: {
     serviceCulture: '/images/service-culture.jpg',
     appBackdrop: '/images/app-backdrop.jpg',
     testimonial: '/images/testimonial-bg.jpg',
   },
-  ogDefault: '/images/og-default.jpg',
+  ogDefault: '/images/lotus/og-lotus-golf.jpg',
   logoMark: '/lotus-mark.svg',
 } as const;
 

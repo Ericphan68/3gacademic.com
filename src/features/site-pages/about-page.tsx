@@ -43,7 +43,7 @@ const T = {
     storyEyebrow: 'Câu chuyện thương hiệu',
     storyTitle: 'Vì sao Lotus ra đời',
     story: BRAND_STORY.map((b) => ({ heading: b.heading, body: b.body })),
-    storyImageAlt: 'Không gian Lotus Golf Center',
+    storyImageAlt: 'Người chơi tập gậy trên thảm cỏ Lotus Golf',
     stats: ABOUT_STATS.map((s) => ({ value: s.value, label: s.label })),
     vision: 'Tầm nhìn',
     visionText: VISION_MISSION.vision,
@@ -76,7 +76,7 @@ const T = {
     standardsDescription:
       'Chất lượng không đến từ lời hứa mà từ quy trình kiểm tra đều đặn. Đây là các hạng mục đội vận hành rà soát trước giờ mở cửa mỗi ngày.',
     standards: COURSE_STANDARDS.map((s) => ({ label: s.label, value: s.value })),
-    facilityImageAlt: 'Khu vực tập luyện tại Lotus Golf Center',
+    facilityImageAlt: 'Sân tập, sân cỏ và đầm sen tại Lotus Golf',
     milestonesEyebrow: 'Hành trình phát triển',
     milestonesTitle: 'Từ ý tưởng đến hệ sinh thái',
     milestonesDescription:
@@ -116,7 +116,7 @@ const T = {
         body: 'Our management system handles the repetitive work: bookings, check-in, remembering your preferences and tracking your lesson progress. That frees our team for the one thing machines can’t do — genuinely caring for every guest.',
       },
     ],
-    storyImageAlt: 'Inside Lotus Golf Center',
+    storyImageAlt: 'A golfer practising on the grass at Lotus Golf',
     stats: [
       { value: '06:00–22:00', label: 'Open every day' },
       { value: '48', label: 'Two-level hitting bays' },
@@ -252,7 +252,7 @@ const T = {
         value: 'Restrooms and changing rooms cleaned at set times throughout the day',
       },
     ],
-    facilityImageAlt: 'Practice areas at Lotus Golf Center',
+    facilityImageAlt: 'The range, course and lotus pond at Lotus Golf',
     milestonesEyebrow: 'Our journey',
     milestonesTitle: 'From an idea to a golf destination',
     milestonesDescription:
@@ -325,7 +325,7 @@ const T = {
         body: 'Lotus의 관리 시스템이 예약, 체크인, 고객 취향 기억, 레슨 진도 관리 같은 반복적인 일을 맡습니다. 덕분에 저희 직원들은 기계가 할 수 없는 일, 즉 한 분 한 분을 진심으로 챙기는 일에 집중할 수 있습니다.',
       },
     ],
-    storyImageAlt: 'Lotus Golf Center 내부 공간',
+    storyImageAlt: 'Lotus Golf 잔디에서 연습하는 골퍼',
     stats: [
       { value: '06:00–22:00', label: '매일 운영' },
       { value: '48', label: '2층 타석' },
@@ -454,7 +454,7 @@ const T = {
       { label: '안전', value: '높이 25m 안전망, 안전 기준을 충족하는 타석 간격' },
       { label: '위생', value: '화장실과 탈의실은 하루 중 정해진 시간마다 청소' },
     ],
-    facilityImageAlt: 'Lotus Golf Center 연습 공간',
+    facilityImageAlt: 'Lotus Golf 연습장, 코스와 연꽃 호수',
     milestonesEyebrow: '성장 과정',
     milestonesTitle: '아이디어에서 골프 공간으로',
     milestonesDescription: '단계마다 해결한 과제는 달랐지만, 모두 같은 목표를 향해 왔습니다.',
@@ -521,7 +521,7 @@ export function aboutMetadata(lang: SiteLang): Metadata {
     title: t.metaTitle,
     description: t.metaDescription,
     path: '/about',
-    image: MEDIA.hero.about,
+    image: MEDIA.lotus.courseWide,
     keywords: t.keywords,
   });
 }
@@ -536,7 +536,7 @@ export function AboutPage({ lang }: { lang: SiteLang }) {
         eyebrow={t.heroEyebrow}
         title={t.heroTitle}
         description={t.heroDescription}
-        image={MEDIA.hero.about}
+        image={MEDIA.lotus.courseWide}
         breadcrumbs={[{ label: t.heroEyebrow }]}
         size="lg"
         lang={lang}
@@ -564,7 +564,7 @@ export function AboutPage({ lang }: { lang: SiteLang }) {
           <div className="lg:pt-16">
             <div className="relative aspect-[3/4] overflow-hidden rounded-[var(--radius-xl)] bg-[var(--color-muted-surface)]">
               <Image
-                src={MEDIA.facility.academy}
+                src={MEDIA.lotus.practice}
                 alt={t.storyImageAlt}
                 fill
                 sizes="(min-width: 1024px) 35vw, 92vw"
@@ -724,8 +724,8 @@ export function AboutPage({ lang }: { lang: SiteLang }) {
             {[
               MEDIA.facility['driving-range'],
               MEDIA.facility['putting-green'],
-              MEDIA.facility['short-game'],
-              MEDIA.facility['private-bay'],
+              MEDIA.lotus.lotusFlower,
+              MEDIA.lotus.lakeGolfers,
             ].map((src) => (
               <div
                 key={src}

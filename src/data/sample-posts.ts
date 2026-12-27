@@ -24,7 +24,7 @@ export const SAMPLE_POSTS: SamplePost[] = [
     summary:
       'Chưa từng cầm gậy golf? Bài viết giúp bạn hiểu golf là gì, cần chuẩn bị những gì và lộ trình mấy tuần đầu để chơi vui, không nản.',
     category: 'Nhập môn golf',
-    coverImage: '/images/experience/first-swing-1.jpg',
+    coverImage: '/images/lotus/tap-gay-tren-co-ngang.jpg',
     author: 'Lotus Golf',
     isPublished: true,
     content: `Golf nghe có vẻ xa lạ và khó, nhưng thực ra ai cũng có thể bắt đầu: người đi làm, người lớn tuổi hay trẻ em. Điều quan trọng là đi đúng thứ tự, không vội vàng và tận hưởng từng buổi tập.
@@ -56,7 +56,7 @@ Golf là môn thể thao của sự kiên nhẫn, nhưng cũng là nơi để th
     summary:
       'Hướng dẫn từng bước cho buổi đầu ở driving range: mang gì, thuê gậy ra sao, chọn rổ bóng bao nhiêu và tập thế nào cho hiệu quả.',
     category: 'Nhập môn golf',
-    coverImage: '/images/facility-driving-range.jpg',
+    coverImage: '/images/lotus/san-tap-ben-ho.jpg',
     author: 'Lotus Golf',
     isPublished: true,
     content: `Sân tập (driving range) là nơi lý tưởng để làm quen với golf. Bạn có một vị trí đánh riêng, một rổ bóng và có thể thoải mái thử đi thử lại mà không ai thúc giục. Dưới đây là những điều cần biết để buổi đầu diễn ra suôn sẻ.
@@ -94,7 +94,7 @@ Nếu cần người chỉ dẫn, bạn có thể đăng ký học với huấn 
     summary:
       'So sánh sân 9 hố và 18 hố về thời gian, chi phí và độ khó, cùng lý do một vòng 9 hố là lựa chọn lý tưởng cho người mới và người bận rộn.',
     category: 'Nhập môn golf',
-    coverImage: '/images/hero-about.jpg',
+    coverImage: '/images/lotus/mat-san-co-ngang.jpg',
     author: 'Lotus Golf',
     isPublished: true,
     content: `Khi tìm hiểu về golf, bạn sẽ thường nghe đến sân 18 hố, đây là tiêu chuẩn của hầu hết các giải đấu. Tuy nhiên, sân 9 hố lại là lựa chọn được rất nhiều người chơi yêu thích, đặc biệt là người mới bắt đầu.
@@ -162,7 +162,7 @@ Cầm gậy đúng là nền móng của mọi cú đánh. Nếu muốn huấn l
     summary:
       'Từ tư thế chuẩn bị đến lúc kết thúc, cú swing golf được chia thành các giai đoạn rõ ràng. Học từng phần giúp người mới tiến bộ nhanh hơn.',
     category: 'Kỹ thuật & luyện tập',
-    coverImage: '/images/hero-range.jpg',
+    coverImage: '/images/lotus/tap-gay-tren-co-ngang.jpg',
     author: 'Lotus Golf',
     isPublished: true,
     content: `Cú swing golf diễn ra chỉ trong khoảng một đến hai giây, nên rất khó để chỉnh sửa khi nhìn cả động tác một lúc. Cách học hiệu quả là chia nhỏ cú swing thành từng giai đoạn, tập từng phần cho quen rồi mới ghép lại.
@@ -198,7 +198,7 @@ Học swing với huấn luyện viên giúp bạn tránh hình thành thói que
     summary:
       'Putting chiếm gần một nửa số gậy của người mới. Học kỹ thuật gạt bóng cơ bản và cách chia một rổ 50 hoặc 100 bóng thành buổi tập hiệu quả.',
     category: 'Kỹ thuật & luyện tập',
-    coverImage: '/images/facility-putting-green.jpg',
+    coverImage: '/images/lotus/choi-putting-ngang.jpg',
     author: 'Lotus Golf',
     isPublished: true,
     content: `Nhiều người mới chỉ thích đánh xa, nhưng phần lớn số gậy trong một vòng chơi lại nằm ở những cú gạt bóng trên green. Cải thiện putting là cách nhanh nhất để giảm điểm số.
@@ -244,7 +244,7 @@ Tập putting mỗi tuần, dù chỉ mười lăm phút, sẽ giúp bạn tự 
     summary:
       'Những luật golf cần biết khi ra sân: tối đa 14 gậy, bóng ra ngoài biên, khu vực phạt, bóng không thể đánh và thời gian tìm bóng.',
     category: 'Luật & thuật ngữ',
-    coverImage: '/images/facility-short-game.jpg',
+    coverImage: '/images/lotus/ho-sen-va-golfer.jpg',
     author: 'Lotus Golf',
     isPublished: true,
     content: `Luật golf do R&A và USGA ban hành, được đơn giản hoá đáng kể từ năm 2019. Bạn không cần thuộc hết sách luật để chơi một vòng giao hữu, nhưng nắm những nguyên tắc dưới đây sẽ giúp vòng chơi công bằng, nhanh gọn và vui vẻ hơn.
@@ -480,7 +480,7 @@ Một chiếc túi nhỏ với mũ, kem chống nắng, nước, khăn và một
     summary:
       'Giữ im lặng khi người khác đánh, đứng đúng vị trí và hô "Fore!" khi cần. Những nghi thức cơ bản giúp vòng chơi an toàn và lịch sự.',
     category: 'Văn hoá sân golf',
-    coverImage: '/images/service-culture.jpg',
+    coverImage: '/images/lotus/loi-di-khuon-vien.jpg',
     author: 'Lotus Golf',
     isPublished: true,
     content: `Golf được mệnh danh là môn thể thao của quý ông, không phải vì nó dành riêng cho ai, mà vì người chơi luôn đề cao sự tôn trọng lẫn nhau. Những nghi thức (etiquette) dưới đây không quá phức tạp, nhưng sẽ giúp bạn được bạn chơi quý mến ngay từ vòng đầu tiên.
@@ -518,7 +518,7 @@ Nghi thức golf thực chất là cách cư xử tử tế và quan tâm đến
     summary:
       'Chơi chậm là phiền toái lớn trên sân golf. Tìm hiểu cách chơi ready golf và cách nhường nhóm phía sau để vòng chơi luôn trôi chảy.',
     category: 'Văn hoá sân golf',
-    coverImage: '/images/experience/golf-networking-1.jpg',
+    coverImage: '/images/lotus/ho-sen-va-golfer.jpg',
     author: 'Lotus Golf',
     isPublished: true,
     content: `Một vòng golf vui vẻ không chỉ phụ thuộc vào cú đánh của bạn, mà còn ở nhịp chơi của cả sân. Khi một nhóm chơi chậm, tất cả các nhóm phía sau đều phải chờ đợi. Giữ tốc độ chơi hợp lý là trách nhiệm của mọi người chơi, kể cả người mới.
@@ -555,7 +555,7 @@ Sân 9 hố thường có nhiều người mới, nên mỗi người góp một
     summary:
       'Mỗi người chơi đều có trách nhiệm giữ sân đẹp cho người sau. Hướng dẫn cách sửa divot, sửa vết bóng trên green và cào bunker đúng cách.',
     category: 'Văn hoá sân golf',
-    coverImage: '/images/hero-academy.jpg',
+    coverImage: '/images/lotus/mat-san-co-ngang.jpg',
     author: 'Lotus Golf',
     isPublished: true,
     content: `Có một câu nói quen thuộc trong giới golf: hãy để lại sân đẹp hơn lúc bạn đến. Mỗi người chơi đều để lại dấu vết trên sân, từ mảng cỏ bị xén đến vết lõm trên green hay dấu chân trong bunker. Sửa lại những dấu vết này là phép lịch sự cơ bản với những người chơi sau.
@@ -595,7 +595,7 @@ Một sân golf đẹp là thành quả của cả đội ngũ chăm sóc sân v
     summary:
       'Đặt lịch tập, chơi 9 hố và học golf tại Lotus Golf chỉ trong 3 bước, không cần tài khoản, thanh toán tại quầy. Hỗ trợ tiếng Việt, tiếng Anh và tiếng Hàn.',
     category: 'Tin tức',
-    coverImage: '/images/hero-range.jpg',
+    coverImage: '/images/lotus/hoa-sen.jpg',
     author: 'Lotus Golf',
     isPublished: false,
     content: `(Bản mẫu — sửa các chỗ trong ngoặc vuông trước khi đăng)
@@ -659,7 +659,7 @@ Sau vòng chơi, hãy dành thời gian thư giãn tại Cà Phê Lotus hoặc d
     summary:
       'Thông báo giờ mở cửa sân tập, sân 9 hố, Cà Phê Lotus và Lotus Restaurant trong những ngày Tết Nguyên đán.',
     category: 'Tin tức',
-    coverImage: '/images/events/event-1.jpg',
+    coverImage: '/images/lotus/choi-sen-cau-go.jpg',
     author: 'Lotus Golf',
     isPublished: false,
     content: `(Bản mẫu — sửa các chỗ trong ngoặc vuông trước khi đăng)
@@ -690,7 +690,7 @@ Chúc quý khách một mùa xuân vui khoẻ và một năm mới với thật 
     summary:
       'Giải giao hữu 9 hố hằng tháng dành cho mọi trình độ, chơi vui, kết nối và tranh các giải thưởng hấp dẫn tại Lotus Golf.',
     category: 'Sự kiện',
-    coverImage: '/images/hero-events.jpg',
+    coverImage: '/images/lotus/ho-sen-va-golfer.jpg',
     author: 'Lotus Golf',
     isPublished: false,
     content: `(Bản mẫu — sửa các chỗ trong ngoặc vuông trước khi đăng)
@@ -728,7 +728,7 @@ Số chỗ có hạn, hãy đăng ký sớm để không bỏ lỡ!`,
     summary:
       'Một ngày vui chơi cho cả nhà: trò chơi golf cho trẻ em, thử thách gia đình, hướng dẫn từ huấn luyện viên và quà tặng hấp dẫn.',
     category: 'Sự kiện',
-    coverImage: '/images/experience/family-golf-day-1.jpg',
+    coverImage: '/images/lotus/nha-hang-ben-dam-sen.jpg',
     author: 'Lotus Golf',
     isPublished: false,
     content: `(Bản mẫu — sửa các chỗ trong ngoặc vuông trước khi đăng)
@@ -765,7 +765,7 @@ Lưu ý: trẻ em cần có ba mẹ hoặc người lớn đi kèm trong suốt 
     summary:
       'Chưa từng chơi golf? Tham gia lớp trải nghiệm miễn phí, được huấn luyện viên hướng dẫn những cú đánh đầu tiên tại Lotus Golf.',
     category: 'Sự kiện',
-    coverImage: '/images/experience/first-swing-1.jpg',
+    coverImage: '/images/lotus/choi-putting-ngang.jpg',
     author: 'Lotus Golf',
     isPublished: false,
     content: `(Bản mẫu — sửa các chỗ trong ngoặc vuông trước khi đăng)

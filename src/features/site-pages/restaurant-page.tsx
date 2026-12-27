@@ -1,4 +1,4 @@
-import { ArrowRight, Cake, Clock, Phone, Users, Utensils } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Cake, Clock, Phone, Users, Utensils } from 'lucide-react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 
@@ -8,11 +8,13 @@ import { MenuSection } from '@/components/services/catalog-blocks';
 import { Button } from '@/components/ui/button';
 import { BLUR_DATA_URL, MEDIA } from '@/constants/media';
 import { isUploadedImage } from '@/data/home-banners';
-import { COMBO_CATEGORY } from '@/data/restaurant-menu';
+import { CONTACT } from '@/constants/site';
+import { COMBO_CATEGORY, PARTY_CATEGORY } from '@/data/restaurant-menu';
 import { ReservationForm } from '@/features/restaurant/reservation-form';
 import type { SiteLang } from '@/lib/i18n/site';
-import { localizeCatalog, menuPriceTextFor } from '@/lib/i18n/translate-catalog';
+import { localizeCatalog, menuPriceTextFor, priceTextFor } from '@/lib/i18n/translate-catalog';
 import { buildMetadata } from '@/lib/seo';
+import { cn } from '@/lib/utils';
 import { getCatalog } from '@/server/services/serviceCatalogService';
 import { getContactSettings } from '@/server/services/settingsService';
 
@@ -59,6 +61,38 @@ const T = {
     comboEyebrow: 'Combo',
     comboTitle: 'Combo tiệc cho cả nhóm',
     comboReserve: 'Đặt bàn combo',
+    perksTitle: 'Ưu đãi đặt tiệc theo nhóm',
+    perksDescription: 'Áp dụng cho tiệc gia đình, sinh nhật, thôi nôi và tất niên.',
+    perks: [
+      ['Dưới 10 khách', 'Tặng món hoặc thức uống'],
+      ['Trên 10 khách', 'Tặng món và giảm hóa đơn'],
+      ['Trên 20 khách', 'Tặng trang trí backdrop'],
+      ['Trên 30 khách', 'Tặng trang trí và giảm hóa đơn'],
+      ['Trên 50 khách', 'Tặng trang trí và âm thanh'],
+    ] as [string, string][],
+    perksNote: 'Mốc đúng 10 khách và việc cộng dồn ưu đãi được xác nhận khi đặt tiệc.',
+    perksCall: 'Gọi đặt tiệc',
+    partyEyebrow: 'Thực đơn tiệc',
+    partyTitle: '7 thực đơn tiệc trọn bàn',
+    partyDescription: 'Mỗi bàn 10 khách, 6 món từ khai vị đến tráng miệng.',
+    perGuest: (price: string) => `${price}/khách`,
+    partyPoster: 'Xem ảnh thực đơn',
+    partyReserve: 'Đặt tiệc',
+    customTitle: 'Tiệc tự chọn theo yêu cầu, thiết kế thực đơn riêng',
+    custom: [
+      [
+        'Tự ghép món từ danh mục bếp tươi',
+        'Khách tự chọn khai vị, món chính, lẩu, tráng miệng; bếp trưởng cân đối khẩu vị và báo giá trọn gói bàn 10 khách.',
+      ],
+      [
+        'Tiệc đặc sản & hải sản đặt trước',
+        'Nhận chế biến riêng tôm hùm, cua biển, cá mú đỏ, heo tộc nguyên con cho tiệc VIP Club House và sau giải golf.',
+      ],
+      [
+        'Thực đơn chay thanh tịnh',
+        'Sẵn sàng thực đơn chay 6 món riêng biệt, phục vụ chu đáo khách ăn chay trong đoàn.',
+      ],
+    ] as [string, string][],
     comboHint: 'Ghi tên combo vào ô “Yêu cầu thêm” khi đặt bàn.',
     menuEyebrow: 'Thực đơn',
     menuTitle: 'Thực đơn Lotus Restaurant',
@@ -117,6 +151,38 @@ const T = {
     comboEyebrow: 'Combo',
     comboTitle: 'Set menus for the whole group',
     comboReserve: 'Reserve this combo',
+    perksTitle: 'Group party perks',
+    perksDescription: 'For family meals, birthdays, first birthdays and year-end parties.',
+    perks: [
+      ['Under 10 guests', 'A free dish or drink'],
+      ['Over 10 guests', 'A free dish and a bill discount'],
+      ['Over 20 guests', 'Free backdrop decoration'],
+      ['Over 30 guests', 'Free decoration and a bill discount'],
+      ['Over 50 guests', 'Free decoration and sound system'],
+    ] as [string, string][],
+    perksNote: 'For groups of exactly 10 and for combining perks, we will confirm when you book.',
+    perksCall: 'Call to book a party',
+    partyEyebrow: 'Party menus',
+    partyTitle: '7 full-table party menus',
+    partyDescription: 'Each table seats 10, with six courses from starters to dessert.',
+    perGuest: (price: string) => `${price} per guest`,
+    partyPoster: 'View menu poster (Vietnamese)',
+    partyReserve: 'Book this menu',
+    customTitle: 'Made-to-order parties with your own menu',
+    custom: [
+      [
+        'Build your own menu',
+        'Choose your starters, mains, hotpot and dessert; our head chef balances the flavours and quotes a package price for a table of 10.',
+      ],
+      [
+        'Specialties & seafood, pre-ordered',
+        'We prepare lobster, crab, red grouper and whole heritage pig to order for VIP Club House and post-tournament parties.',
+      ],
+      [
+        'Vegetarian menu',
+        'A separate six-course vegetarian menu is available for vegetarian guests in your group.',
+      ],
+    ] as [string, string][],
     comboHint: 'Add the combo name to the “Special requests” box when you reserve.',
     menuEyebrow: 'Menu',
     menuTitle: 'Lotus Restaurant menu',
@@ -175,6 +241,35 @@ const T = {
     comboEyebrow: '콤보',
     comboTitle: '일행 모두를 위한 콤보 세트',
     comboReserve: '콤보 예약하기',
+    perksTitle: '단체 연회 혜택',
+    perksDescription: '가족 모임, 생일, 돌잔치, 송년회에 적용됩니다.',
+    perks: [
+      ['10명 미만', '요리 또는 음료 증정'],
+      ['10명 초과', '요리 증정 및 할인'],
+      ['20명 초과', '백드롭 장식 제공'],
+      ['30명 초과', '장식 제공 및 할인'],
+      ['50명 초과', '장식 및 음향 제공'],
+    ] as [string, string][],
+    perksNote: '정확히 10명인 경우와 혜택 중복 적용 여부는 예약 시 확인해 드립니다.',
+    perksCall: '연회 예약 전화',
+    partyEyebrow: '연회 메뉴',
+    partyTitle: '테이블 단위 연회 메뉴 7종',
+    partyDescription: '한 테이블 10인 기준, 전채부터 디저트까지 6코스입니다.',
+    perGuest: (price: string) => `1인 ${price}`,
+    partyPoster: '메뉴 이미지 보기(베트남어)',
+    partyReserve: '연회 예약',
+    customTitle: '맞춤 연회 · 나만의 메뉴 구성',
+    custom: [
+      [
+        '원하는 요리로 직접 구성',
+        '전채, 메인, 전골, 디저트를 직접 고르시면 주방장이 맛의 균형을 맞추고 10인 테이블 패키지 가격을 안내해 드립니다.',
+      ],
+      [
+        '특선 요리 & 해산물 사전 주문',
+        'VIP 클럽하우스 연회와 골프 대회 후 연회를 위해 랍스터, 바닷게, 홍바리, 토종돼지 통구이를 주문 조리해 드립니다.',
+      ],
+      ['채식 메뉴', '일행 중 채식하시는 분을 위한 별도의 6코스 채식 메뉴가 준비되어 있습니다.'],
+    ] as [string, string][],
     comboHint: '테이블 예약 시 “추가 요청사항”란에 콤보 이름을 적어 주세요.',
     menuEyebrow: '메뉴',
     menuTitle: 'Lotus Restaurant 메뉴',
@@ -204,18 +299,44 @@ export function restaurantMetadata(lang: SiteLang): Metadata {
   });
 }
 
+/** Mô tả combo: "món A · món B" → danh sách món; câu thường → đoạn văn. */
+function ComboDishes({ text, className }: { text?: string; className?: string }) {
+  const dishes = (text ?? '').split(' · ').filter(Boolean);
+  if (!dishes.length) return null;
+  if (dishes.length === 1) {
+    return <p className={cn('leading-relaxed text-[var(--color-muted)]', className)}>{text}</p>;
+  }
+  return (
+    <ul className={cn('space-y-1.5 text-[var(--color-muted)]', className)}>
+      {dishes.map((dish) => (
+        <li key={dish} className="relative pl-4">
+          <span
+            className="absolute top-[0.6em] left-0 size-1.5 rounded-full bg-[var(--color-accent)]"
+            aria-hidden
+          />
+          {dish}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export async function RestaurantPage({ lang }: { lang: SiteLang }) {
   const t = T[lang];
   const [rawCatalog, contact] = await Promise.all([getCatalog(), getContactSettings()]);
   const catalog = localizeCatalog(rawCatalog, lang);
-  // Combo: nhóm "Combo" (theo bản tiếng Việt) → mục nổi bật riêng, không lặp trong thực đơn.
-  const comboIds = new Set(
-    rawCatalog.restaurant.menu
-      .filter((m) => m.visible && m.category.trim().toLowerCase() === COMBO_CATEGORY.toLowerCase())
-      .map((m) => m.id),
-  );
+  // Combo + thực đơn tiệc (theo nhóm bản tiếng Việt) → mục riêng, không lặp trong thực đơn lẻ.
+  const idsOf = (category: string) =>
+    new Set(
+      rawCatalog.restaurant.menu
+        .filter((m) => m.visible && m.category.trim().toLowerCase() === category.toLowerCase())
+        .map((m) => m.id),
+    );
+  const comboIds = idsOf(COMBO_CATEGORY);
+  const partyIds = idsOf(PARTY_CATEGORY);
   const combos = catalog.restaurant.menu.filter((m) => comboIds.has(m.id));
-  const menu = catalog.restaurant.menu.filter((m) => !comboIds.has(m.id));
+  const parties = catalog.restaurant.menu.filter((m) => partyIds.has(m.id));
+  const menu = catalog.restaurant.menu.filter((m) => !comboIds.has(m.id) && !partyIds.has(m.id));
 
   const highlights = [
     { icon: Clock, title: t.hoursTitle, text: t.hoursText(contact.openHours) },
@@ -323,11 +444,11 @@ export async function RestaurantPage({ lang }: { lang: SiteLang }) {
       </Section>
 
       {/* Combo — poster lớn */}
-      {combos.length ? (
+      {combos.length || parties.length ? (
         <Section tone="ivory" id="combo" className="scroll-mt-20">
           <SectionHeader eyebrow={t.comboEyebrow} title={t.comboTitle} />
           <div className="space-y-6">
-            {combos.map((combo) => (
+            {combos.slice(0, 1).map((combo) => (
               <article
                 key={combo.id}
                 className="grid overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] md:grid-cols-2"
@@ -354,11 +475,7 @@ export async function RestaurantPage({ lang }: { lang: SiteLang }) {
                       </span>
                     ) : null}
                   </p>
-                  {combo.description ? (
-                    <p className="mt-4 leading-relaxed text-[var(--color-muted)]">
-                      {combo.description}
-                    </p>
-                  ) : null}
+                  <ComboDishes text={combo.description} className="mt-5" />
                   <div className="mt-8 flex flex-wrap gap-3">
                     <Button asChild variant="accent" size="lg">
                       <a href="#dat-ban">
@@ -367,9 +484,9 @@ export async function RestaurantPage({ lang }: { lang: SiteLang }) {
                       </a>
                     </Button>
                     <Button asChild variant="outline" size="lg">
-                      <a href={`tel:${contact.hotline.replace(/\s/g, '')}`}>
+                      <a href={`tel:${CONTACT.restaurantHotline.replace(/\s/g, '')}`}>
                         <Phone aria-hidden />
-                        {t.call(contact.hotline)}
+                        {t.call(CONTACT.restaurantHotline)}
                       </a>
                     </Button>
                   </div>
@@ -377,6 +494,154 @@ export async function RestaurantPage({ lang }: { lang: SiteLang }) {
                 </div>
               </article>
             ))}
+
+            {/* Các combo còn lại: thẻ nhỏ xếp hàng ngang */}
+            {combos.length > 1 ? (
+              <ul className="grid gap-5 md:grid-cols-3">
+                {combos.slice(1).map((combo) => (
+                  <li
+                    key={combo.id}
+                    className="flex flex-col overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-surface-raised)]"
+                  >
+                    {combo.image ? (
+                      <div className="relative aspect-[3/2]">
+                        <Image
+                          src={combo.image}
+                          alt={combo.name}
+                          fill
+                          sizes="(min-width: 768px) 33vw, 100vw"
+                          className="object-cover"
+                          unoptimized={isUploadedImage(combo.image)}
+                        />
+                      </div>
+                    ) : null}
+                    <div className="flex flex-1 flex-col p-6">
+                      <h3 className="text-xl">{combo.name}</h3>
+                      <p className="mt-1 text-2xl font-semibold text-[var(--color-accent)] tabular-nums">
+                        {menuPriceTextFor(lang, combo)}
+                      </p>
+                      <ComboDishes text={combo.description} className="mt-4 flex-1 text-sm" />
+                      <Button asChild variant="outline" className="mt-6 self-start">
+                        <a href="#dat-ban">
+                          {t.comboReserve}
+                          <ArrowRight aria-hidden />
+                        </a>
+                      </Button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+
+            {parties.length ? (
+              <div id="thuc-don-tiec" className="scroll-mt-24 pt-8 md:pt-12">
+                <SectionHeader
+                  eyebrow={t.partyEyebrow}
+                  title={t.partyTitle}
+                  description={t.partyDescription}
+                  action={
+                    <Button asChild variant="outline">
+                      <a href={MEDIA.restaurant.partyMenu} target="_blank" rel="noopener">
+                        {t.partyPoster}
+                        <ArrowUpRight aria-hidden />
+                      </a>
+                    </Button>
+                  }
+                />
+                <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                  {parties.map((party, i) => {
+                    // Thực đơn cuối lẻ hàng ở cả lưới 2 và 3 cột (ví dụ 7 thực đơn) → trải hết chiều ngang.
+                    const wide = i === parties.length - 1 && parties.length % 6 === 1;
+                    const guests = Number(party.unit?.match(/\d+/)?.[0] ?? 0);
+                    return (
+                      <li
+                        key={party.id}
+                        className={cn(
+                          'flex flex-col rounded-[var(--radius-xl)] border border-[var(--color-champagne-300)] bg-[var(--color-surface-raised)] p-6',
+                          wide && 'md:col-span-full',
+                        )}
+                      >
+                        <h3 className="text-xl">{party.name}</h3>
+                        <p className="mt-2 text-2xl font-semibold text-[var(--color-accent)] tabular-nums">
+                          {menuPriceTextFor(lang, party)}
+                          {party.unit ? (
+                            <span className="ml-2 text-sm font-normal text-[var(--color-muted)]">
+                              / {party.unit}
+                            </span>
+                          ) : null}
+                        </p>
+                        {guests > 0 && party.price > 0 ? (
+                          <p className="mt-1 text-sm font-medium">
+                            {t.perGuest(priceTextFor(lang, party.price / guests))}
+                          </p>
+                        ) : null}
+                        <ol
+                          className={cn(
+                            'mt-4 flex-1 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-[var(--color-muted)] marker:text-[var(--color-accent)]',
+                            wide && 'md:columns-2 md:gap-10',
+                          )}
+                        >
+                          {party.description
+                            .split(' · ')
+                            .filter(Boolean)
+                            .map((dish) => (
+                              <li key={dish} className="break-inside-avoid pl-1">
+                                {dish}
+                              </li>
+                            ))}
+                        </ol>
+                        <Button asChild variant="outline" className="mt-6 self-start">
+                          <a href="#dat-ban" aria-label={`${t.partyReserve}: ${party.name}`}>
+                            {t.partyReserve}
+                            <ArrowRight aria-hidden />
+                          </a>
+                        </Button>
+                      </li>
+                    );
+                  })}
+                </ul>
+
+                {/* Tiệc theo yêu cầu */}
+                <div className="mt-5 rounded-[var(--radius-xl)] border border-[var(--color-champagne-300)] bg-[var(--color-surface-raised)] p-6 md:p-8">
+                  <h3 className="text-xl md:text-2xl">{t.customTitle}</h3>
+                  <dl className="mt-5 grid gap-6 md:grid-cols-3">
+                    {t.custom.map(([title, text]) => (
+                      <div key={title}>
+                        <dt className="font-medium">{title}</dt>
+                        <dd className="mt-1.5 text-sm leading-relaxed text-[var(--color-muted)]">
+                          {text}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              </div>
+            ) : null}
+
+            {/* Ưu đãi đặt tiệc theo nhóm */}
+            <div className="grid gap-8 rounded-[var(--radius-xl)] bg-[var(--color-navy-900)] p-6 text-white md:p-10 lg:grid-cols-[1fr_1.4fr] lg:items-center">
+              <div>
+                <h3 className="text-2xl md:text-3xl">{t.perksTitle}</h3>
+                <p className="mt-3 text-white/80">{t.perksDescription}</p>
+                <Button asChild variant="gold" size="lg" className="mt-6">
+                  <a href={`tel:${CONTACT.restaurantHotline.replace(/\s/g, '')}`}>
+                    <Phone aria-hidden />
+                    {t.perksCall} {CONTACT.restaurantHotline}
+                  </a>
+                </Button>
+              </div>
+              <div>
+                <dl className="divide-y divide-white/15">
+                  {t.perks.map(([guests, perk]) => (
+                    <div key={guests} className="grid grid-cols-[8.5rem_1fr] gap-4 py-3">
+                      <dt className="font-medium text-[var(--color-champagne-300)]">{guests}</dt>
+                      <dd>{perk}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-3 text-xs text-white/70">{t.perksNote}</p>
+              </div>
+            </div>
           </div>
         </Section>
       ) : null}

@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 import type { SiteLang } from '@/lib/i18n/site';
 import type { BreadcrumbItem } from '@/types';
 
-/** Hero dùng chung cho các trang con: ảnh nền + overlay + breadcrumb. */
+/** Hero dùng chung cho các trang con: ảnh nền giữ nguyên màu (không lớp phủ) + breadcrumb. */
 export function PageHero({
   eyebrow,
   title,
@@ -50,20 +50,20 @@ export function PageHero({
         blurDataURL={BLUR_DATA_URL}
         className="object-cover"
       />
-      <div
-        className="absolute inset-0 bg-gradient-to-t from-[var(--color-navy-950)]/92 via-[var(--color-navy-900)]/72 to-[var(--color-navy-900)]/45"
-        aria-hidden
-      />
-
       <div className="container-lotus relative">
         <div className={cn('max-w-3xl', align === 'center' && 'mx-auto text-center')}>
-          <Breadcrumbs items={breadcrumbs} inverse className="mb-6" lang={lang} />
+          <Breadcrumbs
+            items={breadcrumbs}
+            inverse
+            className="on-photo mb-6 font-medium"
+            lang={lang}
+          />
           {eyebrow ? (
-            <p className="eyebrow mb-3 text-[var(--color-champagne-300)]">{eyebrow}</p>
+            <p className="eyebrow on-photo mb-3 text-[13px] font-bold text-white">{eyebrow}</p>
           ) : null}
-          <h1 className="text-4xl text-white md:text-5xl lg:text-[3.5rem]">{title}</h1>
+          <h1 className="on-photo text-4xl text-white md:text-5xl lg:text-[3.5rem]">{title}</h1>
           {description ? (
-            <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-[var(--color-navy-100)] md:text-lg">
+            <p className="on-photo mt-4 max-w-2xl text-[15px] leading-relaxed font-medium text-white md:text-lg">
               {description}
             </p>
           ) : null}

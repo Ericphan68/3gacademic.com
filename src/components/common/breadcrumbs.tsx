@@ -51,7 +51,7 @@ export function Breadcrumbs({
                   <ChevronRight
                     className={cn(
                       'size-3.5',
-                      inverse ? 'text-white/50' : 'text-[var(--color-stone-400)]',
+                      inverse ? 'text-white/80' : 'text-[var(--color-stone-400)]',
                     )}
                     aria-hidden
                   />
@@ -62,7 +62,7 @@ export function Breadcrumbs({
                     className={cn(
                       'transition-colors',
                       inverse
-                        ? 'text-white/75 hover:text-white'
+                        ? 'text-white hover:underline'
                         : 'text-[var(--color-muted)] hover:text-[var(--color-accent)]',
                     )}
                   >

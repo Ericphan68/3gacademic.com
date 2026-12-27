@@ -576,13 +576,125 @@ export const COMBO_CATEGORY = 'Combo';
 const COMBOS: MenuItem[] = [
   {
     id: 'nh-combo-599',
-    name: 'Combo 599 — Đại tiệc sum vầy',
+    name: 'Combo 01 — Đại tiệc sum vầy',
+    category: COMBO_CATEGORY,
+    price: 599_000,
+    unit: 'Combo',
+    // Các món cách nhau bằng " · " → trang Nhà hàng hiện thành danh sách.
+    description: 'Gỏi ngó sen · Chả giò sen · Mẹt cá lóc chiên xù · Bắp bò nhúng mẻ',
+    image: '/images/restaurant/combo-599.jpg',
+    visible: true,
+  },
+  {
+    id: 'nh-combo-02',
+    name: 'Combo 02',
     category: COMBO_CATEGORY,
     price: 599_000,
     unit: 'Combo',
     description:
-      'Thưởng thức trọn vẹn hương vị Việt — một bàn tiệc đủ món cho cả nhóm, giữa không gian sân vườn ngoài trời. Nhân viên tư vấn món khi gọi xác nhận đặt bàn.',
-    image: '/images/restaurant/combo-599.jpg',
+      'Gỏi củ hủ dừa · Củ sen kẹp thịt chiên giòn · Cá diêu hồng chiên giòn · Lẩu gà lá giang',
+    image: '/images/restaurant/combo-02.jpg',
+    visible: true,
+  },
+  {
+    id: 'nh-combo-03',
+    name: 'Combo 03',
+    category: COMBO_CATEGORY,
+    price: 699_000,
+    unit: 'Combo',
+    description:
+      'Gỏi bò bóp thấu · Cánh gà chiên mắm · Cá diêu hồng hấp Hồng Kông · Bắp bò nhúng mẻ',
+    image: '/images/restaurant/combo-03.jpg',
+    visible: true,
+  },
+  {
+    id: 'nh-combo-04',
+    name: 'Combo 04',
+    category: COMBO_CATEGORY,
+    price: 799_000,
+    unit: 'Combo',
+    description:
+      'Gỏi hải sản khoai môn · Mực rang muối Hồng Kông · Sườn heo xào chua ngọt · Lẩu cá lóc nấu chua',
+    image: '/images/restaurant/combo-04.jpg',
+    visible: true,
+  },
+];
+
+/**
+ * Thực đơn tiệc trọn bàn — hiện trong mục Combo của trang Nhà hàng, không lặp trong thực đơn lẻ.
+ * Món cách nhau bằng " · "; số khách mỗi bàn lấy từ đơn vị ("Bàn 10 khách") để tính giá/khách.
+ */
+export const PARTY_CATEGORY = 'Thực đơn tiệc';
+
+const PARTY_MENUS: MenuItem[] = [
+  {
+    id: 'nh-tiec-01',
+    name: 'Menu 01 — An Nhiên',
+    category: PARTY_CATEGORY,
+    price: 2500_000,
+    unit: 'Bàn 10 khách',
+    description:
+      'Gỏi ngó sen tôm thịt + bánh phồng tôm · Chả giò sen chiên giòn · Gà ta nướng muối ớt + xôi chiên phồng · Cá tai tượng chiên xù cuốn bánh tráng rau sống · Lẩu riêu cua đồng bắp bò + bún tươi · Trái cây tươi theo mùa',
+    visible: true,
+  },
+  {
+    id: 'nh-tiec-02',
+    name: 'Menu 02 — Sum Vầy',
+    category: PARTY_CATEGORY,
+    price: 2900_000,
+    unit: 'Bàn 10 khách',
+    description:
+      'Gỏi củ hủ dừa tôm thịt + bánh phồng tôm · Mực ống hấp hành gừng · Giò heo muối chiên giòn + dưa cải chua · Bắp bò nấu tiêu xanh + bánh mì · Lẩu Thái hải sản + bún tươi · Rau câu dừa tươi',
+    visible: true,
+  },
+  {
+    id: 'nh-tiec-03',
+    name: 'Menu 03 — Đoàn Viên',
+    category: PARTY_CATEGORY,
+    price: 3300_000,
+    unit: 'Bàn 10 khách',
+    description:
+      'Khai vị 2 món: Gỏi bò bóp thấu • Chả giò sen chiên giòn · Tôm sú hấp bia · Gà ta quay lu da giòn + bánh bao chiên · Cá chẽm hấp Triều Châu · Lẩu cá tầm măng chua + bún tươi · Chè long nhãn hạt sen',
+    visible: true,
+  },
+  {
+    id: 'nh-tiec-04',
+    name: 'Menu 04 — Phúc Lộc (Gói chủ lực)',
+    category: PARTY_CATEGORY,
+    price: 3700_000,
+    unit: 'Bàn 10 khách',
+    description:
+      'Khai vị 2 món: Gỏi tiến vua tôm thịt • Cá thác lác chiên cốm xanh · Tôm sú hoàng kim trứng muối · Bắp bò nấu lagu + bánh mì · Cá bống mú hấp Hồng Kông · Lẩu nấm hải sản tươi + mì trứng · Chè khúc bạch hạnh nhân',
+    visible: true,
+  },
+  {
+    id: 'nh-tiec-05',
+    name: 'Menu 05 — Thịnh Vượng',
+    category: PARTY_CATEGORY,
+    price: 4100_000,
+    unit: 'Bàn 10 khách',
+    description:
+      'Khai vị 3 món: Gỏi sứa hải sản • Mực ống xóc muối tỏi • Sụn gà chiên nước mắm · Tôm sú hấp nước dừa tươi · Gà ta hấp lá sen + xôi hạt sen · Bò Úc lúc lắc + bánh mì (hoặc khoai tây chiên) · Lẩu cá bống mú nấu ngót + bún tươi · Bánh Panna Cotta trái cây tươi',
+    visible: true,
+  },
+  {
+    id: 'nh-tiec-06',
+    name: 'Menu 06 — Hỷ Lạc',
+    category: PARTY_CATEGORY,
+    price: 4500_000,
+    unit: 'Bàn 10 khách',
+    description:
+      'Khai vị 3 món: Gỏi bồn bồn tôm thịt • Chả mực Hạ Long • Bò cuộn nấm kim châm nướng · Tôm càng xanh đút lò phô mai · Heo tộc quay lu chặt mẹt (hoặc Vịt tì bà da giòn + bánh bao) · Cá hồi Na Uy áp chảo xốt cam · Lẩu nấm hải sản đặc biệt + mì tươi · Chè tuyết nhĩ hạt sen táo đỏ',
+    visible: true,
+  },
+  {
+    id: 'nh-tiec-07',
+    name: 'Menu 07 — Hoàng Kim (VIP Club House)',
+    category: PARTY_CATEGORY,
+    price: 5000_000,
+    unit: 'Bàn 10 khách',
+    description:
+      'Khai vị 3 món: Gỏi hải sản Thái • Mực trứng chiên nước mắm • Tôm cuộn khoai tây · Tôm càng xanh sốt bơ tỏi + bánh mì · Heo sữa quay nguyên con + bánh bao hấp · Cá bống mú hấp xì dầu Hồng Kông (nguyên con lớn) · Lẩu cá lăng măng chua + bún tươi · Chè tổ yến hạt sen (hoặc Trái cây nhập khẩu)',
     visible: true,
   },
 ];
@@ -597,4 +709,5 @@ export const RESTAURANT_MENU: MenuItem[] = [
     'Cà phê sữa đá': fnbImage(7),
     'Bạc sỉu (đá / nóng)': fnbImage(5),
   }),
+  ...PARTY_MENUS,
 ];

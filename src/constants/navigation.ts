@@ -171,6 +171,13 @@ export const MAIN_NAV: MainNavEntry[] = [
         description: 'Món nhẹ, bento, món chính',
       },
       {
+        label: 'Combo & thực đơn tiệc',
+        labelEn: 'Combos & party menus',
+        labelKo: '콤보 & 연회 메뉴',
+        href: '/nha-hang#combo',
+        description: '4 combo nhóm, 7 thực đơn tiệc trọn bàn',
+      },
+      {
         label: 'Đặt bàn trước',
         labelEn: 'Reserve a table',
         labelKo: '테이블 예약',

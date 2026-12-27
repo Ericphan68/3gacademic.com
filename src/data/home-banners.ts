@@ -15,6 +15,8 @@ export interface HeroSlide {
   subtitle: string;
   buttonText: string;
   link: string;
+  /** Ngày cuối còn hiện (YYYY-MM-DD, giờ Việt Nam); trống = luôn hiện. */
+  until?: string;
   visible: boolean;
 }
 
@@ -85,11 +87,39 @@ export const DEFAULT_HOME_BANNERS: HomeBanners = {
     },
   ],
   tiles: [
-    // Poster khuyến mãi đã có chữ → để trống nhãn & tiêu đề: ảnh hiện trọn, không phủ chữ.
-    { id: 'tile-1', image: '/images/promos/khuyen-mai-thu-tu.jpg', label: '', title: '', link: '/khuyen-mai', visible: true },
-    { id: 'tile-2', image: '/images/promos/gio-vang-luyen-tap.jpg', label: '', title: '', link: '/khuyen-mai', visible: true },
-    { id: 'tile-3', image: MEDIA.facility.academy, label: 'Học golf', title: 'Lớp cho người mới bắt đầu', link: '/hoc-golf', visible: true },
-    { id: 'tile-4', image: MEDIA.restaurant.lakeTerrace, label: 'Nhà hàng', title: 'Đặt tiệc & sự kiện', link: '/nha-hang#dat-ban', visible: true },
+    // Poster khuyến mãi đã có chữ → để trống nhãn & tiêu đề: ảnh phủ kín khung 3:2, không phủ chữ.
+    {
+      id: 'tile-1',
+      image: '/images/promos/khuyen-mai-thu-tu.jpg',
+      label: '',
+      title: '',
+      link: '/khuyen-mai',
+      visible: true,
+    },
+    {
+      id: 'tile-2',
+      image: '/images/promos/gio-vang-luyen-tap.jpg',
+      label: '',
+      title: '',
+      link: '/khuyen-mai',
+      visible: true,
+    },
+    {
+      id: 'tile-3',
+      image: MEDIA.facility.academy,
+      label: 'Học golf',
+      title: 'Lớp cho người mới bắt đầu',
+      link: '/hoc-golf',
+      visible: true,
+    },
+    {
+      id: 'tile-4',
+      image: MEDIA.restaurant.lakeTerrace,
+      label: 'Nhà hàng',
+      title: 'Đặt tiệc & sự kiện',
+      link: '/nha-hang#dat-ban',
+      visible: true,
+    },
   ],
 };
 
