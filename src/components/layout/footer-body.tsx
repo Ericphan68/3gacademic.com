@@ -165,7 +165,8 @@ export function FooterBody({ contact }: { contact: ContactSettings }) {
           <p>
             © {year} {SITE.legalName}. {t.rights}
           </p>
-          <div className="flex flex-wrap gap-x-5 gap-y-2">
+          {/* mr: chừa chỗ cho cụm nút nhắn tin nổi ở góc phải */}
+          <div className="mr-12 flex flex-wrap gap-x-5 gap-y-2">
             <Link href="/privacy" className="transition-colors hover:text-white">
               {t.privacy}
             </Link>

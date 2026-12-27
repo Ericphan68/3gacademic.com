@@ -26,15 +26,32 @@ export interface ContactSettings {
 const asString = (value: unknown, fallback: string): string =>
   typeof value === 'string' && value.length > 0 ? value : fallback;
 
+/** Link Zalo mẫu có sẵn từ lúc dựng web, đã lỡ lưu vào Cấu hình — coi như chưa nhập. */
+const DEMO_ZALO = 'https://zalo.me/lotusgolf';
+
 export async function getContactSettings(): Promise<ContactSettings> {
   try {
     const rows = await prisma.siteSetting.findMany({
-      where: { key: { in: [
-        'site.name', 'site.hotline', 'site.email', 'site.address', 'site.openHours',
-        'social.zalo', 'social.whatsapp', 'social.facebook', 'social.instagram', 'social.youtube', 'social.tiktok',
-      ] } },
+      where: {
+        key: {
+          in: [
+            'site.name',
+            'site.hotline',
+            'site.email',
+            'site.address',
+            'site.openHours',
+            'social.zalo',
+            'social.whatsapp',
+            'social.facebook',
+            'social.instagram',
+            'social.youtube',
+            'social.tiktok',
+          ],
+        },
+      },
     });
     const map = new Map(rows.map((r) => [r.key, r.value]));
+    if (map.get('social.zalo') === DEMO_ZALO) map.delete('social.zalo');
     return {
       name: asString(map.get('site.name'), SITE.name),
       hotline: asString(map.get('site.hotline'), CONTACT.hotline),
@@ -42,7 +59,7 @@ export async function getContactSettings(): Promise<ContactSettings> {
       address: asString(map.get('site.address'), CONTACT.addressLine),
       openHours: asString(map.get('site.openHours'), CONTACT.openHours),
       zalo: asString(map.get('social.zalo'), CONTACT.zalo),
-      whatsapp: asString(map.get('social.whatsapp'), ''),
+      whatsapp: asString(map.get('social.whatsapp'), CONTACT.whatsapp),
       facebook: asString(map.get('social.facebook'), ''),
       instagram: asString(map.get('social.instagram'), ''),
       youtube: asString(map.get('social.youtube'), ''),
@@ -56,7 +73,7 @@ export async function getContactSettings(): Promise<ContactSettings> {
       address: CONTACT.addressLine,
       openHours: CONTACT.openHours,
       zalo: CONTACT.zalo,
-      whatsapp: '',
+      whatsapp: CONTACT.whatsapp,
       facebook: '',
       instagram: '',
       youtube: '',
@@ -94,7 +111,8 @@ export async function getBankSettings(): Promise<BankSettings> {
 export async function getSettingsMap(): Promise<Record<string, string>> {
   const rows = await prisma.siteSetting.findMany();
   const out: Record<string, string> = {};
-  for (const row of rows) out[row.key] = typeof row.value === 'string' ? row.value : String(row.value ?? '');
+  for (const row of rows)
+    out[row.key] = typeof row.value === 'string' ? row.value : String(row.value ?? '');
   return out;
 }
 

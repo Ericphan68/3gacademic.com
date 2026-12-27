@@ -1,4 +1,5 @@
 import { AnnouncementBar } from './announcement-bar';
+import { ChatFloat } from './chat-float';
 import { Footer } from './footer';
 import { Header } from './header';
 import { SearchDialog } from './search-dialog';
@@ -7,6 +8,7 @@ import { SmartAssistant } from './smart-assistant';
 
 import { IntroExperience } from '@/features/intro/intro-experience';
 import { getHomeContent } from '@/server/services/contentService';
+import { getContactSettings } from '@/server/services/settingsService';
 
 /**
  * Cổng chào khi mở website (video giới thiệu → form → chào mừng).
@@ -22,7 +24,7 @@ const SHOW_SEARCH_AND_ASSISTANT: boolean = false;
 
 /** Khung layout dùng cho toàn bộ trang public. */
 export async function SiteShell({ children }: { children: React.ReactNode }) {
-  const { announcement } = await getHomeContent();
+  const [{ announcement }, contact] = await Promise.all([getHomeContent(), getContactSettings()]);
   return (
     <>
       <SkipLink />
@@ -37,6 +39,9 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       <Footer />
+      <ChatFloat
+        contact={{ zalo: contact.zalo, whatsapp: contact.whatsapp, facebook: contact.facebook }}
+      />
       {SHOW_SEARCH_AND_ASSISTANT && <SearchDialog />}
       {SHOW_SEARCH_AND_ASSISTANT && <SmartAssistant />}
       {SHOW_INTRO && <IntroExperience />}

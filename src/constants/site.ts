@@ -32,7 +32,8 @@ export const CONTACT = {
   // Không đọc từ biến môi trường: trên máy chủ các biến này còn giữ số/email mẫu.
   hotline: '0917 999 148',
   email: 'info@lotusgolfcenter.com',
-  zalo: process.env.NEXT_PUBLIC_ZALO_URL ?? 'https://zalo.me/lotusgolf',
+  zalo: 'https://zalo.me/0917999148',
+  whatsapp: 'https://wa.me/84917999148',
   /** Đường dây đặt tiệc của Lotus Restaurant (theo poster nhà hàng). */
   restaurantHotline: '0918 898 481',
   addressLine: 'Số 9 Liên Phường, Bình Trưng, TP. Hồ Chí Minh',
