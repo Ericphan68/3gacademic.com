@@ -56,6 +56,11 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Tệp phông không đổi nội dung → cho trình duyệt giữ lâu dài.
+        source: '/fonts/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+      {
         source: '/:path*',
         headers: [
           { key: 'X-Content-Type-Options', value: 'nosniff' },

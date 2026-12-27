@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
-import { Be_Vietnam_Pro, Noto_Sans_KR, Noto_Serif_KR, Playfair_Display } from 'next/font/google';
 
+import './fonts.css';
 import './globals.css';
 
 import { JsonLd } from '@/components/common/json-ld';
@@ -9,42 +9,19 @@ import { SEO_KEYWORDS, SITE } from '@/constants/site';
 import { localBusinessJsonLd } from '@/lib/seo';
 
 /**
- * Hai font chính:
- *  - Playfair Display (serif) cho tiêu đề — cảm giác sang trọng.
- *  - Be Vietnam Pro (sans) cho nội dung — hỗ trợ đầy đủ dấu tiếng Việt.
- * Cả hai đều có subset `vietnamese`.
+ * Phông chữ khai báo trong fonts.css, tệp nằm ở public/fonts:
+ *  - Playfair Display (serif) cho tiêu đề, Be Vietnam Pro (sans) cho nội dung.
+ *  - Noto Serif/Sans KR cho bản /ko, trình duyệt tự tải khi trang có chữ Hàn.
+ * Tải trước vài tệp mà trang nào cũng dùng để chữ hiện đúng ngay từ đầu.
  */
-const playfair = Playfair_Display({
-  variable: '--font-playfair',
-  subsets: ['latin', 'latin-ext', 'vietnamese'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-});
-
-const beVietnam = Be_Vietnam_Pro({
-  variable: '--font-be-vietnam',
-  subsets: ['latin', 'latin-ext', 'vietnamese'],
-  weight: ['300', '400', '500', '600', '700'],
-  display: 'swap',
-});
-
-/**
- * Font tiếng Hàn cho bản /ko — đứng sau font Latin trong CSS, nên trình duyệt
- * chỉ tải phần chữ Hàn khi trang thật sự có chữ Hàn (không preload).
- */
-const notoSerifKr = Noto_Serif_KR({
-  variable: '--font-noto-serif-kr',
-  weight: ['500', '600', '700'],
-  display: 'swap',
-  preload: false,
-});
-
-const notoSansKr = Noto_Sans_KR({
-  variable: '--font-noto-sans-kr',
-  weight: ['400', '500', '700'],
-  display: 'swap',
-  preload: false,
-});
+const PRELOAD_FONTS = [
+  '/fonts/playfair-display/latin.woff2',
+  '/fonts/playfair-display/vietnamese.woff2',
+  '/fonts/be-vietnam-pro/latin-400.woff2',
+  '/fonts/be-vietnam-pro/vietnamese-400.woff2',
+  '/fonts/be-vietnam-pro/latin-500.woff2',
+  '/fonts/be-vietnam-pro/vietnamese-500.woff2',
+];
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -94,12 +71,19 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="vi"
-      data-theme="light"
-      suppressHydrationWarning
-      className={`${playfair.variable} ${beVietnam.variable} ${notoSerifKr.variable} ${notoSansKr.variable} h-full`}
-    >
+    <html lang="vi" data-theme="light" suppressHydrationWarning className="h-full">
+      <head>
+        {PRELOAD_FONTS.map((href) => (
+          <link
+            key={href}
+            rel="preload"
+            href={href}
+            as="font"
+            type="font/woff2"
+            crossOrigin="anonymous"
+          />
+        ))}
+      </head>
       <body className="flex min-h-full flex-col">
         <JsonLd data={localBusinessJsonLd()} />
         <Providers>{children}</Providers>
