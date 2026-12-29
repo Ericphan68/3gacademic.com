@@ -9,6 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/disclosure';
 import { EmptyState } from '@/components/ui/states';
+import { LEAD_TYPE_LABEL, type LeadDetail } from '@/lib/lead-details';
 
 export interface LeadRow {
   id: string;
@@ -17,17 +18,10 @@ export interface LeadRow {
   name: string | null;
   phone: string | null;
   email: string | null;
+  details: LeadDetail[];
   handled: boolean;
   createdAt: string;
 }
-
-const TYPE_LABEL: Record<string, string> = {
-  contact: 'Liên hệ',
-  corporate: 'Doanh nghiệp',
-  'tour-group': 'Tour đoàn',
-  agency: 'Đại lý',
-  intro: 'Khách vào web',
-};
 
 const FILTERS = [
   { value: 'new', label: 'Chưa xử lý' },
@@ -35,7 +29,10 @@ const FILTERS = [
   { value: 'all', label: 'Tất cả' },
 ] as const;
 
-const fmt = (iso: string) => new Date(iso).toLocaleString('vi-VN');
+const LINK = 'font-medium text-[var(--color-accent)] hover:underline';
+
+const fmt = (iso: string) =>
+  new Date(iso).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
 
 export function LeadsTable({ leads }: { leads: LeadRow[] }) {
   const router = useRouter();
@@ -97,10 +94,10 @@ export function LeadsTable({ leads }: { leads: LeadRow[] }) {
                         : 'border-[var(--color-border)] bg-[var(--color-surface-raised)]'
                     }`}
                   >
-                    <div className="min-w-0">
+                    <div className="min-w-0 flex-1">
                       <div className="mb-1 flex items-center gap-2">
                         <Badge variant="neutral" size="sm">
-                          {TYPE_LABEL[lead.type] ?? lead.type}
+                          {LEAD_TYPE_LABEL[lead.type] ?? lead.type}
                         </Badge>
                         {lead.handled ? (
                           <Badge variant="success" size="sm">
@@ -110,9 +107,35 @@ export function LeadsTable({ leads }: { leads: LeadRow[] }) {
                       </div>
                       <p className="text-sm font-medium">{lead.summary}</p>
                       <p className="mt-1 text-xs text-[var(--color-muted)]">
-                        {[lead.name, lead.phone, lead.email].filter(Boolean).join(' · ') || '—'}
+                        {lead.name ?? (lead.phone || lead.email ? '' : '—')}
+                        {lead.phone ? (
+                          <>
+                            {lead.name ? ' · ' : ''}
+                            <a href={`tel:${lead.phone}`} className={LINK}>
+                              {lead.phone}
+                            </a>
+                          </>
+                        ) : null}
+                        {lead.email ? (
+                          <>
+                            {lead.name || lead.phone ? ' · ' : ''}
+                            <a href={`mailto:${lead.email}`} className={LINK}>
+                              {lead.email}
+                            </a>
+                          </>
+                        ) : null}
                       </p>
-                      <p className="mt-0.5 text-xs text-[var(--color-muted)]">{fmt(lead.createdAt)}</p>
+                      {lead.details.length ? (
+                        <dl className="mt-3 space-y-1.5 rounded-[var(--radius-md)] bg-[var(--color-muted-surface)] p-3 text-sm">
+                          {lead.details.map(([label, value]) => (
+                            <div key={label}>
+                              <dt className="inline text-[var(--color-muted)]">{label}: </dt>
+                              <dd className="inline break-words whitespace-pre-line">{value}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                      ) : null}
+                      <p className="mt-2 text-xs text-[var(--color-muted)]">{fmt(lead.createdAt)}</p>
                     </div>
                     <Button
                       variant="outline"

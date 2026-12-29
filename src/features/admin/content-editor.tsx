@@ -1,11 +1,11 @@
 'use client';
 
-import { Megaphone, Save, Sparkles } from 'lucide-react';
+import { Megaphone, Save } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
 
 import { Button } from '@/components/ui/button';
-import { Field, Input, Label, Switch, Textarea } from '@/components/ui/form-fields';
+import { Field, Input, Label, Switch } from '@/components/ui/form-fields';
 
 interface Announcement {
   enabled: boolean;
@@ -13,28 +13,20 @@ interface Announcement {
   ctaText: string;
   ctaLink: string;
 }
-interface Hero {
-  eyebrow: string;
-  title: string;
-  subtitle: string;
-  ctaText: string;
-  ctaLink: string;
-}
 
-export function ContentEditor({ initial }: { initial: { announcement: Announcement; hero: Hero } }) {
-  const [saved, setSaved] = useState(initial);
+export function ContentEditor({ initial }: { initial: { announcement: Announcement } }) {
+  const [saved, setSaved] = useState(initial.announcement);
   const [ann, setAnn] = useState<Announcement>(initial.announcement);
-  const [hero, setHero] = useState<Hero>(initial.hero);
   const [saving, setSaving] = useState(false);
 
-  const dirty = JSON.stringify({ announcement: ann, hero }) !== JSON.stringify(saved);
+  const dirty = JSON.stringify(ann) !== JSON.stringify(saved);
 
   const save = async () => {
     setSaving(true);
     const res = await fetch('/api/admin/content', {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ announcement: ann, hero }),
+      body: JSON.stringify({ announcement: ann }),
     });
     setSaving(false);
     if (!res.ok) {
@@ -42,8 +34,8 @@ export function ContentEditor({ initial }: { initial: { announcement: Announceme
       toast.error('Lưu chưa thành công', { description: body?.error });
       return;
     }
-    toast.success('Đã lưu', { description: 'Trang chủ đã cập nhật nội dung mới.' });
-    setSaved({ announcement: ann, hero });
+    toast.success('Đã lưu', { description: 'Thanh thông báo đã cập nhật trên toàn website.' });
+    setSaved(ann);
   };
 
   return (
@@ -72,39 +64,8 @@ export function ContentEditor({ initial }: { initial: { announcement: Announceme
             <Field label="Chữ nút" htmlFor="ann-cta">
               <Input id="ann-cta" value={ann.ctaText} onChange={(e) => setAnn({ ...ann, ctaText: e.target.value })} />
             </Field>
-            <Field label="Link nút" htmlFor="ann-link" helper="Ví dụ: /membership">
+            <Field label="Link nút" htmlFor="ann-link" helper="Ví dụ: /khuyen-mai">
               <Input id="ann-link" value={ann.ctaLink} onChange={(e) => setAnn({ ...ann, ctaLink: e.target.value })} />
-            </Field>
-          </div>
-        </div>
-      </section>
-
-      {/* Hero */}
-      <section className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] p-5">
-        <h2 className="mb-4 flex items-center gap-2 text-lg">
-          <Sparkles className="size-5 text-[var(--color-accent)]" aria-hidden />
-          Đầu trang chủ (Hero)
-        </h2>
-        <div className="space-y-4">
-          <Field label="Dòng nhỏ phía trên" htmlFor="hero-eyebrow">
-            <Input id="hero-eyebrow" value={hero.eyebrow} onChange={(e) => setHero({ ...hero, eyebrow: e.target.value })} />
-          </Field>
-          <Field label="Tiêu đề lớn" htmlFor="hero-title">
-            <Input id="hero-title" value={hero.title} onChange={(e) => setHero({ ...hero, title: e.target.value })} />
-          </Field>
-          <Field label="Mô tả" htmlFor="hero-subtitle">
-            <Textarea
-              id="hero-subtitle"
-              value={hero.subtitle}
-              onChange={(e) => setHero({ ...hero, subtitle: e.target.value })}
-            />
-          </Field>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Chữ nút chính" htmlFor="hero-cta">
-              <Input id="hero-cta" value={hero.ctaText} onChange={(e) => setHero({ ...hero, ctaText: e.target.value })} />
-            </Field>
-            <Field label="Link nút chính" htmlFor="hero-link" helper="Ví dụ: /booking">
-              <Input id="hero-link" value={hero.ctaLink} onChange={(e) => setHero({ ...hero, ctaLink: e.target.value })} />
             </Field>
           </div>
         </div>

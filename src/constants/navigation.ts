@@ -329,7 +329,7 @@ export const ADMIN_NAV = [
   { label: 'Banner trang chủ', href: '/admin/banners' as Route, icon: 'Sparkles' },
   { label: 'Dịch vụ & giá', href: '/admin/catalog' as Route, icon: 'ReceiptText' },
   { label: 'Liên hệ', href: '/admin/registrations' as Route, icon: 'MessageCircle' },
-  { label: 'Nội dung', href: '/admin/content' as Route, icon: 'BookOpen' },
+  { label: 'Thanh thông báo', href: '/admin/content' as Route, icon: 'BookOpen' },
   { label: 'Tin tức', href: '/admin/posts' as Route, icon: 'Newspaper' },
   { label: 'FAQ', href: '/admin/faq' as Route, icon: 'HelpCircle' },
   { label: 'Cấu hình', href: '/admin/settings' as Route, icon: 'Settings' },

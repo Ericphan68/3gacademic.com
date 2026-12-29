@@ -1,6 +1,7 @@
 import { AdminShell } from '@/components/admin/admin-shell';
 import { getAdminSession } from '@/server/auth/current-admin';
 import { ROLE_LABELS } from '@/server/rbac';
+import { getPendingCounts } from '@/server/services/pendingService';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,8 +14,10 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     return <>{children}</>;
   }
 
+  const pending = await getPendingCounts();
+
   return (
-    <AdminShell email={session.email} roleLabel={ROLE_LABELS[session.role]}>
+    <AdminShell email={session.email} roleLabel={ROLE_LABELS[session.role]} pending={pending}>
       {children}
     </AdminShell>
   );

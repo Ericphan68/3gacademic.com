@@ -1,4 +1,4 @@
-import { CalendarCheck, Clock, UsersRound, Wallet } from 'lucide-react';
+import { BellRing, CalendarCheck, CalendarDays, Inbox, MessageCircle, Phone } from 'lucide-react';
 import Link from 'next/link';
 
 import { StatTile } from '@/components/common/stat-tile';
@@ -6,102 +6,144 @@ import { PortalHeader } from '@/components/dashboard/portal-shell';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/states';
-import { formatCurrency } from '@/lib/format';
-import { getDashboardStats, listBookings } from '@/server/services/bookingService';
+import { LEAD_TYPE_LABEL } from '@/lib/lead-details';
+import { getAdminOverview } from '@/server/services/pendingService';
+import { getTelegramStatus } from '@/server/services/telegramService';
 
 export const dynamic = 'force-dynamic';
 
-const PAY_LABEL: Record<string, string> = {
-  UNPAID: 'Chưa thu',
-  PAID: 'Đã thu',
-  PAID_AT_COUNTER: 'Thu tại quầy',
-  REFUNDED: 'Đã hoàn',
-};
-
-const fmtDate = (iso: string) => new Date(iso).toLocaleDateString('vi-VN');
+const fmtTime = (iso: string) =>
+  new Date(iso).toLocaleString('vi-VN', {
+    timeZone: 'Asia/Ho_Chi_Minh',
+    dateStyle: 'short',
+    timeStyle: 'short',
+  });
 
 export default async function AdminOverviewPage() {
-  const [stats, recent] = await Promise.all([getDashboardStats(), listBookings(6)]);
+  const [overview, telegram] = await Promise.all([getAdminOverview(), getTelegramStatus()]);
 
   return (
     <div>
       <PortalHeader
-        title="Tổng quan quản trị"
-        description="Số liệu thật tổng hợp từ đơn đặt lịch khách gửi qua website."
+        title="Tổng quan"
+        description="Khách đặt lịch và nhắn tin qua website đang chờ bạn trả lời."
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatTile
-          value={stats.totalBookings}
-          label="Tổng lượt đặt lịch"
-          icon={<CalendarCheck className="size-5" aria-hidden />}
-        />
-        <StatTile
-          value={formatCurrency(stats.paidRevenue)}
-          label="Doanh thu đã thu"
-          tone="accent"
-          icon={<Wallet className="size-5" aria-hidden />}
-        />
-        <StatTile
-          value={formatCurrency(stats.outstanding)}
-          label="Còn phải thu"
-          hint={`${stats.pendingCount} đơn chưa thanh toán`}
-          icon={<Clock className="size-5" aria-hidden />}
-        />
-        <StatTile
-          value={stats.customers}
-          label="Khách hàng"
-          icon={<UsersRound className="size-5" aria-hidden />}
-        />
-      </div>
+      {telegram.connected ? null : (
+        <Link
+          href="/admin/settings#telegram"
+          className="mb-6 flex items-center gap-3 rounded-[var(--radius-lg)] border border-[var(--color-champagne-200)] bg-[var(--color-champagne-50)] p-4 text-sm hover:underline"
+        >
+          <BellRing className="size-5 shrink-0 text-[var(--color-accent)]" aria-hidden />
+          Chưa kết nối Telegram. Bấm vào đây để nhận tin báo ngay khi có khách mới.
+        </Link>
+      )}
 
-      <div className="mt-10 flex items-center justify-between gap-3">
-        <h2 className="text-xl">Lượt đặt lịch gần đây</h2>
-        <Button asChild variant="outline" size="sm">
-          <Link href="/admin/bookings">Xem tất cả</Link>
-        </Button>
-      </div>
-
-      {recent.length === 0 ? (
+      {overview === null ? (
         <EmptyState
-          className="mt-4"
-          title="Chưa có lượt đặt lịch nào"
-          description="Đơn khách đặt trên website sẽ hiển thị tại đây."
-          icon={CalendarCheck}
+          title="Chưa tải được số liệu"
+          description="Không đọc được dữ liệu lúc này. Vui lòng tải lại trang sau ít phút."
+          icon={Inbox}
         />
       ) : (
-        <div className="mt-4 overflow-x-auto rounded-[var(--radius-lg)] border border-[var(--color-border)]">
-          <table className="w-full min-w-[40rem] text-sm">
-            <thead>
-              <tr className="border-b border-[var(--color-border)] text-left text-xs text-[var(--color-muted)]">
-                <th className="px-4 py-3 font-medium">Mã</th>
-                <th className="px-4 py-3 font-medium">Khách</th>
-                <th className="px-4 py-3 font-medium">Trải nghiệm</th>
-                <th className="px-4 py-3 font-medium">Thời gian</th>
-                <th className="px-4 py-3 text-right font-medium">Số tiền</th>
-                <th className="px-4 py-3 font-medium">Thanh toán</th>
-              </tr>
-            </thead>
-            <tbody>
-              {recent.map((b) => (
-                <tr key={b.id} className="border-b border-[var(--color-border)] last:border-0">
-                  <td className="px-4 py-3 font-mono text-xs">{b.code}</td>
-                  <td className="px-4 py-3">{b.contactName || '—'}</td>
-                  <td className="px-4 py-3">{b.experienceLabel}</td>
-                  <td className="px-4 py-3 whitespace-nowrap text-[var(--color-muted)]">
-                    {fmtDate(b.date)} · {b.time}
-                  </td>
-                  <td className="px-4 py-3 text-right tabular-nums">{formatCurrency(b.totalAmount)}</td>
-                  <td className="px-4 py-3">
-                    <Badge variant={b.paymentStatus === 'UNPAID' ? 'warning' : 'success'} size="sm">
-                      {PAY_LABEL[b.paymentStatus] ?? b.paymentStatus}
-                    </Badge>
-                  </td>
-                </tr>
+        <>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <Link href="/admin/booking-requests">
+              <StatTile
+                value={overview.bookings}
+                label="Yêu cầu đặt lịch mới"
+                hint="Cần gọi xác nhận"
+                tone={overview.bookings ? 'gold' : 'default'}
+                icon={<CalendarCheck className="size-5" aria-hidden />}
+              />
+            </Link>
+            <Link href="/admin/registrations">
+              <StatTile
+                value={overview.messages}
+                label="Tin nhắn chưa xử lý"
+                hint="Cần trả lời khách"
+                tone={overview.messages ? 'gold' : 'default'}
+                icon={<MessageCircle className="size-5" aria-hidden />}
+              />
+            </Link>
+            <StatTile
+              value={overview.today}
+              label="Lượt đặt cho hôm nay"
+              hint="Không tính yêu cầu đã huỷ"
+              icon={<CalendarDays className="size-5" aria-hidden />}
+            />
+            <StatTile
+              value={overview.last30Days}
+              label="Khách gửi trong 30 ngày"
+              hint="Gồm đặt lịch và tin nhắn"
+              icon={<Inbox className="size-5" aria-hidden />}
+            />
+          </div>
+
+          <h2 className="mt-10 text-xl">Cần xử lý</h2>
+          {overview.items.length === 0 ? (
+            <EmptyState
+              className="mt-4"
+              title="Đã xử lý hết"
+              description="Khách mới sẽ hiện ở đây."
+              icon={CalendarCheck}
+            />
+          ) : (
+            <ul className="mt-4 space-y-3">
+              {overview.items.map((item) => (
+                <li
+                  key={item.id}
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] p-4"
+                >
+                  <div className="min-w-0">
+                    <div className="mb-1 flex items-center gap-2">
+                      <Badge variant={item.kind === 'booking' ? 'accent' : 'neutral'} size="sm">
+                        {item.kind === 'booking'
+                          ? 'Đặt lịch'
+                          : (LEAD_TYPE_LABEL[item.type] ?? item.type)}
+                      </Badge>
+                      <span className="text-xs text-[var(--color-muted)]">
+                        {fmtTime(item.createdAt)}
+                      </span>
+                    </div>
+                    <p className="text-sm font-medium break-words">{item.summary}</p>
+                    <p className="mt-1 flex flex-wrap items-center gap-x-3 text-xs text-[var(--color-muted)]">
+                      {item.kind === 'booking' && item.name ? <span>{item.name}</span> : null}
+                      {item.phone ? (
+                        <a
+                          href={`tel:${item.phone}`}
+                          className="inline-flex items-center gap-1 font-medium text-[var(--color-accent)] hover:underline"
+                        >
+                          <Phone className="size-3.5" aria-hidden />
+                          {item.phone}
+                        </a>
+                      ) : null}
+                      {item.email ? <span className="break-all">{item.email}</span> : null}
+                    </p>
+                  </div>
+                  <Button asChild variant="outline" size="sm">
+                    <Link
+                      href={
+                        item.kind === 'booking' ? '/admin/booking-requests' : '/admin/registrations'
+                      }
+                    >
+                      Mở
+                    </Link>
+                  </Button>
+                </li>
               ))}
-            </tbody>
-          </table>
-        </div>
+            </ul>
+          )}
+
+          {overview.oldBookings ? (
+            <p className="mt-8 text-sm text-[var(--color-muted)]">
+              Còn {overview.oldBookings} đơn từ hệ thống đặt lịch cũ.{' '}
+              <Link href="/admin/bookings" className="text-[var(--color-accent)] underline">
+                Xem đơn cũ
+              </Link>
+            </p>
+          ) : null}
+        </>
       )}
     </div>
   );

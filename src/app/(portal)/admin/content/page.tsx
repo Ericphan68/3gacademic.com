@@ -13,8 +13,8 @@ export default async function AdminContentPage() {
   return (
     <div>
       <PortalHeader
-        title="Nội dung trang chủ"
-        description="Sửa thanh thông báo và phần đầu trang chủ. Bấm Lưu là trang chủ cập nhật ngay."
+        title="Thanh thông báo"
+        description="Dòng chữ trên cùng mọi trang. Ảnh và chữ đầu trang chủ sửa ở mục Banner trang chủ."
         action={
           <Button asChild variant="outline">
             <Link href="/" target="_blank" rel="noopener noreferrer">

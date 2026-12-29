@@ -107,15 +107,6 @@ export async function getBankSettings(): Promise<BankSettings> {
   }
 }
 
-/** Đọc toàn bộ cấu hình (cho trang Admin). */
-export async function getSettingsMap(): Promise<Record<string, string>> {
-  const rows = await prisma.siteSetting.findMany();
-  const out: Record<string, string> = {};
-  for (const row of rows)
-    out[row.key] = typeof row.value === 'string' ? row.value : String(row.value ?? '');
-  return out;
-}
-
 /** Cập nhật nhiều cấu hình (upsert theo key). */
 export async function updateSettings(entries: { key: string; group: string; value: string }[]) {
   await prisma.$transaction(

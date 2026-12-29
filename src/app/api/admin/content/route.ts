@@ -4,26 +4,15 @@ import { z } from 'zod';
 
 import { getAdminSession } from '@/server/auth/current-admin';
 import { roleHasPermission } from '@/server/rbac';
-import { updateHomeSection } from '@/server/services/contentService';
+import { updateAnnouncement } from '@/server/services/contentService';
 
 const schema = z.object({
-  announcement: z
-    .object({
-      enabled: z.boolean(),
-      text: z.string().trim().max(200),
-      ctaText: z.string().trim().max(60),
-      ctaLink: z.string().trim().max(200),
-    })
-    .optional(),
-  hero: z
-    .object({
-      eyebrow: z.string().trim().max(160),
-      title: z.string().trim().max(160),
-      subtitle: z.string().trim().max(400),
-      ctaText: z.string().trim().max(60),
-      ctaLink: z.string().trim().max(200),
-    })
-    .optional(),
+  announcement: z.object({
+    enabled: z.boolean(),
+    text: z.string().trim().max(200),
+    ctaText: z.string().trim().max(60),
+    ctaLink: z.string().trim().max(200),
+  }),
 });
 
 export async function PUT(req: Request) {
@@ -38,15 +27,9 @@ export async function PUT(req: Request) {
     return NextResponse.json({ error: 'Dữ liệu không hợp lệ.' }, { status: 400 });
   }
 
-  const { announcement, hero } = parsed.data;
-  if (!announcement && !hero) {
-    return NextResponse.json({ error: 'Không có thay đổi.' }, { status: 400 });
-  }
+  await updateAnnouncement(parsed.data.announcement);
 
-  if (announcement) await updateHomeSection('announcement', announcement);
-  if (hero) await updateHomeSection('hero', hero);
-
-  // Thanh thông báo hiện ở mọi trang → làm mới toàn site; hero ở trang chủ.
+  // Thanh thông báo hiện ở mọi trang → làm mới toàn site.
   revalidatePath('/', 'layout');
 
   return NextResponse.json({ ok: true });

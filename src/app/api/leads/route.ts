@@ -1,7 +1,7 @@
-import { NextResponse } from 'next/server';
+import { after, NextResponse } from 'next/server';
 import { z } from 'zod';
 
-import { createLead } from '@/server/services/leadService';
+import { createLead, notifyStaffOfLead } from '@/server/services/leadService';
 
 /**
  * Ghi yêu cầu từ form public (liên hệ/doanh nghiệp/tour/đại lý) vào DB.
@@ -20,6 +20,8 @@ export async function POST(req: Request) {
   }
   try {
     const { id } = await createLead(parsed.data);
+    // Báo nhân viên qua Telegram — chạy sau khi trả lời khách.
+    after(() => notifyStaffOfLead(parsed.data));
     return NextResponse.json({ ok: true, id });
   } catch {
     return NextResponse.json({ ok: false }, { status: 200 });

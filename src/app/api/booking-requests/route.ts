@@ -52,7 +52,7 @@ export async function POST(req: Request) {
     const catalog = await getCatalog();
     const { id, total } = await createBookingRequest(catalog, input);
     revalidatePath('/admin/booking-requests');
-    // Báo nhân viên qua email (nếu đã cấu hình Brevo) — chạy sau khi trả lời khách.
+    // Báo nhân viên qua Telegram — chạy sau khi trả lời khách.
     after(() => notifyStaffOfBookingRequest(catalog, input, total));
     return NextResponse.json({ ok: true, id, total });
   } catch (e) {

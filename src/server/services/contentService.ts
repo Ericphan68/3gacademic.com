@@ -2,11 +2,10 @@ import 'server-only';
 
 import { Prisma } from '@prisma/client';
 
-import { SITE } from '@/constants/site';
 import { prisma } from '@/server/db';
 
 /**
- * Nội dung có thể quản trị của trang chủ (thanh thông báo + hero).
+ * Thanh thông báo trên cùng website, sửa trong Admin.
  * Đọc từ bảng ContentSection (page HOME). Luôn fallback về hằng số nên
  * public không bao giờ vỡ nếu DB lỗi/thiếu.
  */
@@ -18,17 +17,8 @@ export interface AnnouncementContent {
   ctaLink: string;
 }
 
-export interface HeroContent {
-  eyebrow: string;
-  title: string;
-  subtitle: string;
-  ctaText: string;
-  ctaLink: string;
-}
-
 export interface HomeContent {
   announcement: AnnouncementContent;
-  hero: HeroContent;
 }
 
 const FALLBACK: HomeContent = {
@@ -37,13 +27,6 @@ const FALLBACK: HomeContent = {
     text: 'Founder Membership đang mở bán với số lượng giới hạn.',
     ctaText: 'Xem ưu đãi',
     ctaLink: '/membership',
-  },
-  hero: {
-    eyebrow: SITE.taglineEn,
-    title: SITE.heroHeadline,
-    subtitle: SITE.description,
-    ctaText: 'Đặt lịch trải nghiệm',
-    ctaLink: '/booking',
   },
 };
 
@@ -54,11 +37,10 @@ export async function getHomeContent(): Promise<HomeContent> {
   try {
     const page = await prisma.contentPage.findUnique({
       where: { key: 'HOME' },
-      include: { sections: { where: { key: { in: ['announcement', 'hero'] } } } },
+      include: { sections: { where: { key: { in: ['announcement'] } } } },
     });
     const byKey = new Map((page?.sections ?? []).map((s) => [s.key, (s.data ?? {}) as Record<string, unknown>]));
     const a = byKey.get('announcement') ?? {};
-    const h = byKey.get('hero') ?? {};
 
     return {
       announcement: {
@@ -67,24 +49,15 @@ export async function getHomeContent(): Promise<HomeContent> {
         ctaText: str(a.ctaText, FALLBACK.announcement.ctaText),
         ctaLink: str(a.ctaLink, FALLBACK.announcement.ctaLink),
       },
-      hero: {
-        eyebrow: str(h.eyebrow, FALLBACK.hero.eyebrow),
-        title: str(h.title, FALLBACK.hero.title),
-        subtitle: str(h.subtitle, FALLBACK.hero.subtitle),
-        ctaText: str(h.ctaText, FALLBACK.hero.ctaText),
-        ctaLink: str(h.ctaLink, FALLBACK.hero.ctaLink),
-      },
     };
   } catch {
     return FALLBACK;
   }
 }
 
-/** Ghi đè nội dung 1 section của trang chủ (hero | announcement). */
-export async function updateHomeSection(
-  key: 'hero' | 'announcement',
-  data: Record<string, unknown>,
-) {
+/** Ghi đè nội dung thanh thông báo. */
+export async function updateAnnouncement(data: AnnouncementContent) {
+  const key = 'announcement';
   const page = await prisma.contentPage.upsert({
     where: { key: 'HOME' },
     update: {},
@@ -103,7 +76,7 @@ export async function updateHomeSection(
     create: {
       pageId: page.id,
       key,
-      label: key === 'hero' ? 'Hero' : 'Announcement bar',
+      label: 'Announcement bar',
       data: merged,
     },
   });

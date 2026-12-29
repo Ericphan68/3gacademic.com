@@ -6,11 +6,28 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { toast } from 'sonner';
 
+import { usePending } from '@/components/admin/use-pending';
 import { getIcon } from '@/components/common/icon-registry';
 import { Logo } from '@/components/layout/logo';
 import { InitialsAvatar } from '@/components/ui/misc';
 import { ADMIN_NAV } from '@/constants/navigation';
 import { cn } from '@/lib/utils';
+import type { PendingCounts } from '@/server/services/pendingService';
+
+function CountBadge({ count, className }: { count?: number; className?: string }) {
+  if (!count) return null;
+  return (
+    <span
+      className={cn(
+        'inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--color-danger)] px-1.5 text-[11px] font-semibold text-white tabular-nums',
+        className,
+      )}
+    >
+      {count > 99 ? '99+' : count}
+      <span className="sr-only"> đang chờ</span>
+    </span>
+  );
+}
 
 /**
  * Khung khu quản trị — dùng phiên đăng nhập cookie (server), không phụ thuộc
@@ -19,15 +36,23 @@ import { cn } from '@/lib/utils';
 export function AdminShell({
   email,
   roleLabel,
+  pending,
   children,
 }: {
   email: string;
   roleLabel: string;
+  /** Số khách đang chờ; null khi chưa đọc được. */
+  pending: PendingCounts | null;
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
   const router = useRouter();
   const [loggingOut, setLoggingOut] = useState(false);
+  const counts = usePending(pending);
+  const badges: Record<string, number> = {
+    '/admin/booking-requests': counts.bookings,
+    '/admin/registrations': counts.messages,
+  };
 
   const logout = async () => {
     setLoggingOut(true);
@@ -77,6 +102,7 @@ export function AdminShell({
                     >
                       <Icon className="size-4 shrink-0" aria-hidden />
                       {item.label}
+                      <CountBadge count={badges[item.href]} className="ml-auto" />
                     </Link>
                   </li>
                 );
@@ -145,7 +171,10 @@ export function AdminShell({
                     active ? 'text-[var(--color-accent)]' : 'text-[var(--color-muted)]',
                   )}
                 >
-                  <Icon className="size-5" aria-hidden />
+                  <span className="relative">
+                    <Icon className="size-5" aria-hidden />
+                    <CountBadge count={badges[item.href]} className="absolute -top-2 left-3" />
+                  </span>
                   <span className="text-center leading-tight">{item.label}</span>
                 </Link>
               </li>

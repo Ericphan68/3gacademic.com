@@ -2,10 +2,12 @@ import 'server-only';
 
 import { Prisma } from '@prisma/client';
 
+import { SITE } from '@/constants/site';
 import { estimatePrice, RESTAURANT_SERVICE_ID, type Catalog } from '@/data/catalog';
 import { prisma } from '@/server/db';
 import { isEmailConfigured, sendEmail } from '@/server/email/brevo';
 import { getContactSettings } from '@/server/services/settingsService';
+import { getTelegramStatus, notifyTelegram } from '@/server/services/telegramService';
 
 /**
  * Yêu cầu đặt lịch (không cần tài khoản, không thanh toán online).
@@ -65,14 +67,21 @@ export function serviceNameOf(catalog: Catalog, serviceId: string): string | nul
   return catalog.services.find((s) => s.id === serviceId && s.visible)?.name ?? null;
 }
 
-export async function createBookingRequest(catalog: Catalog, input: BookingRequestInput): Promise<{ id: string; total: number | null }> {
+export async function createBookingRequest(
+  catalog: Catalog,
+  input: BookingRequestInput,
+): Promise<{ id: string; total: number | null }> {
   const serviceName = serviceNameOf(catalog, input.serviceId);
   if (!serviceName) throw new Error('UNKNOWN_SERVICE');
 
   const isRestaurant = input.serviceId === RESTAURANT_SERVICE_ID;
   const clubRental = !isRestaurant && input.clubRental;
   // Tính lại giá ở server — không tin số tiền từ trình duyệt.
-  const { total } = estimatePrice(catalog, { serviceId: input.serviceId, people: input.people, clubRental });
+  const { total } = estimatePrice(catalog, {
+    serviceId: input.serviceId,
+    people: input.people,
+    clubRental,
+  });
 
   const payload: Payload = {
     serviceId: input.serviceId,
@@ -92,7 +101,11 @@ export async function createBookingRequest(catalog: Catalog, input: BookingReque
   const lead = await prisma.lead.create({
     data: {
       type: BOOKING_REQUEST_TYPE,
-      summary: `${serviceName} · ${input.people} người · ${viDate(input.date)} ${input.time}${totalText}`.slice(0, 300),
+      summary:
+        `${serviceName} · ${input.people} người · ${viDate(input.date)} ${input.time}${totalText}`.slice(
+          0,
+          300,
+        ),
       name: input.fullName,
       phone: input.phone,
       payload: payload as unknown as Prisma.InputJsonObject,
@@ -103,7 +116,9 @@ export async function createBookingRequest(catalog: Catalog, input: BookingReque
 }
 
 const asStatus = (v: unknown): BookingRequestStatus =>
-  BOOKING_REQUEST_STATUSES.includes(v as BookingRequestStatus) ? (v as BookingRequestStatus) : 'new';
+  BOOKING_REQUEST_STATUSES.includes(v as BookingRequestStatus)
+    ? (v as BookingRequestStatus)
+    : 'new';
 
 export async function listBookingRequests(limit = 500): Promise<BookingRequestRow[]> {
   try {
@@ -134,7 +149,10 @@ export async function listBookingRequests(limit = 500): Promise<BookingRequestRo
   }
 }
 
-export async function setBookingRequestStatus(id: string, status: BookingRequestStatus): Promise<void> {
+export async function setBookingRequestStatus(
+  id: string,
+  status: BookingRequestStatus,
+): Promise<void> {
   const lead = await prisma.lead.findFirst({ where: { id, type: BOOKING_REQUEST_TYPE } });
   if (!lead) throw new Error('NOT_FOUND');
   const payload = { ...((lead.payload ?? {}) as Record<string, unknown>), status };
@@ -148,34 +166,55 @@ export async function setBookingRequestStatus(id: string, status: BookingRequest
 }
 
 const escapeHtml = (v: string) =>
-  v.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  v.replace(
+    /[&<>"']/g,
+    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!,
+  );
 
 /**
- * Gửi email báo nhân viên khi có yêu cầu mới. Người nhận = email trong
- * Admin → Cấu hình. Chưa cấu hình Brevo thì bỏ qua (yêu cầu vẫn có trong Admin).
+ * Báo nhân viên khi có yêu cầu mới: qua Telegram nếu đã kết nối trong Admin → Cấu hình;
+ * chưa kết nối thì tạm gửi email (nếu có Brevo). Yêu cầu luôn có sẵn trong Admin.
  */
 export async function notifyStaffOfBookingRequest(
   catalog: Catalog,
   input: BookingRequestInput,
   total: number | null,
 ): Promise<void> {
-  if (!isEmailConfigured()) return;
   try {
-    const { email } = await getContactSettings();
-    if (!email) return;
     const service = serviceNameOf(catalog, input.serviceId) ?? input.serviceId;
     const rows: [string, string][] = [
       ['Dịch vụ', service],
       ['Ngày giờ', `${viDate(input.date)} lúc ${input.time}`],
       ['Số người', String(input.people)],
       ...(input.clubRental ? ([['Thuê gậy', 'Có']] as [string, string][]) : []),
-      ...(total ? ([['Tạm tính', `${new Intl.NumberFormat('vi-VN').format(total)}đ`]] as [string, string][]) : []),
+      ...(total
+        ? ([['Tạm tính', `${new Intl.NumberFormat('vi-VN').format(total)}đ`]] as [string, string][])
+        : []),
       ['Khách', input.fullName],
       ['Điện thoại', input.phone],
       ...(input.note ? ([['Ghi chú', input.note]] as [string, string][]) : []),
     ];
+    const { connected } = await getTelegramStatus();
+    if (connected) {
+      await notifyTelegram(
+        [
+          '📅 Đặt lịch — khách mới trên website',
+          '',
+          ...rows.map(([k, v]) => `${k}: ${v}`),
+          '',
+          `Gọi khách xong, cập nhật tại: ${SITE.url}/admin/booking-requests`,
+        ].join('\n'),
+      );
+      return;
+    }
+
+    if (!isEmailConfigured()) return;
+    const { email } = await getContactSettings();
+    if (!email) return;
     const html = `<p>Có yêu cầu mới trên website — vui lòng gọi xác nhận cho khách.</p><table cellpadding="6">${rows
-      .map(([k, v]) => `<tr><td><strong>${escapeHtml(k)}</strong></td><td>${escapeHtml(v)}</td></tr>`)
+      .map(
+        ([k, v]) => `<tr><td><strong>${escapeHtml(k)}</strong></td><td>${escapeHtml(v)}</td></tr>`,
+      )
       .join('')}</table><p>Xem và cập nhật trạng thái tại Admin → Yêu cầu đặt lịch.</p>`;
     await sendEmail({
       to: email,
@@ -183,6 +222,6 @@ export async function notifyStaffOfBookingRequest(
       html,
     });
   } catch (e) {
-    console.error('[booking-request] Gửi email báo nhân viên thất bại:', e);
+    console.error('[booking-request] Báo nhân viên thất bại:', e);
   }
 }
