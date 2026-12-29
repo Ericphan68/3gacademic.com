@@ -64,7 +64,11 @@ const viDate = (iso: string) => iso.split('-').reverse().join('/');
 
 export function serviceNameOf(catalog: Catalog, serviceId: string): string | null {
   if (serviceId === RESTAURANT_SERVICE_ID) return 'Đặt bàn nhà hàng';
-  return catalog.services.find((s) => s.id === serviceId && s.visible)?.name ?? null;
+  // Gói hội viên mua tại quầy — không nhận qua form đặt lịch.
+  return (
+    catalog.services.find((s) => s.id === serviceId && s.visible && s.group !== 'member')?.name ??
+    null
+  );
 }
 
 export async function createBookingRequest(

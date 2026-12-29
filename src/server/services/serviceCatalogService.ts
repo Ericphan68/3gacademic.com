@@ -40,12 +40,13 @@ export const catalogSchema = z.object({
     .array(
       z.object({
         id: z.string().trim().min(1).max(60),
-        group: z.enum(['play', 'lesson']),
+        group: z.enum(['play', 'lesson', 'member']),
         name: text(120).min(1),
         price: money,
         unit: text(40),
         description: text(500),
         duration: text(40).optional(),
+        freeEvery: z.number().int().min(2).max(30).optional(),
         featured: z.boolean().optional(),
         visible: z.boolean(),
       }),

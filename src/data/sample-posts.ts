@@ -36,7 +36,7 @@ Khác với nhiều môn thể thao khác, trong golf bạn chủ yếu thi đ�
 ## Ba bước khởi đầu hợp lý
 - Bước 1: Làm quen ở sân tập (driving range). Bạn học cách cầm gậy, đứng và vung gậy mà không phải lo đến kết quả.
 - Bước 2: Học vài buổi với huấn luyện viên. Sửa sai ngay từ đầu dễ hơn rất nhiều so với sửa một thói quen đã quen tay.
-- Bước 3: Ra sân 9 hố, bắt đầu từ tee ngắn dành cho người mới, chơi chậm rãi cùng bạn bè.
+- Bước 3: Ra sân 9 hố, chơi chậm rãi cùng bạn bè hoặc đi cùng huấn luyện viên.
 Đừng mua cả bộ gậy đắt tiền ngay buổi đầu. Thuê gậy tại sân là cách tiết kiệm để biết mình có thật sự thích môn này hay không.
 
 ## Kỳ vọng thực tế trong những tuần đầu
@@ -70,7 +70,7 @@ Bạn không cần sở hữu dụng cụ golf để bắt đầu. Hãy chuẩn 
 Nếu chưa có gậy, bạn có thể thuê bộ gậy ngay tại Lotus Golf với giá 100.000đ/bộ.
 
 ## Chọn rổ bóng bao nhiêu là vừa?
-Tại Lotus Golf có hai lựa chọn: rổ 50 bóng giá 80.000đ và rổ 100 bóng giá 150.000đ. Với buổi đầu, rổ 50 bóng thường là đủ, vì tay và lưng của bạn chưa quen với động tác vung gậy liên tục. Khi đã tập đều, rổ 100 bóng giúp bạn có thời gian luyện nhiều loại gậy hơn.
+Tại Lotus Golf có hai lựa chọn: rổ 50 bóng giá 100.000đ và rổ 100 bóng giá 200.000đ. Với buổi đầu, rổ 50 bóng thường là đủ, vì tay và lưng của bạn chưa quen với động tác vung gậy liên tục. Khi đã tập đều, rổ 100 bóng giúp bạn có thời gian luyện nhiều loại gậy hơn.
 Mẹo nhỏ: nếu bạn rảnh vào ngày thường, hãy để ý chương trình Giờ vàng luyện tập với rổ 100 bóng giá 150.000đ từ thứ Hai đến thứ Sáu, 09:00 đến 15:00.
 
 ## Tập gì trong buổi đầu?
@@ -114,9 +114,10 @@ Ngoài ra, sân 9 hố thường có không khí thân thiện, ít áp lực v�
 Không phải ai cũng có nửa ngày trống để chơi golf. Một vòng 9 hố có thể gói gọn trong buổi sáng sớm, giờ nghỉ trưa dài hoặc buổi chiều sau giờ làm. Đây là cách duy trì thói quen chơi golf đều đặn mà không ảnh hưởng đến công việc và gia đình.
 
 ## Chơi 9 hố tại Lotus Golf
-Lotus Golf có sân 9 hố với hai loại tee để bạn chọn theo trình độ:
-- Tee dài: 400.000đ/người, dành cho người đã quen sân.
-- Tee ngắn cho người mới: 200.000đ/người, khoảng cách ngắn hơn để bạn làm quen nhẹ nhàng.
+Giá một vòng 9 hố tại Lotus Golf tính theo ngày trong tuần:
+- Thứ Hai đến thứ Sáu: 400.000đ/người.
+- Thứ Bảy và Chủ nhật: 500.000đ/người.
+Nếu rảnh vào ngày thường, khung Golden Hour từ 09:00 đến 14:00 có giá 350.000đ/người, gồm một vòng 9 hố và 50 bóng tập; đi 4 người chỉ tính tiền 3.
 Nếu chưa có gậy, bạn có thể thuê bộ gậy với giá 100.000đ/bộ. Vào thứ Tư, sân còn có ưu đãi vòng 9 hố giá 200.000đ trong khung giờ 09:00 đến 15:00.
 Sau vòng chơi, bạn có thể nghỉ ngơi tại Cà Phê Lotus hoặc dùng bữa ở Lotus Restaurant cạnh hồ sen. Hãy đặt lịch trên website để chọn giờ phù hợp với bạn.`,
   },
@@ -221,12 +222,12 @@ Hãy giữ nhịp đều: độ dài lúc kéo gậy về sau và lúc đẩy g�
 
 ## Giáo án mẫu cho một rổ bóng
 Ngoài putting, bạn có thể kết hợp với các cú đánh dài ở sân tập. Dưới đây là cách chia rổ bóng hợp lý.
-Với rổ 50 bóng (80.000đ):
+Với rổ 50 bóng (100.000đ):
 - 10 bóng khởi động với wedge, vung nửa người.
 - 20 bóng với gậy sắt số 7, tập trung vào tiếp xúc bóng.
 - 10 bóng với gậy bạn yếu nhất.
 - 10 bóng cuối giả lập sân thật: mỗi bóng chọn một mục tiêu và một gậy khác nhau.
-Với rổ 100 bóng (150.000đ):
+Với rổ 100 bóng (200.000đ):
 - 15 bóng khởi động với wedge.
 - 30 bóng gậy sắt, chia nhỏ mỗi lượt 10 bóng và nghỉ ngắn.
 - 25 bóng với hybrid hoặc driver.
@@ -611,7 +612,7 @@ Bạn không cần tạo tài khoản. Sau khi xác nhận, bạn chỉ cần đ
 ## Đặt được những gì?
 Trên website, bạn có thể đặt lịch cho các dịch vụ của Lotus Golf như:
 - Sân tập (driving range) với rổ 50 bóng hoặc 100 bóng.
-- Vòng chơi 9 hố, tee dài hoặc tee ngắn cho người mới.
+- Vòng chơi 9 hố.
 - Buổi học golf cùng huấn luyện viên.
 - [Dịch vụ khác nếu có]
 

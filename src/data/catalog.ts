@@ -3,14 +3,15 @@ import { RESTAURANT_INTRO, RESTAURANT_MENU } from '@/data/restaurant-menu';
 
 /**
  * Danh mục dịch vụ của website (bản tối giản — một sân 9 hố):
- * gói chơi golf, gói học, thực đơn nhà hàng và khuyến mãi.
+ * gói chơi golf, gói hội viên, gói học, thực đơn nhà hàng và khuyến mãi.
  *
  * Đây là DỮ LIỆU MẶC ĐỊNH. Admin sửa được toàn bộ ở /admin/catalog — bản đã
  * sửa lưu trong bảng SiteSetting (key 'catalog') và được ưu tiên dùng.
  * File này dùng được cả ở client lẫn server (không import code server).
  */
 
-export type ServiceGroup = 'play' | 'lesson';
+/** play = chơi golf, lesson = học golf, member = gói hội viên (mua tại quầy, không đặt lịch). */
+export type ServiceGroup = 'play' | 'lesson' | 'member';
 
 export interface ServiceItem {
   id: string;
@@ -23,6 +24,8 @@ export interface ServiceItem {
   description: string;
   /** Thời lượng hiển thị (tuỳ chọn), ví dụ "2 – 2,5 giờ". */
   duration?: string;
+  /** Ưu đãi nhóm: đi đủ N người thì 1 người không tính tiền (ví dụ 4 = đi 4 tính 3). */
+  freeEvery?: number;
   /** Làm nổi bật thẻ gói. */
   featured?: boolean;
   /** false = ẩn khỏi website và form đặt lịch. */
@@ -74,11 +77,12 @@ export const RESTAURANT_SERVICE_ID = 'nha-hang';
 
 export const DEFAULT_CATALOG: Catalog = {
   services: [
+    // ---- Bảng giá dịch vụ golf áp dụng từ 15/11/2026
     {
       id: 'bong-50',
       group: 'play',
       name: 'Gói 50 bóng tập',
-      price: 80000,
+      price: 100000,
       unit: 'người',
       description: 'Khởi động nhanh ở sân tập — phù hợp người mới hoặc tập ngắn trong giờ nghỉ.',
       visible: true,
@@ -87,20 +91,49 @@ export const DEFAULT_CATALOG: Catalog = {
       id: 'bong-100',
       group: 'play',
       name: 'Gói 100 bóng tập',
-      price: 150000,
+      price: 200000,
       unit: 'người',
-      description: 'Tặng 01 lon bia hoặc 01 chai nước suối / cà phê / bánh giò / phần Fast Food.',
-      featured: true,
+      description: 'Đủ thời gian luyện đều các gậy, từ wedge, gậy sắt đến driver.',
       visible: true,
     },
     {
-      id: 'ra-san-tee-dai',
+      id: 'the-1000-bong',
       group: 'play',
-      name: 'Ra sân 9 hố · Tee dài',
+      name: 'Thẻ 1.000 bóng',
+      price: 2000000,
+      unit: 'thẻ',
+      description: '1.000 bóng tập tại sân tập. Tặng 01 vòng golf 9 hố.',
+      visible: true,
+    },
+    {
+      id: 'ra-san-ngay-thuong',
+      group: 'play',
+      name: 'Ra sân 9 hố · Thứ 2 – Thứ 6',
       price: 400000,
       unit: 'người / vòng',
       duration: '2 – 2,5 giờ',
-      description: 'Chơi trọn một vòng 9 hố từ tee dài. Thêm vòng 9 hố: 150.000đ.',
+      description: 'Một vòng 9 hố ngày thường. Từ vòng 2 trong ngày: phụ thu 200.000đ.',
+      visible: true,
+    },
+    {
+      id: 'ra-san-cuoi-tuan',
+      group: 'play',
+      name: 'Ra sân 9 hố · Thứ 7 – Chủ nhật',
+      price: 500000,
+      unit: 'người / vòng',
+      duration: '2 – 2,5 giờ',
+      description: 'Một vòng 9 hố cuối tuần. Từ vòng 2 trong ngày: phụ thu 200.000đ.',
+      visible: true,
+    },
+    {
+      id: 'golden-hour',
+      group: 'play',
+      name: 'Golden Hour · Giờ vàng',
+      price: 350000,
+      unit: 'người',
+      duration: '09:00 – 14:00 · Thứ 2 – Thứ 6',
+      description: '1 vòng golf 9 hố + 50 bóng tập. Đi 4 người chỉ tính tiền 3: 1.050.000đ/nhóm.',
+      freeEvery: 4,
       visible: true,
     },
     {
@@ -111,6 +144,58 @@ export const DEFAULT_CATALOG: Catalog = {
       unit: 'người / vòng',
       duration: '2 – 2,5 giờ',
       description: 'Một vòng 9 hố từ tee ngắn — nhẹ nhàng cho người mới. Thêm vòng 9 hố: 50.000đ.',
+      // Không có trong bảng giá từ 15/11/2026 — tạm ẩn, bật lại trong Admin nếu mở lại.
+      visible: false,
+    },
+
+    // ---- Gói hội viên: mua tại quầy, không đặt qua form đặt lịch.
+    {
+      id: 'combo-10',
+      group: 'member',
+      name: 'Combo 10 buổi',
+      price: 3500000,
+      unit: 'gói',
+      duration: 'Thời hạn 45 ngày',
+      description: 'Gói 10 buổi.',
+      visible: true,
+    },
+    {
+      id: 'combo-15',
+      group: 'member',
+      name: 'Combo 15 buổi',
+      price: 5250000,
+      unit: 'gói',
+      duration: 'Thời hạn 60 ngày',
+      description: 'Mua 15 tặng 2 (tổng 17 buổi).',
+      visible: true,
+    },
+    {
+      id: 'member-20',
+      group: 'member',
+      name: 'Member 20 buổi',
+      price: 7000000,
+      unit: 'gói',
+      duration: 'Thời hạn 75 ngày',
+      description: 'Mua 20 tặng 3 (tổng 23 buổi).',
+      visible: true,
+    },
+    {
+      id: 'member-30',
+      group: 'member',
+      name: 'Member 30 buổi',
+      price: 10500000,
+      unit: 'gói',
+      duration: 'Thời hạn 90 ngày',
+      description: 'Mua 30 tặng 5 (tổng 35 buổi).',
+      visible: true,
+    },
+    {
+      id: 'member-vip',
+      group: 'member',
+      name: 'Member VIP',
+      price: 8500000,
+      unit: 'gói',
+      description: '1 vòng golf 9 hố mỗi ngày, 50 bóng tập mỗi ngày, ưu tiên tee-time.',
       visible: true,
     },
     {
@@ -232,6 +317,15 @@ export const DEFAULT_CATALOG: Catalog = {
       visible: true,
     },
     {
+      id: 'km-golden-hour',
+      title: 'Golden Hour — Ưu đãi giờ vàng',
+      description:
+        '1 vòng golf 9 hố + 50 bóng tập chỉ 350.000đ/người. Đi 4 người chỉ tính tiền 3: 1.050.000đ/nhóm.',
+      period: 'Thứ 2 – Thứ 6, 09:00 – 14:00',
+      link: '/choi-golf#golden-hour',
+      visible: true,
+    },
+    {
       id: 'km-thu-tu',
       title: 'Ngày Thứ Tư — 1 vòng 9 hố 200.000đ',
       description:
@@ -262,7 +356,8 @@ export const DEFAULT_CATALOG: Catalog = {
       title: 'Đi nhóm 4 người',
       description: 'Nhóm từ 4 người ra sân 9 hố được tặng 1 lượt thuê gậy.',
       period: 'Áp dụng mọi ngày',
-      visible: true,
+      // Chương trình mẫu, không có trong bảng giá từ 15/11/2026.
+      visible: false,
     },
   ],
 };
@@ -298,10 +393,19 @@ export interface Estimate {
 export function estimatePrice(catalog: Catalog, input: EstimateInput): Estimate {
   if (input.serviceId === RESTAURANT_SERVICE_ID) return { total: null, lines: [] };
   const service = catalog.services.find((s) => s.id === input.serviceId && s.visible);
-  if (!service || !service.price) return { total: null, lines: [] };
+  // Gói hội viên mua tại quầy, không tính qua form đặt lịch.
+  if (!service || !service.price || service.group === 'member') return { total: null, lines: [] };
 
   const people = Math.max(1, Math.floor(input.people));
   const lines = [{ label: `${service.name} × ${people}`, amount: service.price * people }];
+  const every = service.freeEvery ?? 0;
+  const free = every > 1 ? Math.floor(people / every) : 0;
+  if (free) {
+    lines.push({
+      label: `Đi ${every} người tính tiền ${every - 1} (miễn ${free} người)`,
+      amount: -service.price * free,
+    });
+  }
   if (input.clubRental && catalog.clubRental.visible && catalog.clubRental.price > 0) {
     lines.push({
       label: `Thuê gậy × ${people} ${catalog.clubRental.unit}`,

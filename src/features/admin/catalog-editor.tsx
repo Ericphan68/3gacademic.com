@@ -13,7 +13,11 @@ import { generateId } from '@/lib/utils';
 
 import { ImagePicker } from './image-picker';
 
-const GROUP_LABEL: Record<ServiceGroup, string> = { play: 'Chơi golf', lesson: 'Học golf' };
+const GROUP_LABEL: Record<ServiceGroup, string> = {
+  play: 'Chơi golf',
+  member: 'Hội viên (mua tại quầy)',
+  lesson: 'Học golf',
+};
 
 /** Ô nhập số tiền (đồng). */
 function MoneyInput({
@@ -97,7 +101,7 @@ export function CatalogEditor({ initial }: { initial: Catalog }) {
   return (
     <div className="space-y-8 pb-24">
       {/* Gói dịch vụ */}
-      {(['play', 'lesson'] as ServiceGroup[]).map((group) => (
+      {(['play', 'member', 'lesson'] as ServiceGroup[]).map((group) => (
         <Card key={group} className="p-5 md:p-6">
           <div className="mb-4 flex items-center justify-between gap-3">
             <h2 className="text-xl">Gói {GROUP_LABEL[group].toLowerCase()}</h2>
@@ -163,7 +167,11 @@ export function CatalogEditor({ initial }: { initial: Catalog }) {
                       onChange={(e) => setService(s.id, { duration: e.target.value || undefined })}
                     />
                   </Field>
-                  <Field label="Mô tả" htmlFor={`${s.id}-desc`} className="md:col-span-6">
+                  <Field
+                    label="Mô tả"
+                    htmlFor={`${s.id}-desc`}
+                    className={group === 'member' ? 'md:col-span-6' : 'md:col-span-5'}
+                  >
                     <Textarea
                       id={`${s.id}-desc`}
                       rows={2}
@@ -171,6 +179,27 @@ export function CatalogEditor({ initial }: { initial: Catalog }) {
                       onChange={(e) => setService(s.id, { description: e.target.value })}
                     />
                   </Field>
+                  {group === 'member' ? null : (
+                    <Field
+                      label="Ưu đãi nhóm"
+                      htmlFor={`${s.id}-free`}
+                      helper="Đi bao nhiêu người thì miễn 1. Trống = không có."
+                    >
+                      <Input
+                        id={`${s.id}-free`}
+                        type="number"
+                        inputMode="numeric"
+                        min={2}
+                        max={30}
+                        value={s.freeEvery ?? ''}
+                        placeholder="Ví dụ: 4"
+                        onChange={(e) => {
+                          const n = Math.round(Number(e.target.value));
+                          setService(s.id, { freeEvery: n >= 2 && n <= 30 ? n : undefined });
+                        }}
+                      />
+                    </Field>
+                  )}
                   <div className="flex flex-wrap items-center gap-5 md:col-span-6">
                     <Toggle
                       id={`${s.id}-vis`}

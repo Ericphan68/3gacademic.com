@@ -19,6 +19,7 @@ const UI = {
     enroll: 'Đăng ký',
     book: 'Đặt ngay',
     consult: 'Tư vấn',
+    callToJoin: 'Gọi đăng ký',
     consultLabel: (name: string) => `Tư vấn gói ${name} qua Zalo`,
     clubRental: 'Thuê gậy',
     noPromos:
@@ -33,6 +34,7 @@ const UI = {
     enroll: 'Sign up',
     book: 'Book now',
     consult: 'Ask us',
+    callToJoin: 'Call to sign up',
     consultLabel: (name: string) => `Ask about ${name} on Zalo`,
     clubRental: 'Club rental',
     noPromos: 'No promotions right now. Follow Lotus Golf on Zalo for the latest offers.',
@@ -46,6 +48,7 @@ const UI = {
     enroll: '신청하기',
     book: '예약하기',
     consult: '상담',
+    callToJoin: '전화 신청',
     consultLabel: (name: string) => `Zalo로 ${name} 상담하기`,
     clubRental: '클럽 대여',
     noPromos: '현재 진행 중인 프로모션이 없습니다. 최신 혜택은 Lotus Golf Zalo에서 확인하세요.',
@@ -62,16 +65,20 @@ export const bookingHref = (serviceId?: string, lang: SiteLang = 'vi') =>
 
 /**
  * Thẻ một gói. `consultHref` (Zalo/điện thoại) thêm nút "Tư vấn" bên cạnh nút đặt.
+ * Gói hội viên mua tại quầy: nút chính là gọi hotline (`callHref`) thay cho đặt lịch.
  */
 export function ServiceCard({
   service,
   consultHref,
+  callHref,
   lang = 'vi',
 }: {
   service: ServiceItem;
   consultHref?: string;
+  callHref?: string;
   lang?: SiteLang;
 }) {
+  const isMember = service.group === 'member';
   const t = UI[lang];
   return (
     <Card
@@ -104,10 +111,17 @@ export function ServiceCard({
       </p>
       <div className="mt-6 flex gap-2">
         <Button asChild variant={service.featured ? 'accent' : 'outline'} className="flex-1">
-          <Link href={bookingHref(service.id, lang)}>
-            {service.group === 'lesson' ? t.enroll : t.book}
-            <ArrowRight aria-hidden />
-          </Link>
+          {isMember ? (
+            <a href={callHref ?? 'tel:0917999148'}>
+              <Phone aria-hidden />
+              {t.callToJoin}
+            </a>
+          ) : (
+            <Link href={bookingHref(service.id, lang)}>
+              {service.group === 'lesson' ? t.enroll : t.book}
+              <ArrowRight aria-hidden />
+            </Link>
+          )}
         </Button>
         {consultHref ? (
           <Button asChild variant="ghost" className="shrink-0">
@@ -129,15 +143,31 @@ export function ServiceCard({
 
 export function ServiceGrid({
   services,
+  consultHref,
+  callHref,
   lang = 'vi',
 }: {
   services: ServiceItem[];
+  consultHref?: string;
+  callHref?: string;
   lang?: SiteLang;
 }) {
+  // 4 cột khi số gói chia hết cho 4, còn lại 3 cột để hàng cuối không lẻ loi.
   return (
-    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <div
+      className={cn(
+        'grid gap-5 sm:grid-cols-2',
+        services.length % 4 === 0 ? 'lg:grid-cols-4' : 'lg:grid-cols-3',
+      )}
+    >
       {services.map((service) => (
-        <ServiceCard key={service.id} service={service} lang={lang} />
+        <ServiceCard
+          key={service.id}
+          service={service}
+          consultHref={consultHref}
+          callHref={callHref}
+          lang={lang}
+        />
       ))}
     </div>
   );

@@ -24,7 +24,7 @@ const HIDDEN_ROUTES: { source: string; destination: string }[] = [
   { source: '/coaches/:path*', destination: '/hoc-golf' },
   { source: '/food-and-lounge', destination: '/nha-hang' },
   { source: '/corporate', destination: '/nha-hang' },
-  { source: '/membership', destination: '/khuyen-mai' },
+  { source: '/membership', destination: '/choi-golf#goi-hoi-vien' },
   { source: '/vouchers', destination: '/khuyen-mai' },
   { source: '/events/:path*', destination: '/khuyen-mai' },
   // Không còn dùng

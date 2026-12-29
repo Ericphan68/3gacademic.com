@@ -13,15 +13,62 @@ export const CATALOG_PHRASES: PhraseMap = {
     ko: '드라이빙 레인지에서 가볍게 몸풀기 — 초보자나 짧은 휴식 시간 연습에 적합합니다.',
   },
   'Gói 100 bóng tập': { en: '100-Ball Practice Bucket', ko: '연습볼 100개 패키지' },
-  'Tặng 01 lon bia hoặc 01 chai nước suối / cà phê / bánh giò / phần Fast Food.': {
-    en: 'Includes 1 can of beer, or 1 bottle of water / a coffee / a rice dumpling / a fast-food snack.',
-    ko: '맥주 1캔 또는 생수 1병 / 커피 / 반조(찹쌀만두) / 패스트푸드 1인분 제공.',
+  'Đủ thời gian luyện đều các gậy, từ wedge, gậy sắt đến driver.': {
+    en: 'Enough balls to work through your clubs, from wedges and irons to the driver.',
+    ko: '웨지, 아이언부터 드라이버까지 고르게 연습하기에 충분합니다.',
   },
-  'Ra sân 9 hố · Tee dài': { en: '9-Hole Round · Long Tee', ko: '9홀 라운드 · 롱 티' },
-  'Chơi trọn một vòng 9 hố từ tee dài. Thêm vòng 9 hố: 150.000đ.': {
-    en: 'A full 9-hole round from the long tees. Extra 9 holes: 150,000đ.',
-    ko: '롱 티에서 9홀 한 라운드. 9홀 추가: 150,000동.',
+  'Thẻ 1.000 bóng': { en: '1,000-Ball Card', ko: '연습볼 1,000개 카드' },
+  '1.000 bóng tập tại sân tập. Tặng 01 vòng golf 9 hố.': {
+    en: '1,000 practice balls at the driving range. Includes 1 free 9-hole round.',
+    ko: '드라이빙 레인지 연습볼 1,000개. 9홀 라운드 1회 무료 제공.',
   },
+  'Ra sân 9 hố · Thứ 2 – Thứ 6': { en: '9-Hole Round · Mon – Fri', ko: '9홀 라운드 · 월 – 금' },
+  'Một vòng 9 hố ngày thường. Từ vòng 2 trong ngày: phụ thu 200.000đ.': {
+    en: 'One 9-hole round on a weekday. Each extra round the same day: +200,000đ.',
+    ko: '평일 9홀 한 라운드. 같은 날 두 번째 라운드부터 200,000동 추가.',
+  },
+  'Ra sân 9 hố · Thứ 7 – Chủ nhật': { en: '9-Hole Round · Sat – Sun', ko: '9홀 라운드 · 토 – 일' },
+  'Một vòng 9 hố cuối tuần. Từ vòng 2 trong ngày: phụ thu 200.000đ.': {
+    en: 'One 9-hole round at the weekend. Each extra round the same day: +200,000đ.',
+    ko: '주말 9홀 한 라운드. 같은 날 두 번째 라운드부터 200,000동 추가.',
+  },
+  'Golden Hour · Giờ vàng': { en: 'Golden Hour', ko: '골든 아워' },
+  '09:00 – 14:00 · Thứ 2 – Thứ 6': {
+    en: '09:00 – 14:00 · Mon – Fri',
+    ko: '09:00 – 14:00 · 월 – 금',
+  },
+  '1 vòng golf 9 hố + 50 bóng tập. Đi 4 người chỉ tính tiền 3: 1.050.000đ/nhóm.': {
+    en: 'One 9-hole round + 50 practice balls. Groups of 4 pay for 3: 1,050,000đ per group.',
+    ko: '9홀 1라운드 + 연습볼 50개. 4명이 오면 3명 요금만: 그룹당 1,050,000동.',
+  },
+
+  // ---- Gói hội viên
+  'Combo 10 buổi': { en: 'Combo · 10 Sessions', ko: '콤보 10회' },
+  'Combo 15 buổi': { en: 'Combo · 15 Sessions', ko: '콤보 15회' },
+  'Member 20 buổi': { en: 'Member · 20 Sessions', ko: '멤버 20회' },
+  'Member 30 buổi': { en: 'Member · 30 Sessions', ko: '멤버 30회' },
+  'Member VIP': { en: 'Member VIP', ko: '멤버 VIP' },
+  'Gói 10 buổi.': { en: '10 sessions.', ko: '10회 이용.' },
+  'Mua 15 tặng 2 (tổng 17 buổi).': {
+    en: 'Buy 15, get 2 free (17 sessions in total).',
+    ko: '15회 구매 시 2회 추가 (총 17회).',
+  },
+  'Mua 20 tặng 3 (tổng 23 buổi).': {
+    en: 'Buy 20, get 3 free (23 sessions in total).',
+    ko: '20회 구매 시 3회 추가 (총 23회).',
+  },
+  'Mua 30 tặng 5 (tổng 35 buổi).': {
+    en: 'Buy 30, get 5 free (35 sessions in total).',
+    ko: '30회 구매 시 5회 추가 (총 35회).',
+  },
+  '1 vòng golf 9 hố mỗi ngày, 50 bóng tập mỗi ngày, ưu tiên tee-time.': {
+    en: 'One 9-hole round and 50 practice balls every day, plus priority tee times.',
+    ko: '매일 9홀 1라운드와 연습볼 50개, 티타임 우선 예약.',
+  },
+  'Thời hạn 45 ngày': { en: 'Valid for 45 days', ko: '유효기간 45일' },
+  'Thời hạn 60 ngày': { en: 'Valid for 60 days', ko: '유효기간 60일' },
+  'Thời hạn 75 ngày': { en: 'Valid for 75 days', ko: '유효기간 75일' },
+  'Thời hạn 90 ngày': { en: 'Valid for 90 days', ko: '유효기간 90일' },
   'Ra sân 9 hố · Tee ngắn (người mới)': {
     en: '9-Hole Round · Short Tee (Beginners)',
     ko: '9홀 라운드 · 숏 티 (초보자)',
@@ -86,6 +133,8 @@ export const CATALOG_PHRASES: PhraseMap = {
   nhóm: { en: 'group', ko: '그룹' },
   buổi: { en: 'session', ko: '회' },
   bộ: { en: 'set', ko: '세트' },
+  gói: { en: 'package', ko: '패키지' },
+  thẻ: { en: 'card', ko: '카드' },
   '2 – 2,5 giờ': { en: '2 – 2.5 hours', ko: '2 – 2.5시간' },
   '4 giờ': { en: '4 hours', ko: '4시간' },
   '5 giờ': { en: '5 hours', ko: '5시간' },
@@ -101,6 +150,16 @@ export const CATALOG_PHRASES: PhraseMap = {
       ko: '월요일~금요일 09:00 – 15:00: 연습볼 100개 패키지가 단 150,000đ. 매일 즐기는 연습 혜택.',
     },
   'Thứ 2 – Thứ 6, 09:00 – 15:00': { en: 'Mon – Fri, 09:00 – 15:00', ko: '월 – 금, 09:00 – 15:00' },
+  'Thứ 2 – Thứ 6, 09:00 – 14:00': { en: 'Mon – Fri, 09:00 – 14:00', ko: '월 – 금, 09:00 – 14:00' },
+  'Golden Hour — Ưu đãi giờ vàng': {
+    en: 'Golden Hour — Weekday Deal',
+    ko: '골든 아워 — 평일 특가',
+  },
+  '1 vòng golf 9 hố + 50 bóng tập chỉ 350.000đ/người. Đi 4 người chỉ tính tiền 3: 1.050.000đ/nhóm.':
+    {
+      en: 'One 9-hole round + 50 practice balls for just 350,000đ per person. Groups of 4 pay for 3: 1,050,000đ per group.',
+      ko: '9홀 1라운드 + 연습볼 50개가 1인 350,000동. 4명이 오면 3명 요금만: 그룹당 1,050,000동.',
+    },
   'Lotus Golf Night — Golf thả ga, nướng mê say': {
     en: 'Lotus Golf Night — Golf, BBQ & good times',
     ko: 'Lotus Golf Night — 골프와 BBQ의 밤',

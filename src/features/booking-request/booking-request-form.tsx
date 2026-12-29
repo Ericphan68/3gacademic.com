@@ -267,11 +267,18 @@ export function BookingRequestForm({
     { id: 'restaurant', label: t.groupRestaurant, icon: UtensilsCrossed },
   ];
 
-  const initialService = catalog.services.find((s) => s.visible && s.id === initialServiceId);
+  // Gói hội viên mua tại quầy — không có trong form.
+  const initialService = [...byGroup.play, ...byGroup.lesson].find(
+    (s) => s.id === initialServiceId,
+  );
   const initialGroup: Group =
     initialServiceId === RESTAURANT_SERVICE_ID
       ? 'restaurant'
-      : (initialService?.group ?? groups[0]!.id);
+      : initialService?.group === 'lesson'
+        ? 'lesson'
+        : initialService
+          ? 'play'
+          : groups[0]!.id;
 
   const [group, setGroup] = useState<Group>(initialGroup);
   const [serviceId, setServiceId] = useState(
