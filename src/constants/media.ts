@@ -35,6 +35,8 @@ const LOTUS = {
   ladiesSwing: '/images/lotus/hai-nu-golfer.jpg',
   /** Golfer nam vung gậy lúc hoàng hôn, phía sau là Landmark 81 (1920×1080). */
   golferSunset: '/images/lotus/golfer-nam-hoang-hon.jpg',
+  /** Cảnh Golf Night: tiệc nướng, golfer dưới đèn sân, cắt từ poster 29/12 (bỏ phần chữ, 1240×1440). */
+  golfNight: '/images/lotus/golf-night-canh-dem.jpg',
 } as const;
 
 export const MEDIA = {

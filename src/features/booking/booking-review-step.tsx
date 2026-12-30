@@ -213,7 +213,7 @@ export function BookingReviewStep({
         </dl>
         <div className="mt-3 flex items-baseline justify-between gap-3 border-t border-[var(--color-border)] pt-3">
           <span className="font-medium">Tổng thanh toán</span>
-          <span className="font-[family-name:var(--font-display)] text-2xl">{formatCurrency(price.total)}</span>
+          <span className="font-semibold text-2xl">{formatCurrency(price.total)}</span>
         </div>
       </div>
 

@@ -463,7 +463,7 @@ export function FnbCart() {
 
               <div className="flex items-baseline justify-between border-t border-[var(--color-border)] pt-3">
                 <span className="text-sm text-[var(--color-muted)]">Tổng cộng</span>
-                <span className="font-[family-name:var(--font-display)] text-xl">{formatCurrency(total)}</span>
+                <span className="font-semibold text-xl">{formatCurrency(total)}</span>
               </div>
 
               {user ? (

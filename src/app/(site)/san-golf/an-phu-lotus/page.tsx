@@ -70,7 +70,7 @@ export default function AnPhuLotusPage() {
           </InfoCard>
 
           <InfoCard icon={<Droplets className="size-5" aria-hidden />} title="Water Penalty">
-            <p className="mb-1 font-[family-name:var(--font-display)] text-xl text-[var(--color-accent)]">
+            <p className="mb-1 font-semibold text-xl text-[var(--color-accent)]">
               {formatCurrency(P.waterPenalty.price)}
               <span className="ml-1 text-sm font-normal text-[var(--color-muted)]">/ bóng</span>
             </p>

@@ -483,7 +483,7 @@ export async function PlayPage({ lang }: { lang: SiteLang }) {
                     >
                       {balls ? (
                         <>
-                          <span className="font-[family-name:var(--font-display)] text-2xl leading-none tabular-nums sm:text-3xl">
+                          <span className="font-semibold text-2xl leading-none tabular-nums sm:text-3xl">
                             {new Intl.NumberFormat(lang === 'vi' ? 'vi-VN' : 'en-US').format(balls)}
                           </span>
                           <span className="mt-1 text-xs font-semibold tracking-wider uppercase">
@@ -526,7 +526,7 @@ export async function PlayPage({ lang }: { lang: SiteLang }) {
                       <div className="sm:text-right">
                         <p
                           className={cn(
-                            'font-[family-name:var(--font-display)] text-3xl leading-none tabular-nums md:text-4xl',
+                            'font-semibold text-3xl leading-none tabular-nums md:text-4xl',
                             featured
                               ? 'text-[var(--color-champagne-200)]'
                               : 'text-[var(--color-accent)]',
@@ -606,7 +606,7 @@ export async function PlayPage({ lang }: { lang: SiteLang }) {
                       ) : null}
                     </div>
                     <p className="mt-5 leading-none">
-                      <span className="font-[family-name:var(--font-display)] text-4xl text-[var(--color-accent)] tabular-nums">
+                      <span className="font-semibold text-4xl text-[var(--color-accent)] tabular-nums">
                         {price(Math.round(perSession / 1000) * 1000)}
                       </span>
                       <span className="ml-1 text-sm text-[var(--color-muted)]">
@@ -692,7 +692,7 @@ export async function PlayPage({ lang }: { lang: SiteLang }) {
               </div>
               <div className="md:text-right">
                 <p className="leading-none">
-                  <span className="font-[family-name:var(--font-display)] text-5xl tabular-nums">
+                  <span className="font-semibold text-5xl tabular-nums">
                     {price(service.price)}
                   </span>
                 </p>

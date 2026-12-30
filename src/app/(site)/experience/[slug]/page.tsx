@@ -120,7 +120,7 @@ export default async function ExperienceDetailPage(props: PageProps<'/experience
             <div className="rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] p-6 shadow-[var(--shadow-card)]">
               <div className="flex items-baseline gap-2">
                 <span className="text-sm text-[var(--color-muted)]">Từ</span>
-                <span className="font-[family-name:var(--font-display)] text-3xl">
+                <span className="font-semibold text-3xl">
                   {formatCurrency(item.price)}
                 </span>
               </div>

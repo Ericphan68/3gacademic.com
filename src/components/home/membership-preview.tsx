@@ -74,7 +74,7 @@ export function MembershipPreview() {
                   <div>
                     <h3
                       className={cn(
-                        'font-[family-name:var(--font-display)] text-xl',
+                        'font-semibold text-xl',
                         isFounder && 'text-white',
                       )}
                     >
@@ -106,7 +106,7 @@ export function MembershipPreview() {
                   >
                     Mức Top-up
                   </p>
-                  <p className={cn('font-[family-name:var(--font-display)] text-2xl', isFounder && 'text-white')}>
+                  <p className={cn('font-semibold text-2xl', isFounder && 'text-white')}>
                     {formatCurrency(tier.topUpAmount, { compact: true })}
                   </p>
                   <p

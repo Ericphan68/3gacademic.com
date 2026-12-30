@@ -555,7 +555,7 @@ export function BookingFlow() {
         <div className="container-lotus py-3">
           <div className="mb-2 flex items-baseline justify-between gap-3">
             <span className="text-sm text-[var(--color-muted)]">Cần thanh toán</span>
-            <span className="font-[family-name:var(--font-display)] text-xl">{formatCurrency(price.total)}</span>
+            <span className="font-semibold text-xl">{formatCurrency(price.total)}</span>
           </div>
           <div className="flex items-center gap-3">{navButtons}</div>
         </div>

@@ -554,7 +554,7 @@ export function AboutPage({ lang }: { lang: SiteLang }) {
               {t.story.map((block, index) => (
                 <Reveal key={block.heading} as="li" delay={index * 0.06}>
                   <div className="grid grid-cols-[3rem_1fr] gap-4">
-                    <span className="font-[family-name:var(--font-display)] text-3xl leading-none text-[var(--color-champagne-500)]">
+                    <span className="font-semibold text-3xl leading-none text-[var(--color-champagne-500)]">
                       {num(index)}
                     </span>
                     <div>
@@ -587,7 +587,7 @@ export function AboutPage({ lang }: { lang: SiteLang }) {
                   <div key={stat.label} className="bg-[var(--color-golf-900)] px-5 py-5">
                     <dt className="sr-only">{stat.label}</dt>
                     <dd>
-                      <p className="font-[family-name:var(--font-display)] text-2xl leading-tight text-[var(--color-champagne-300)] md:text-3xl">
+                      <p className="font-semibold text-2xl leading-tight text-[var(--color-champagne-300)] md:text-3xl">
                         {stat.value}
                       </p>
                       <p className="mt-1 text-sm text-[var(--color-golf-100)]">{stat.label}</p>
@@ -624,7 +624,7 @@ export function AboutPage({ lang }: { lang: SiteLang }) {
               <Reveal key={item.title} delay={index * 0.08}>
                 <div className="text-center md:px-10 lg:px-16">
                   <p className="eyebrow mb-4 text-[var(--color-champagne-300)]">{item.title}</p>
-                  <p className="font-[family-name:var(--font-display)] text-xl leading-relaxed text-[var(--color-ivory)] md:text-2xl">
+                  <p className="font-semibold text-xl leading-relaxed text-[var(--color-ivory)] md:text-2xl">
                     {item.text}
                   </p>
                 </div>
@@ -647,7 +647,7 @@ export function AboutPage({ lang }: { lang: SiteLang }) {
             <Reveal key={value.title} delay={Math.min(index * 0.05, 0.25)}>
               <div className="group h-full rounded-[var(--radius-lg)] border border-[var(--color-champagne-200)] bg-white p-7 transition-shadow duration-300 hover:shadow-[var(--shadow-lift)]">
                 <div className="flex items-baseline justify-between gap-4">
-                  <span className="font-[family-name:var(--font-display)] text-4xl leading-none text-[var(--color-champagne-500)]">
+                  <span className="font-semibold text-4xl leading-none text-[var(--color-champagne-500)]">
                     {num(index)}
                   </span>
                   <span className="h-px flex-1 bg-[var(--color-champagne-200)] transition-colors group-hover:bg-[var(--color-champagne-400)]" aria-hidden />
@@ -687,7 +687,7 @@ export function AboutPage({ lang }: { lang: SiteLang }) {
               {t.philosophy.map((item, index) => (
                 <Reveal key={item.title} as="li" delay={index * 0.07}>
                   <div className="grid grid-cols-[2.75rem_1fr] gap-4 py-6">
-                    <span className="flex size-10 items-center justify-center rounded-full bg-[var(--color-golf-900)] font-[family-name:var(--font-display)] text-base text-[var(--color-champagne-300)]">
+                    <span className="flex size-10 items-center justify-center rounded-full bg-[var(--color-golf-900)] font-semibold text-base text-[var(--color-champagne-300)]">
                       {index + 1}
                     </span>
                     <div>

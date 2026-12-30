@@ -106,7 +106,7 @@ export default function GolfTourPage() {
                   <div className="mt-auto flex items-end justify-between gap-3 pt-5">
                     <div>
                       <p className="text-xs text-[var(--color-muted)]">Giá từ</p>
-                      <p className="font-[family-name:var(--font-display)] text-xl">
+                      <p className="font-semibold text-xl">
                         {formatCurrency(pkg.priceFrom)}
                         <span className="text-sm font-normal text-[var(--color-muted)]"> / khách</span>
                       </p>

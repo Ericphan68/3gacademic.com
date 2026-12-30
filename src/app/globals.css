@@ -47,6 +47,8 @@
 
   --color-ivory: #f9f7f1;
   --color-ivory-deep: #f2eee3;
+  /* Trắng sen: trắng ấm phớt hồng như cánh sen. */
+  --color-lotus-white: #fcf7f4;
 
   --color-stone-50: #f6f7f8;
   --color-stone-100: #eceef0;
@@ -83,8 +85,10 @@
   --color-ring: #2f6b4f;
 
   /* --- Typography --- */
+  /* Một phông cho cả web (30/12/2026): tiêu đề và giá dùng Be Vietnam Pro đậm, không dùng chữ có chân. */
   --font-display:
-    var(--font-serif-display), var(--font-noto-serif-kr), Georgia, 'Times New Roman', serif;
+    var(--font-be-vietnam), var(--font-noto-sans-kr), ui-sans-serif, system-ui, -apple-system,
+    sans-serif;
   --font-sans:
     var(--font-be-vietnam), var(--font-noto-sans-kr), ui-sans-serif, system-ui, -apple-system,
     sans-serif;
@@ -170,9 +174,9 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.015em;
-    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
     text-wrap: balance;
   }
 

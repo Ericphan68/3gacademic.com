@@ -305,7 +305,7 @@ export function EventRegistrationForm({ event }: { event: GolfEvent }) {
 
         <div className="flex items-baseline justify-between gap-3 border-t border-[var(--color-border)] pt-4">
           <span className="text-sm text-[var(--color-muted)]">Tổng phí tham dự</span>
-          <span className="font-[family-name:var(--font-display)] text-2xl">
+          <span className="font-semibold text-2xl">
             {total === 0 ? 'Miễn phí' : formatCurrency(total)}
           </span>
         </div>

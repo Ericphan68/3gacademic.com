@@ -154,7 +154,7 @@ export function CoachOverview() {
                   >
                     <span
                       className={cn(
-                        'flex size-8 shrink-0 items-center justify-center rounded-full font-[family-name:var(--font-display)] text-sm',
+                        'flex size-8 shrink-0 items-center justify-center rounded-full font-semibold text-sm',
                         entry.rank === 1
                           ? 'bg-[var(--color-champagne-300)] text-[var(--color-navy-800)]'
                           : 'bg-[var(--color-muted-surface)] text-[var(--color-muted)]',
@@ -288,7 +288,7 @@ function MetricCard({
         {icon}
       </span>
       <p className="text-xs text-[var(--color-muted)]">{label}</p>
-      <p className="mt-1 font-[family-name:var(--font-display)] text-xl">{value}</p>
+      <p className="mt-1 font-semibold text-xl">{value}</p>
       <p className="mt-1.5 text-xs text-[var(--color-muted)]">{hint}</p>
     </div>
   );

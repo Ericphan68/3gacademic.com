@@ -141,7 +141,7 @@ export function VoucherCard({ voucher, className }: { voucher: Voucher; classNam
               </Badge>
             ) : null}
           </div>
-          <p className="font-[family-name:var(--font-display)] text-2xl text-white">{discountLabel}</p>
+          <p className="font-semibold text-2xl text-white">{discountLabel}</p>
         </div>
       </div>
 
@@ -184,7 +184,7 @@ export function VoucherCard({ voucher, className }: { voucher: Voucher; classNam
         <div className="mt-auto pt-5">
           <div className="mb-3 flex items-baseline justify-between">
             <span className="text-xs text-[var(--color-muted)]">Giá mua</span>
-            <span className="font-[family-name:var(--font-display)] text-lg">
+            <span className="font-semibold text-lg">
               {voucher.price === 0 ? 'Miễn phí' : formatCurrency(voucher.price)}
             </span>
           </div>

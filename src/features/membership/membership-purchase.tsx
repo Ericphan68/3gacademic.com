@@ -143,7 +143,7 @@ export function MembershipPricing({
               <div className="flex flex-1 flex-col p-6 pt-4">
                 <div className="mb-4 flex items-start justify-between gap-3">
                   <div>
-                    <h3 className={cn('font-[family-name:var(--font-display)] text-xl', isFounder && 'text-white')}>
+                    <h3 className={cn('font-semibold text-xl', isFounder && 'text-white')}>
                       {tier.name}
                     </h3>
                     <p className={cn('mt-1 text-sm', isFounder ? 'text-[var(--color-navy-100)]' : 'text-[var(--color-muted)]')}>
@@ -168,7 +168,7 @@ export function MembershipPricing({
                   <p className={cn('text-xs', isFounder ? 'text-[var(--color-navy-200)]' : 'text-[var(--color-muted)]')}>
                     Mức nạp ví
                   </p>
-                  <p className="font-[family-name:var(--font-display)] text-3xl">
+                  <p className="font-semibold text-3xl">
                     {formatCurrency(tier.topUpAmount, { compact: true })}
                   </p>
                   <p className={cn('mt-1 text-sm', isFounder ? 'text-[var(--color-champagne-300)]' : 'text-[var(--color-accent)]')}>

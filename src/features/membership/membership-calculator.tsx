@@ -103,14 +103,14 @@ export function MembershipCalculator({ tiers }: { tiers: MembershipTier[] }) {
 
       <div className="flex flex-col justify-center rounded-[var(--radius-lg)] bg-[var(--color-navy-800)] p-6 text-[var(--color-champagne-50)] md:p-8">
         <p className="text-sm text-[var(--color-navy-200)]">Nếu không phải hội viên, mỗi tháng bạn chi</p>
-        <p className="mt-1 font-[family-name:var(--font-display)] text-2xl text-white">
+        <p className="mt-1 font-semibold text-2xl text-white">
           {formatCurrency(result.monthlySpend)}
         </p>
 
         <div className="my-6 h-px bg-white/10" />
 
         <p className="text-sm text-[var(--color-navy-200)]">Với {tier?.name}, bạn tiết kiệm mỗi tháng</p>
-        <p className="mt-1 flex items-baseline gap-2 font-[family-name:var(--font-display)] text-4xl text-[var(--color-champagne-300)]">
+        <p className="mt-1 flex items-baseline gap-2 font-semibold text-4xl text-[var(--color-champagne-300)]">
           {formatCurrency(result.monthlySaving)}
         </p>
 

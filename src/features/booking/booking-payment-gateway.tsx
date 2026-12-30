@@ -96,7 +96,7 @@ export function BookingPaymentGateway({
             <p className="mt-2 text-sm text-[var(--color-muted)]">{info.note}</p>
 
             <p className="mt-5 text-xs tracking-widest text-[var(--color-muted)] uppercase">Số tiền cần trả</p>
-            <p className="font-[family-name:var(--font-display)] text-3xl">{formatCurrency(amount)}</p>
+            <p className="font-semibold text-3xl">{formatCurrency(amount)}</p>
 
             {info.showQr ? (
               <div className="mt-5 flex flex-col items-center gap-2">

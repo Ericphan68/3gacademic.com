@@ -82,7 +82,7 @@ export function FounderCountdown({ tier }: { tier: MembershipTier }) {
           <div className="mt-4 grid grid-cols-4 gap-2" aria-live="off">
             {units.map((unit) => (
               <div key={unit.label} className="rounded-[var(--radius-md)] bg-[var(--color-navy-900)] p-3 text-center">
-                <p className="font-[family-name:var(--font-display)] text-2xl text-white tabular-nums">
+                <p className="font-semibold text-2xl text-white tabular-nums">
                   {hydrated ? String(unit.value).padStart(2, '0') : '--'}
                 </p>
                 <p className="mt-0.5 text-[10px] tracking-widest text-[var(--color-navy-200)] uppercase">

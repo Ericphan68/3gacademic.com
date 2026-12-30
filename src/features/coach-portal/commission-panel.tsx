@@ -56,7 +56,7 @@ export function CommissionPanel() {
             <Wallet className="size-4" aria-hidden />
             Tổng hoa hồng tháng này
           </div>
-          <p className="mt-2 font-[family-name:var(--font-display)] text-3xl text-white">
+          <p className="mt-2 font-semibold text-3xl text-white">
             {formatCurrency(metrics.commissionThisMonth, { compact: true })}
           </p>
         </div>
@@ -66,7 +66,7 @@ export function CommissionPanel() {
             <BadgeDollarSign className="size-4" aria-hidden />
             Đã xác nhận
           </div>
-          <p className="mt-2 font-[family-name:var(--font-display)] text-2xl">
+          <p className="mt-2 font-semibold text-2xl">
             {formatCurrency(totalConfirmed, { compact: true })}
           </p>
           <p className="mt-1 text-xs text-[var(--color-muted)]">{confirmed.length} giao dịch</p>
@@ -77,7 +77,7 @@ export function CommissionPanel() {
             <Clock className="size-4" aria-hidden />
             Chờ xử lý
           </div>
-          <p className="mt-2 font-[family-name:var(--font-display)] text-2xl">
+          <p className="mt-2 font-semibold text-2xl">
             {formatCurrency(totalPending, { compact: true })}
           </p>
           <p className="mt-1 text-xs text-[var(--color-muted)]">{pending.length} giao dịch</p>
@@ -194,7 +194,7 @@ export function CommissionPanel() {
               <li key={policy.title} className="border-b border-[var(--color-border)] pb-4 last:border-0 last:pb-0">
                 <div className="flex items-baseline justify-between gap-3">
                   <p className="text-sm font-medium">{policy.title}</p>
-                  <span className="font-[family-name:var(--font-display)] text-lg text-[var(--color-accent)]">
+                  <span className="font-semibold text-lg text-[var(--color-accent)]">
                     {policy.rate}
                   </span>
                 </div>

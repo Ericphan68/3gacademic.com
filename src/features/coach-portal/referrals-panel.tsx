@@ -53,7 +53,7 @@ export function ReferralsPanel() {
             <Users className="size-4" aria-hidden />
             Tổng lượt giới thiệu
           </div>
-          <p className="mt-2 font-[family-name:var(--font-display)] text-2xl">{COACH_REFERRALS.length}</p>
+          <p className="mt-2 font-semibold text-2xl">{COACH_REFERRALS.length}</p>
         </div>
 
         <div className="rounded-[var(--radius-lg)] border border-[var(--color-golf-200)] bg-[var(--color-golf-50)] p-5">
@@ -61,7 +61,7 @@ export function ReferralsPanel() {
             <UserCheck className="size-4" aria-hidden />
             Đã đặt lịch lần đầu
           </div>
-          <p className="mt-2 font-[family-name:var(--font-display)] text-2xl">
+          <p className="mt-2 font-semibold text-2xl">
             {converted}/{COACH_REFERRALS.length}
           </p>
         </div>
@@ -71,7 +71,7 @@ export function ReferralsPanel() {
             <TrendingUp className="size-4" aria-hidden />
             Tổng giá trị mang lại
           </div>
-          <p className="mt-2 font-[family-name:var(--font-display)] text-2xl">
+          <p className="mt-2 font-semibold text-2xl">
             {formatCurrency(totalValue, { compact: true })}
           </p>
         </div>

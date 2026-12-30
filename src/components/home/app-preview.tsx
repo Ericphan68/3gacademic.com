@@ -54,13 +54,13 @@ function PhoneMockup() {
             <p className="text-[10px] tracking-widest text-[var(--color-champagne-300)] uppercase">
               Lotus Golf
             </p>
-            <p className="mt-1 font-[family-name:var(--font-display)] text-lg text-white">
+            <p className="mt-1 font-semibold text-lg text-white">
               Chào buổi chiều, Trang
             </p>
 
             <div className="mt-4 rounded-[var(--radius-md)] bg-white/10 p-3">
               <p className="text-[10px] text-[var(--color-navy-200)]">Số dư ví Lotus</p>
-              <p className="font-[family-name:var(--font-display)] text-xl text-white">8.450.000đ</p>
+              <p className="font-semibold text-xl text-white">8.450.000đ</p>
               <p className="mt-1 text-[10px] text-[var(--color-champagne-300)]">
                 Hạng Lotus Member · +10% bonus
               </p>

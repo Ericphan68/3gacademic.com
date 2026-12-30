@@ -400,7 +400,7 @@ function MetricCard({
         {icon}
       </span>
       <p className="text-xs text-[var(--color-muted)]">{label}</p>
-      <p className="mt-1 font-[family-name:var(--font-display)] text-xl">{value}</p>
+      <p className="mt-1 font-semibold text-xl">{value}</p>
       <p className="mt-1.5 text-xs text-[var(--color-muted)]">{hint}</p>
     </>
   );

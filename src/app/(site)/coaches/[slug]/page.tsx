@@ -202,7 +202,7 @@ export default async function CoachDetailPage(props: PageProps<'/coaches/[slug]'
                     ) : null}
                     <h3 className="text-base">{program.name}</h3>
                     <p className="mt-2 flex-1 text-sm text-[var(--color-muted)]">{program.description}</p>
-                    <p className="mt-4 font-[family-name:var(--font-display)] text-xl">
+                    <p className="mt-4 font-semibold text-xl">
                       {formatCurrency(program.price)}
                     </p>
                     <p className="text-xs text-[var(--color-muted)]">

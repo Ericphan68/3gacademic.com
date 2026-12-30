@@ -46,7 +46,7 @@ export function BeginnerSection() {
               aria-hidden
             />
             <div className="absolute inset-x-6 bottom-6 text-white">
-              <p className="font-[family-name:var(--font-display)] text-2xl">87%</p>
+              <p className="font-semibold text-2xl">87%</p>
               <p className="mt-1 text-sm text-white/80">
                 khách thử buổi đầu tiên quay lại trong vòng một tháng
               </p>

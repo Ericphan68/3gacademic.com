@@ -10,17 +10,17 @@ import { localBusinessJsonLd } from '@/lib/seo';
 
 /**
  * Phông chữ khai báo trong fonts.css, tệp nằm ở public/fonts:
- *  - Noto Serif Display (serif) cho tiêu đề, Be Vietnam Pro (sans) cho nội dung (giống Vina Seafood).
- *  - Noto Serif/Sans KR cho bản /ko, trình duyệt tự tải khi trang có chữ Hàn.
+ *  - Be Vietnam Pro cho toàn web: nội dung chữ thường, tiêu đề và giá in đậm (600).
+ *  - Noto Sans KR cho bản /ko, trình duyệt tự tải khi trang có chữ Hàn.
  * Tải trước vài tệp mà trang nào cũng dùng để chữ hiện đúng ngay từ đầu.
  */
 const PRELOAD_FONTS = [
-  '/fonts/noto-serif-display/latin.woff2',
-  '/fonts/noto-serif-display/vietnamese.woff2',
   '/fonts/be-vietnam-pro/latin-400.woff2',
   '/fonts/be-vietnam-pro/vietnamese-400.woff2',
   '/fonts/be-vietnam-pro/latin-500.woff2',
   '/fonts/be-vietnam-pro/vietnamese-500.woff2',
+  '/fonts/be-vietnam-pro/latin-600.woff2',
+  '/fonts/be-vietnam-pro/vietnamese-600.woff2',
 ];
 
 export const metadata: Metadata = {

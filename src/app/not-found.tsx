@@ -22,7 +22,7 @@ export default function NotFound() {
 
       <main className="container-lotus flex flex-1 items-center py-16">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="font-[family-name:var(--font-display)] text-7xl text-[var(--color-champagne-300)] md:text-8xl">
+          <p className="font-semibold text-7xl text-[var(--color-champagne-300)] md:text-8xl">
             404
           </p>
 

@@ -69,7 +69,8 @@ export const DEFAULT_HOME_BANNERS: HomeBanners = {
       subtitle: 'Huấn luyện viên hướng dẫn từ cách cầm gậy đến khi bạn tự tin ra sân.',
       buttonText: 'Xem gói học',
       link: '/hoc-golf',
-      visible: true,
+      // Ẩn cùng mục Học golf trên menu (30/12/2026).
+      visible: false,
     },
     {
       id: 'slide-thue-gay',

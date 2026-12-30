@@ -87,7 +87,7 @@ export function MembershipPanel() {
                 <p className="text-xs tracking-widest text-[var(--color-navy-200)] uppercase">
                   Thẻ hội viên Lotus
                 </p>
-                <p className="mt-2 font-[family-name:var(--font-display)] text-3xl text-white">{tier.name}</p>
+                <p className="mt-2 font-semibold text-3xl text-white">{tier.name}</p>
                 <p className="mt-1 text-sm text-[var(--color-navy-100)]">{tier.tagline}</p>
               </div>
               <Crown className="size-8 shrink-0 text-[var(--color-champagne-300)]" aria-hidden />

@@ -82,7 +82,7 @@ function PlanCard({ plan }: { plan: MembershipRow }) {
       <div className="mb-4 flex items-center justify-between gap-3">
         <div>
           <p className="text-xs tracking-widest text-[var(--color-muted)] uppercase">{form.key}</p>
-          <p className="font-[family-name:var(--font-display)] text-xl text-[var(--color-accent)]">
+          <p className="font-semibold text-xl text-[var(--color-accent)]">
             {formatCurrency(form.price)}
           </p>
         </div>

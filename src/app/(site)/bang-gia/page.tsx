@@ -363,7 +363,7 @@ function PriceCard({ item }: { item: PriceItem }) {
       {item.meta ? <p className="mt-1 text-xs text-[var(--color-muted)]">{item.meta}</p> : null}
 
       {item.price ? (
-        <p className="mt-3 font-[family-name:var(--font-display)] text-2xl text-[var(--color-accent)]">
+        <p className="mt-3 font-semibold text-2xl text-[var(--color-accent)]">
           {item.price}
         </p>
       ) : null}

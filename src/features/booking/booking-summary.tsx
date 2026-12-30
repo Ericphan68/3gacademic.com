@@ -169,7 +169,7 @@ export function BookingSummary({
 
         <div className="mt-4 flex items-baseline justify-between gap-3 border-t border-[var(--color-border)] pt-4">
           <span className="font-medium">Cần thanh toán</span>
-          <span className="font-[family-name:var(--font-display)] text-2xl">
+          <span className="font-semibold text-2xl">
             {formatCurrency(price.total)}
           </span>
         </div>

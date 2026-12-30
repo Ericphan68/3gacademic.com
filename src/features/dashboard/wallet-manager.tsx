@@ -102,7 +102,7 @@ export function WalletManager({
               <Wallet className="size-4" aria-hidden />
               Số dư hiện tại
             </div>
-            <p className="mt-2 font-[family-name:var(--font-display)] text-4xl text-white">
+            <p className="mt-2 font-semibold text-4xl text-white">
               {formatCurrency(wallet.balance)}
             </p>
           </div>

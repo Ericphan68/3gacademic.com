@@ -123,3 +123,10 @@ export const STORAGE_KEYS = {
   theme: 'lotus.theme.v1',
   announcement: 'lotus.announcement.v1',
 } as const;
+
+/**
+ * Điểm Google Maps của ghim "Lotus Golf - 9 hole course & drive range".
+ * Xem lại ngày 30/12/2026: 4,5 sao, 121 đánh giá. Cập nhật tay khi điểm đổi.
+ * Trang chủ ghi "hơn 120 đánh giá" (làm tròn xuống) để vẫn đúng khi có thêm đánh giá.
+ */
+export const GOOGLE_RATING = { score: 4.5, count: 121, checkedAt: '2026-12-30' } as const;

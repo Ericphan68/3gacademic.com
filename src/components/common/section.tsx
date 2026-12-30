@@ -51,7 +51,7 @@ export function SectionHeader({
         {eyebrow ? (
           <p className={cn('eyebrow mb-3', inverse && 'text-[var(--color-champagne-300)]')}>{eyebrow}</p>
         ) : null}
-        <h2 className={cn('text-3xl md:text-4xl lg:text-[2.75rem]', inverse && 'text-[var(--color-champagne-50)]')}>
+        <h2 className={cn('text-[1.75rem] md:text-[2.25rem] lg:text-[2.5rem]', inverse && 'text-[var(--color-champagne-50)]')}>
           {title}
         </h2>
         {description ? (

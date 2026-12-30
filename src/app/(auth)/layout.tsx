@@ -58,7 +58,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           aria-hidden
         />
         <div className="absolute inset-x-0 bottom-0 p-12">
-          <p className="font-[family-name:var(--font-display)] text-3xl leading-snug text-white">
+          <p className="font-semibold text-3xl leading-snug text-white">
             {SITE.heroHeadline}
           </p>
           <p className="mt-4 max-w-md leading-relaxed text-[var(--color-navy-100)]">{SITE.description}</p>

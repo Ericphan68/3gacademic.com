@@ -27,7 +27,7 @@ export function StatTile({
   return (
     <div className={cn('rounded-[var(--radius-lg)] border p-5', toneClass, className)}>
       {icon ? <div className="mb-3 text-[var(--color-accent)]">{icon}</div> : null}
-      <p className="font-[family-name:var(--font-display)] text-2xl leading-tight md:text-3xl">{value}</p>
+      <p className="font-semibold text-2xl leading-tight md:text-3xl">{value}</p>
       <p className={cn('mt-1 text-sm', tone === 'navy' ? 'text-[var(--color-navy-100)]' : 'text-[var(--color-muted)]')}>
         {label}
       </p>

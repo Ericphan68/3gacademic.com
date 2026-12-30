@@ -215,7 +215,7 @@ export function PackageBooking() {
                   <h4 className="text-lg leading-snug">{pkg.name}</h4>
 
                   <p className="mt-3 flex items-baseline gap-1.5">
-                    <span className="font-[family-name:var(--font-display)] text-[2rem] leading-none text-[var(--color-accent)]">
+                    <span className="font-semibold text-[2rem] leading-none text-[var(--color-accent)]">
                       {formatCurrency(pkg.price)}
                     </span>
                     <span className="text-sm text-[var(--color-muted)]">/ {pkg.unit}</span>
@@ -316,7 +316,7 @@ export function PackageBooking() {
                 <div className="flex items-center justify-between border-t border-[var(--color-border)] pt-4">
                   <div>
                     <p className="text-xs text-[var(--color-muted)]">Tổng cộng ({guests} golfer)</p>
-                    <p className="font-[family-name:var(--font-display)] text-xl text-[var(--color-accent)]">
+                    <p className="font-semibold text-xl text-[var(--color-accent)]">
                       {formatCurrency(total)}
                     </p>
                   </div>

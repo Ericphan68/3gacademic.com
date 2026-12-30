@@ -93,7 +93,7 @@ export function ExperienceCard({
         <div className="mt-auto pt-5">
           <div className="mb-4 flex items-baseline gap-2">
             <span className="text-xs text-[var(--color-muted)]">Từ</span>
-            <span className="font-[family-name:var(--font-display)] text-xl">
+            <span className="font-semibold text-xl">
               {formatCurrency(item.price)}
             </span>
             {item.compareAtPrice ? (

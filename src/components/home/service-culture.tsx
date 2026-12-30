@@ -51,7 +51,7 @@ export function ServiceCulture() {
               aria-hidden
             />
             <div className="absolute inset-x-6 bottom-6">
-              <p className="font-[family-name:var(--font-display)] text-xl leading-snug text-white">
+              <p className="font-semibold text-xl leading-snug text-white">
                 “Phục vụ tốt là biết khi nào nên lùi lại.”
               </p>
               <p className="mt-2 text-sm text-white/70">Nguyên tắc phục vụ tại Lotus</p>

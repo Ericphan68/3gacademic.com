@@ -95,7 +95,7 @@ export function EventCard({
         <div className="mt-auto flex items-center justify-between gap-3 pt-5">
           <div>
             <span className="block text-xs text-[var(--color-muted)]">Phí tham dự</span>
-            <span className="font-[family-name:var(--font-display)] text-lg">
+            <span className="font-semibold text-lg">
               {event.fee === 0 ? 'Miễn phí' : formatCurrency(event.fee)}
             </span>
           </div>

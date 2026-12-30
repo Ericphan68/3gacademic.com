@@ -147,7 +147,7 @@ export default function AcademyPage() {
                   <div className="mt-auto flex items-end justify-between gap-3 pt-5">
                     <div>
                       <p className="text-xs text-[var(--color-muted)]">Học phí từ</p>
-                      <p className="font-[family-name:var(--font-display)] text-xl">
+                      <p className="font-semibold text-xl">
                         {formatCurrency(program.priceFrom)}
                       </p>
                     </div>
@@ -177,7 +177,7 @@ export default function AcademyPage() {
           {ACADEMY_JOURNEY.map((step, index) => (
             <Reveal key={step.step} as="li" delay={Math.min(index * 0.05, 0.3)}>
               <div className="relative h-full rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] p-6">
-                <span className="mb-4 flex size-10 items-center justify-center rounded-full bg-[var(--color-navy-700)] font-[family-name:var(--font-display)] text-base text-[var(--color-champagne-200)]">
+                <span className="mb-4 flex size-10 items-center justify-center rounded-full bg-[var(--color-navy-700)] font-semibold text-base text-[var(--color-champagne-200)]">
                   {step.step}
                 </span>
                 <h3 className="text-base">{step.title}</h3>

@@ -10,7 +10,8 @@ import { isUploadedImage, type HeroSlide } from '@/data/home-banners';
 import { cn } from '@/lib/utils';
 import type { SiteLang } from '@/lib/i18n/site';
 
-const AUTOPLAY_MS = 5500;
+/** Chuyển chậm để khách kịp đọc banner. */
+const AUTOPLAY_MS = 7000;
 
 /**
  * Poster có sẵn chữ được phóng phủ kín khung khi tỉ lệ ảnh gần với tỉ lệ khung

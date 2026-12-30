@@ -41,7 +41,7 @@ export function CoachBookingPanel({ coach }: { coach: Coach }) {
         <div className="flex items-baseline gap-2">
           <span className="text-sm text-[var(--color-muted)]">Học phí từ</span>
         </div>
-        <p className="mt-1 font-[family-name:var(--font-display)] text-3xl">
+        <p className="mt-1 font-semibold text-3xl">
           {formatCurrency(coach.pricePerSession)}
           <span className="ml-1.5 text-sm font-normal text-[var(--color-muted)]">/ buổi 60 phút</span>
         </p>

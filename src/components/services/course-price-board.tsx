@@ -119,11 +119,11 @@ export function CoursePriceBoard({
               </div>
 
               <p className="mt-5 leading-none" aria-live="polite" aria-atomic="true">
-                <span className="font-[family-name:var(--font-display)] text-5xl text-[var(--color-ivory)] tabular-nums md:text-[3.5rem]">
+                <span className="font-semibold text-5xl text-[var(--color-ivory)] tabular-nums md:text-[3.5rem]">
                   {amount}
                 </span>
                 {currency ? (
-                  <span className="ml-1 font-[family-name:var(--font-display)] text-2xl text-[var(--color-champagne-300)]">
+                  <span className="ml-1 font-semibold text-2xl text-[var(--color-champagne-300)]">
                     {currency}
                   </span>
                 ) : null}

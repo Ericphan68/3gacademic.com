@@ -140,7 +140,7 @@ export default function CorporatePage() {
 
                   <div className="mt-auto pt-5">
                     <p className="text-xs text-[var(--color-muted)]">Từ</p>
-                    <p className="font-[family-name:var(--font-display)] text-xl">
+                    <p className="font-semibold text-xl">
                       {formatCurrency(pkg.priceFrom, { compact: true })}
                     </p>
                     <Button asChild variant="outline" size="sm" block className="mt-4">
@@ -166,7 +166,7 @@ export default function CorporatePage() {
           {CORPORATE_PROCESS.map((step, index) => (
             <Reveal key={step.step} as="li" delay={Math.min(index * 0.05, 0.25)}>
               <div className="h-full rounded-[var(--radius-lg)] border border-[var(--color-border)] p-6">
-                <span className="mb-4 flex size-10 items-center justify-center rounded-full bg-[var(--color-navy-700)] font-[family-name:var(--font-display)] text-base text-[var(--color-champagne-200)]">
+                <span className="mb-4 flex size-10 items-center justify-center rounded-full bg-[var(--color-navy-700)] font-semibold text-base text-[var(--color-champagne-200)]">
                   {step.step}
                 </span>
                 <h3 className="text-base">{step.title}</h3>

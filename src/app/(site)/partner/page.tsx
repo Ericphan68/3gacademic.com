@@ -153,7 +153,7 @@ export default function PartnerPage() {
           {CORPORATE_PROCESS.map((step, index) => (
             <Reveal key={step.step} as="li" delay={Math.min(index * 0.05, 0.25)}>
               <div className="h-full rounded-[var(--radius-lg)] border border-[var(--color-border)] p-6">
-                <span className="mb-4 flex size-10 items-center justify-center rounded-full bg-[var(--color-navy-700)] font-[family-name:var(--font-display)] text-base text-[var(--color-champagne-200)]">
+                <span className="mb-4 flex size-10 items-center justify-center rounded-full bg-[var(--color-navy-700)] font-semibold text-base text-[var(--color-champagne-200)]">
                   {step.step}
                 </span>
                 <h3 className="text-base">{step.title}</h3>

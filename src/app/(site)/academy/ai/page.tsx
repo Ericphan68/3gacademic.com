@@ -53,7 +53,7 @@ export default function AiAcademyPage() {
               key={p.key}
               className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] p-6 text-center"
             >
-              <p className="font-[family-name:var(--font-display)] text-xl text-[var(--color-accent)]">{p.key}</p>
+              <p className="font-semibold text-xl text-[var(--color-accent)]">{p.key}</p>
               <p className="mt-2 text-sm leading-relaxed text-[var(--color-muted)]">{p.desc}</p>
             </div>
           ))}
@@ -199,7 +199,7 @@ export default function AiAcademyPage() {
 
       {/* Thông điệp thương hiệu + CTA */}
       <Section tone="navy" className="text-center">
-        <p className="font-[family-name:var(--font-display)] text-2xl text-white md:text-3xl">
+        <p className="font-semibold text-2xl text-white md:text-3xl">
           {A.brandMessageEn}
         </p>
         <p className="mx-auto mt-4 max-w-2xl text-white/80">{A.brandMessageVi}</p>

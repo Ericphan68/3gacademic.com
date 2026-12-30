@@ -82,7 +82,7 @@ export function ExperienceHighlights() {
 
                 <span className="flex flex-1 flex-col p-5">
                   <span className="flex items-start justify-between gap-2">
-                    <span className="font-[family-name:var(--font-display)] text-lg text-white">
+                    <span className="font-semibold text-lg text-white">
                       {item.name}
                     </span>
                     <ArrowUpRight
