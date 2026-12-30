@@ -25,8 +25,8 @@ const LOTUS = {
   addressCard: '/images/lotus/dia-chi-lien-phuong.jpg',
   /** Banner trang chủ: địa chỉ Số 9 Liên Phường, khổ ngang 3:1, đã có chữ sẵn (ảnh 30/12/2026). */
   addressBanner: '/images/lotus/banner-dia-chi.jpg',
-  /** Banner chúc mừng năm mới "Chào mừng 2027", khổ 3:1, đã có logo và chữ (ảnh 30/12/2026). */
-  newYear2027Banner: '/images/lotus/banner-chao-mung-2027.jpg',
+  /** Banner chúc mừng năm mới "Chào mừng 2027", khổ 3:1, đã có chữ, không logo (thay 30/12/2026). */
+  newYear2027Banner: '/images/lotus/banner-chao-mung-2027-v2.jpg',
   /** Banner trang Cà phê: sảnh café tầng trên, bảng hiệu Lotus Golf, khổ 3:1 (ảnh 30/12/2026). */
   cafeBanner: '/images/lotus/banner-cafe.jpg',
   /** Banner trang Chơi golf: ba golfer trên green lúc hoàng hôn, khổ 3:1 (ảnh 30/12/2026). */
