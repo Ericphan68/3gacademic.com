@@ -730,60 +730,51 @@ export async function HomePage({ lang }: { lang: SiteLang }) {
         </div>
       </section>
 
-      {/* 6. Liên hệ — nền ảnh phủ xanh đậm như cuối trang Về chúng tôi */}
-      <section className="relative isolate overflow-hidden bg-[var(--color-golf-900)]">
-        <Image
-          src={MEDIA.lotus.lakeGolfers}
-          alt=""
-          fill
-          sizes="100vw"
-          className="-z-10 object-cover opacity-35"
-          aria-hidden
-        />
-        <div
-          className="absolute inset-0 -z-10 bg-gradient-to-r from-[var(--color-golf-900)] via-[var(--color-golf-900)]/90 to-[var(--color-golf-900)]/60"
-          aria-hidden
-        />
+      {/* 6. Liên hệ — nền xanh nhạt, tách khỏi chân trang xanh đậm */}
+      <section className="bg-[var(--color-golf-50)]">
         <div className="container-lotus grid gap-8 py-12 md:grid-cols-[1fr_auto] md:items-center md:py-14">
           <div>
-            <span className="mb-5 block h-px w-16 bg-[var(--color-champagne-400)]" aria-hidden />
-            <h2 className="text-[1.75rem] text-[var(--color-ivory)] md:text-[2.25rem] lg:text-[2.5rem]">
+            <span className="mb-5 block h-px w-16 bg-[var(--color-champagne-500)]" aria-hidden />
+            <h2 className="text-[1.75rem] text-[var(--color-golf-900)] md:text-[2.25rem] lg:text-[2.5rem]">
               {t.visitTitle}
             </h2>
-            <ul className="mt-6 space-y-3 text-[var(--color-golf-100)]">
+            <ul className="mt-6 space-y-3 text-[var(--color-golf-800)]">
               <li className="flex gap-3">
                 <MapPin
-                  className="mt-0.5 size-5 shrink-0 text-[var(--color-champagne-300)]"
+                  className="mt-0.5 size-5 shrink-0 text-[var(--color-golf-600)]"
                   aria-hidden
                 />
                 {contact.address}
               </li>
               <li className="flex gap-3">
                 <Clock
-                  className="mt-0.5 size-5 shrink-0 text-[var(--color-champagne-300)]"
+                  className="mt-0.5 size-5 shrink-0 text-[var(--color-golf-600)]"
                   aria-hidden
                 />
                 {t.openDaily} {contact.openHours}
               </li>
               <li className="flex gap-3">
                 <Phone
-                  className="mt-0.5 size-5 shrink-0 text-[var(--color-champagne-300)]"
+                  className="mt-0.5 size-5 shrink-0 text-[var(--color-golf-600)]"
                   aria-hidden
                 />
-                <a href={hotlineHref} className="hover:text-[var(--color-ivory)]">
+                <a
+                  href={hotlineHref}
+                  className="hover:text-[var(--color-golf-950)] hover:underline"
+                >
                   {contact.hotline}
                 </a>
               </li>
             </ul>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Button asChild variant="gold" size="lg">
+            <Button asChild variant="accent" size="lg">
               <Link href={href('/dat-lich')}>
                 {t.bookNow}
                 <ArrowRight aria-hidden />
               </Link>
             </Button>
-            <Button asChild variant="inverse-outline" size="lg">
+            <Button asChild variant="outline" size="lg" className="bg-white">
               <a href={contact.mapUrl} target="_blank" rel="noopener noreferrer">
                 <MapPin aria-hidden />
                 {t.directions}

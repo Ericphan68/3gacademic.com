@@ -62,7 +62,11 @@ export function PackageBooking() {
   const [phase, setPhase] = useState<Phase>('form');
   const [form, setForm] = useState<FormState>(emptyForm());
   const [pending, setPending] = useState<{ code: string; total: number } | null>(null);
-  const [result, setResult] = useState<{ code: string; paid: boolean; method: PaymentMethod } | null>(null);
+  const [result, setResult] = useState<{
+    code: string;
+    paid: boolean;
+    method: PaymentMethod;
+  } | null>(null);
 
   const groups = useMemo(() => {
     const map = new Map<string, BookablePackage[]>();
@@ -97,11 +101,11 @@ export function PackageBooking() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         code: pending.code,
-        experienceLabel: `Sân Golf An Phú Lotus · ${selected.name}`,
+        experienceLabel: `Lotus Golf · ${selected.name}`,
         date: form.date,
         time: form.time,
         durationMinutes: 0,
-        zoneName: 'Sân Golf An Phú Lotus',
+        zoneName: 'Lotus Golf',
         guests,
         contact: {
           fullName: form.fullName.trim(),
@@ -141,11 +145,11 @@ export function PackageBooking() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         code: p.code,
-        experienceLabel: `Sân Golf An Phú Lotus · ${selected?.name ?? ''}`,
+        experienceLabel: `Lotus Golf · ${selected?.name ?? ''}`,
         date: form.date,
         time: form.time,
         durationMinutes: 0,
-        zoneName: 'Sân Golf An Phú Lotus',
+        zoneName: 'Lotus Golf',
         guests,
         contact: {
           fullName: form.fullName.trim(),
@@ -194,7 +198,10 @@ export function PackageBooking() {
                     sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/5 to-transparent" aria-hidden />
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/5 to-transparent"
+                    aria-hidden
+                  />
                   {pkg.featured ? (
                     <span className="absolute top-4 left-4">
                       <Badge variant="gold" size="sm">
@@ -215,13 +222,15 @@ export function PackageBooking() {
                   <h4 className="text-lg leading-snug">{pkg.name}</h4>
 
                   <p className="mt-3 flex items-baseline gap-1.5">
-                    <span className="font-semibold text-[2rem] leading-none text-[var(--color-accent)]">
+                    <span className="text-[2rem] leading-none font-semibold text-[var(--color-accent)]">
                       {formatCurrency(pkg.price)}
                     </span>
                     <span className="text-sm text-[var(--color-muted)]">/ {pkg.unit}</span>
                   </p>
 
-                  <p className="mt-4 flex-1 text-sm leading-relaxed text-[var(--color-muted)]">{pkg.desc}</p>
+                  <p className="mt-4 flex-1 text-sm leading-relaxed text-[var(--color-muted)]">
+                    {pkg.desc}
+                  </p>
 
                   <Button
                     variant={pkg.featured ? 'accent' : 'outline'}
@@ -251,7 +260,10 @@ export function PackageBooking() {
       ) : null}
 
       {/* Dialog đặt gói */}
-      <Dialog open={Boolean(selected) && phase !== 'gateway'} onOpenChange={(o) => (o ? null : close())}>
+      <Dialog
+        open={Boolean(selected) && phase !== 'gateway'}
+        onOpenChange={(o) => (o ? null : close())}
+      >
         <DialogContent className="max-w-lg">
           {selected && phase === 'form' ? (
             <>
@@ -269,26 +281,58 @@ export function PackageBooking() {
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Field label="Họ và tên" htmlFor="pb-name" required>
-                    <Input id="pb-name" value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} />
+                    <Input
+                      id="pb-name"
+                      value={form.fullName}
+                      onChange={(e) => setForm({ ...form, fullName: e.target.value })}
+                    />
                   </Field>
                   <Field label="Số điện thoại" htmlFor="pb-phone" required>
-                    <Input id="pb-phone" inputMode="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+                    <Input
+                      id="pb-phone"
+                      inputMode="tel"
+                      value={form.phone}
+                      onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                    />
                   </Field>
                 </div>
 
                 <Field label="Email (không bắt buộc)" htmlFor="pb-email">
-                  <Input id="pb-email" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+                  <Input
+                    id="pb-email"
+                    type="email"
+                    value={form.email}
+                    onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  />
                 </Field>
 
                 <div className="grid gap-4 sm:grid-cols-3">
                   <Field label="Ngày chơi" htmlFor="pb-date" required>
-                    <Input id="pb-date" type="date" min={todayStr()} value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} />
+                    <Input
+                      id="pb-date"
+                      type="date"
+                      min={todayStr()}
+                      value={form.date}
+                      onChange={(e) => setForm({ ...form, date: e.target.value })}
+                    />
                   </Field>
                   <Field label="Giờ" htmlFor="pb-time" required>
-                    <Input id="pb-time" type="time" value={form.time} onChange={(e) => setForm({ ...form, time: e.target.value })} />
+                    <Input
+                      id="pb-time"
+                      type="time"
+                      value={form.time}
+                      onChange={(e) => setForm({ ...form, time: e.target.value })}
+                    />
                   </Field>
                   <Field label="Số golfer" htmlFor="pb-guests">
-                    <Input id="pb-guests" type="number" min={1} inputMode="numeric" value={form.guests} onChange={(e) => setForm({ ...form, guests: e.target.value })} />
+                    <Input
+                      id="pb-guests"
+                      type="number"
+                      min={1}
+                      inputMode="numeric"
+                      value={form.guests}
+                      onChange={(e) => setForm({ ...form, guests: e.target.value })}
+                    />
                   </Field>
                 </div>
 
@@ -316,7 +360,7 @@ export function PackageBooking() {
                 <div className="flex items-center justify-between border-t border-[var(--color-border)] pt-4">
                   <div>
                     <p className="text-xs text-[var(--color-muted)]">Tổng cộng ({guests} golfer)</p>
-                    <p className="font-semibold text-xl text-[var(--color-accent)]">
+                    <p className="text-xl font-semibold text-[var(--color-accent)]">
                       {formatCurrency(total)}
                     </p>
                   </div>
@@ -336,7 +380,10 @@ export function PackageBooking() {
               </span>
               <DialogTitle className="text-xl">Đặt gói thành công!</DialogTitle>
               <p className="mt-2 text-sm text-[var(--color-muted)]">
-                Mã đơn của bạn: <span className="font-mono font-medium text-[var(--color-foreground)]">{result.code}</span>
+                Mã đơn của bạn:{' '}
+                <span className="font-mono font-medium text-[var(--color-foreground)]">
+                  {result.code}
+                </span>
               </p>
               <div className="mt-4">
                 <Badge variant={result.paid ? 'success' : 'warning'} size="md">

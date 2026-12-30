@@ -51,10 +51,13 @@ export function DesktopNav({
     };
   }, []);
 
-  const isActive = (entry: MainNavEntry) => {
-    if (path === entry.href) return true;
-    return entry.children?.some((child) => path.startsWith(child.href)) ?? false;
-  };
+  // Mỗi trang chỉ gạch chân MỘT mục: ưu tiên mục trên thanh menu trỏ đúng trang này (vd. Khuyến mãi),
+  // nếu không thì nhóm đầu tiên có link con trỏ tới trang (FAQ nằm ở hai nhóm → chỉ gạch nhóm đầu).
+  const visibleNav = MAIN_NAV.filter((entry) => lang === 'vi' || isTranslatedPath(entry.href));
+  const activeEntry =
+    visibleNav.find((entry) => path === entry.href) ??
+    visibleNav.find((entry) => entry.children?.some((child) => path.startsWith(child.href)));
+  const isActive = (entry: MainNavEntry) => entry === activeEntry;
 
   const openNow = (index: number) => {
     if (closeTimer.current) window.clearTimeout(closeTimer.current);

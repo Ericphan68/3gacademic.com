@@ -294,6 +294,19 @@ export const CATALOG_PHRASES: PhraseMap = {
     en: 'Tuesday & Friday, 18:00 – 22:00',
     ko: '매주 화·금요일, 18:00 – 22:00',
   },
+  'Ưu đãi Xuân 2027 — Golf & Ẩm thực': {
+    en: 'Spring 2027 Offer — Golf & Dining',
+    ko: '2027 봄 프로모션 — 골프 & 다이닝',
+  },
+  'Chào đón Năm Mới 2027 với bảng giá sân Lotus Golf: bóng tập từ 150.000đ/100 bóng, sân 9 hố từ 300.000đ. Ưu đãi đặc biệt khi kết hợp golf và ẩm thực tại Lotus Restaurant. Golf Night & BBQ Thứ Ba & Thứ Sáu, 18:00 – 22:00 (đăng ký trước).':
+    {
+      en: 'Welcome 2027 with the Lotus Golf price list: practice balls from 150,000 VND per 100 balls, 9-hole rounds from 300,000 VND. Special offers when you combine golf and dining at Lotus Restaurant. Golf Night & BBQ on Tuesdays and Fridays, 18:00 – 22:00 (book ahead).',
+      ko: 'Lotus Golf 요금표와 함께 2027년을 맞이하세요: 연습볼 100개 150,000동부터, 9홀 라운드 300,000동부터. Lotus Restaurant에서 골프와 식사를 함께하면 특별 혜택. 골프 나이트 & BBQ는 화요일·금요일 18:00 – 22:00 (사전 예약).',
+    },
+  'Xuân 2027 · Đặt sân qua điện thoại, Zalo': {
+    en: 'Spring 2027 · Book by phone or Zalo',
+    ko: '2027 봄 · 전화 또는 Zalo로 예약',
+  },
   'Golf Night — Sân lên đèn mỗi đêm': {
     en: 'Golf Night — The course is lit every night',
     ko: '골프 나이트 — 매일 밤 야간 조명',

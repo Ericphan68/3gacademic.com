@@ -482,7 +482,7 @@ export async function PlayPage({ lang }: { lang: SiteLang }) {
                   sizes="(min-width: 1024px) 38vw, 100vw"
                   placeholder="blur"
                   blurDataURL={BLUR_DATA_URL}
-                  className="object-cover object-[30%_center]"
+                  className="object-cover object-[25%_55%]"
                 />
               </div>
             </div>

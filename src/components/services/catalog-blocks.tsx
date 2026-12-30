@@ -202,6 +202,9 @@ export function ClubRentalCard({
   );
 }
 
+// Các poster này hiện nguyên khổ như trước (theo yêu cầu 30/12/2026); các poster khác dùng khung chung.
+const NATURAL_POSTER_PROMOS = ['km-dai-tiec-cuoi-nam', 'km-dai-tiec-theo-nhom'];
+
 export function PromoGrid({ promos, lang = 'vi' }: { promos: Promo[]; lang?: SiteLang }) {
   const items = promos.filter((p) => p.visible && isActiveUntil(p.until));
   if (!items.length) {
@@ -211,7 +214,7 @@ export function PromoGrid({ promos, lang = 'vi' }: { promos: Promo[]; lang?: Sit
     <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {items.map((promo) => (
         <Card key={promo.id} className="flex flex-col overflow-hidden">
-          {promo.image ? (
+          {promo.image && NATURAL_POSTER_PROMOS.includes(promo.id) ? (
             // Poster lấp kín bề ngang thẻ, giữ đúng tỉ lệ gốc: không viền mờ, không cắt chữ.
             <a
               href={promo.image}
@@ -227,6 +230,34 @@ export function PromoGrid({ promos, lang = 'vi' }: { promos: Promo[]; lang?: Sit
                 height={1200}
                 sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                 className="block h-auto w-full"
+                unoptimized={isUploadedImage(promo.image)}
+              />
+            </a>
+          ) : promo.image ? (
+            // Mọi poster cùng một khung theo khổ poster Combo Golf & Ẩm thực (1371 × 1148, ~6:5) để các thẻ đều nhau. Poster hiện trọn;
+            // poster khác khổ thì phần trống phủ bằng chính ảnh đó làm mờ. Bấm để xem ảnh gốc.
+            <a
+              href={promo.image}
+              target="_blank"
+              rel="noopener"
+              aria-label={UI[lang].viewPoster(promo.title)}
+              className="relative block aspect-[1371/1148] overflow-hidden bg-[var(--color-golf-950)]"
+            >
+              <Image
+                src={promo.image}
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 20vw, 50vw"
+                className="scale-110 object-cover opacity-60 blur-2xl"
+                unoptimized={isUploadedImage(promo.image)}
+                aria-hidden
+              />
+              <Image
+                src={promo.image}
+                alt={promo.title}
+                fill
+                sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                className="object-contain"
                 unoptimized={isUploadedImage(promo.image)}
               />
             </a>

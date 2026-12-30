@@ -15,23 +15,23 @@ import { buildMetadata } from '@/lib/seo';
 const P = COURSE_PRICING;
 
 export const metadata = buildMetadata({
-  title: 'Sân Golf An Phú Lotus — Bảng giá & đặt sân',
+  title: 'Lotus Golf — Bảng giá & đặt sân',
   description:
-    'Đặt & thanh toán trực tuyến các gói dịch vụ Sân Golf An Phú Lotus: gói bóng tập, sân Tee dài & Tee ngắn (9/18/36 hố), full ngày, chương trình đào tạo SGI/MSC. Áp dụng từ 07/08/2026.',
+    'Đặt & thanh toán trực tuyến các gói dịch vụ Lotus Golf: gói bóng tập, sân Tee dài & Tee ngắn (9/18/36 hố), full ngày, chương trình đào tạo SGI/MSC. Áp dụng từ 07/08/2026.',
   path: '/san-golf/an-phu-lotus',
   image: MEDIA.hero.home,
-  keywords: ['sân golf An Phú Lotus', 'đặt sân golf', 'bảng giá golf', 'thanh toán golf online'],
+  keywords: ['sân golf Lotus Golf', 'đặt sân golf', 'bảng giá golf', 'thanh toán golf online'],
 });
 
 export default function AnPhuLotusPage() {
   return (
     <>
       <PageHero
-        eyebrow="Sân Golf An Phú Lotus"
+        eyebrow="Lotus Golf"
         title="Bảng giá dịch vụ & đặt sân"
         description={`Chọn gói phù hợp và đặt sân ngay. Áp dụng từ ngày ${P.appliedFrom}. Mở cửa ${P.openHours} mỗi ngày.`}
         image={MEDIA.hero.home}
-        breadcrumbs={[{ label: 'Sân Golf', href: '/san-golf' }, { label: 'Sân Golf An Phú Lotus' }]}
+        breadcrumbs={[{ label: 'Sân Golf', href: '/san-golf' }, { label: 'Lotus Golf' }]}
         actions={
           <Button asChild variant="accent" size="lg">
             <a href="#goi-dich-vu">
@@ -62,7 +62,10 @@ export default function AnPhuLotusPage() {
             <ul className="space-y-2">
               {P.freeServices.map((s) => (
                 <li key={s} className="flex gap-2">
-                  <Check className="mt-0.5 size-4 shrink-0 text-[var(--color-accent)]" aria-hidden />
+                  <Check
+                    className="mt-0.5 size-4 shrink-0 text-[var(--color-accent)]"
+                    aria-hidden
+                  />
                   <span>{s}</span>
                 </li>
               ))}
@@ -70,7 +73,7 @@ export default function AnPhuLotusPage() {
           </InfoCard>
 
           <InfoCard icon={<Droplets className="size-5" aria-hidden />} title="Water Penalty">
-            <p className="mb-1 font-semibold text-xl text-[var(--color-accent)]">
+            <p className="mb-1 text-xl font-semibold text-[var(--color-accent)]">
               {formatCurrency(P.waterPenalty.price)}
               <span className="ml-1 text-sm font-normal text-[var(--color-muted)]">/ bóng</span>
             </p>
@@ -81,7 +84,10 @@ export default function AnPhuLotusPage() {
             <ul className="space-y-2">
               {P.prizes.map((p) => (
                 <li key={p} className="flex gap-2">
-                  <Check className="mt-0.5 size-4 shrink-0 text-[var(--color-accent)]" aria-hidden />
+                  <Check
+                    className="mt-0.5 size-4 shrink-0 text-[var(--color-accent)]"
+                    aria-hidden
+                  />
                   <span>{p}</span>
                 </li>
               ))}
@@ -102,7 +108,10 @@ export default function AnPhuLotusPage() {
               ...P.notes,
             ].map((note) => (
               <li key={note} className="flex gap-2">
-                <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[var(--color-accent)]" aria-hidden />
+                <span
+                  className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[var(--color-accent)]"
+                  aria-hidden
+                />
                 <span>{note}</span>
               </li>
             ))}
@@ -134,7 +143,15 @@ export default function AnPhuLotusPage() {
   );
 }
 
-function InfoCard({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
+function InfoCard({
+  icon,
+  title,
+  children,
+}: {
+  icon: ReactNode;
+  title: string;
+  children: ReactNode;
+}) {
   return (
     <div className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] p-6">
       <div className="mb-3 flex items-center gap-2">

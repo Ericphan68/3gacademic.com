@@ -19,7 +19,7 @@ export const AI_ACADEMY = {
   slogan: 'GREATNESS – GOLF – GLOBAL',
   tagline: 'Học Golf bằng công nghệ · Luyện tập bằng dữ liệu · Phát triển bằng năng lực thực chiến',
   intro:
-    'Mô hình đào tạo Golf thế hệ mới của hệ sinh thái An Phú Lotus — kết hợp huấn luyện viên, trí tuệ nhân tạo, dữ liệu và trải nghiệm sân thật. Không chỉ dạy bạn "đánh được Golf", mà giúp bạn hiểu chính cú đánh của mình và tiến bộ có đo lường.',
+    'Mô hình đào tạo Golf thế hệ mới của hệ sinh thái Lotus Golf — kết hợp huấn luyện viên, trí tuệ nhân tạo, dữ liệu và trải nghiệm sân thật. Không chỉ dạy bạn "đánh được Golf", mà giúp bạn hiểu chính cú đánh của mình và tiến bộ có đo lường.',
   brandMessageEn: 'Coach by human. Powered by AI. Perfected by practice.',
   brandMessageVi:
     'Golf của thế hệ mới — nơi con người huấn luyện, dữ liệu dẫn đường và AI giúp mỗi người chơi tiến bộ nhanh hơn.',
@@ -38,7 +38,16 @@ export const AI_ACADEMY = {
     { name: 'AI Golf Profile', desc: 'Xây dựng hồ sơ năng lực Golf cá nhân.' },
   ],
 
-  flow: ['Học viên', 'Camera / Sensor', 'AI', 'Dữ liệu', 'Coach', 'Bài tập cá nhân', 'Đo lại', 'Tiến bộ'],
+  flow: [
+    'Học viên',
+    'Camera / Sensor',
+    'AI',
+    'Dữ liệu',
+    'Coach',
+    'Bài tập cá nhân',
+    'Đo lại',
+    'Tiến bộ',
+  ],
 
   levels: [
     {
@@ -132,12 +141,20 @@ export const AI_ACADEMY = {
   products: [
     {
       name: 'Lotus 90 — 90 ngày để chơi Golf tốt hơn',
-      steps: ['30 ngày: Build the Foundation', '30 ngày: Build the Swing', '30 ngày: Build the Game'],
+      steps: [
+        '30 ngày: Build the Foundation',
+        '30 ngày: Build the Swing',
+        '30 ngày: Build the Game',
+      ],
       desc: 'Cuối khóa: AI Test → Coach Test → Course Test, sau đó cấp Lotus AI Golf Certificate kèm AI Performance Report.',
     },
     {
       name: 'Lotus AI Golf Camp — 3 ngày',
-      steps: ['Day 1: Assessment (AI đánh giá toàn diện)', 'Day 2: Correction (Coach + AI sửa lỗi chính)', 'Day 3: Performance (ra sân + đánh giá lại)'],
+      steps: [
+        'Day 1: Assessment (AI đánh giá toàn diện)',
+        'Day 2: Correction (Coach + AI sửa lỗi chính)',
+        'Day 3: Performance (ra sân + đánh giá lại)',
+      ],
       desc: 'Kết thúc nhận Lotus AI Golf Performance Report.',
     },
   ],

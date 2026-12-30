@@ -62,6 +62,12 @@ const T = {
   },
 } satisfies Record<SiteLang, unknown>;
 
+/**
+ * Thẻ không hiện ở trang Khuyến mãi (bỏ theo yêu cầu 30/12/2026). "Golf Night — Sân lên đèn
+ * mỗi đêm" vẫn giữ trong dữ liệu vì dải Golf Night ở trang chủ dùng nó.
+ */
+const HIDDEN_ON_OFFERS_PAGE = ['km-golf-night'];
+
 export function offersMetadata(lang: SiteLang): Metadata {
   const t = T[lang];
   return buildMetadata({
@@ -91,7 +97,10 @@ export async function OffersPage({ lang }: { lang: SiteLang }) {
         size="sm"
       />
       <Section>
-        <PromoGrid promos={catalog.promos} lang={lang} />
+        <PromoGrid
+          promos={catalog.promos.filter((p) => !HIDDEN_ON_OFFERS_PAGE.includes(p.id))}
+          lang={lang}
+        />
         <div className="mt-10 text-center">
           <Button asChild variant="accent" size="lg">
             <Link href={localePath(lang, '/dat-lich')}>

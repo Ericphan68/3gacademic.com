@@ -339,7 +339,20 @@ export const DEFAULT_CATALOG: Catalog = {
       description:
         'Nướng thả ga, chơi thoải mái dưới ánh đèn sân golf. Đặt trước 799.000đ/người, không đặt trước 899.000đ/người. Khách không chơi golf 449.000đ/người, trẻ em dưới 1,3 m giảm 50%. Nhớ đăng ký trước để bếp lên đồ nóng hổi!',
       period: 'Thứ Ba & Thứ Sáu, 18:00 – 22:00',
+      // Poster "Lotus Golf Night — Golf thả ga, nướng mê say" bản xuân 2027, khổ ngang (giá khớp nội dung thẻ, 30/12/2026).
+      image: '/images/promos/lotus-golf-night-xuan-2027-ngang.jpg',
       link: 'tel:0917999148',
+      visible: true,
+    },
+    {
+      // Poster "Bảng giá sân Lotus Golf — Chào đón Năm Mới 2027" (giá khớp bảng giá trên web, 30/12/2026).
+      id: 'km-uu-dai-xuan-2027',
+      title: 'Ưu đãi Xuân 2027 — Golf & Ẩm thực',
+      description:
+        'Chào đón Năm Mới 2027 với bảng giá sân Lotus Golf: bóng tập từ 150.000đ/100 bóng, sân 9 hố từ 300.000đ. Ưu đãi đặc biệt khi kết hợp golf và ẩm thực tại Lotus Restaurant. Golf Night & BBQ Thứ Ba & Thứ Sáu, 18:00 – 22:00 (đăng ký trước).',
+      period: 'Xuân 2027 · Đặt sân qua điện thoại, Zalo',
+      image: '/images/promos/bang-gia-nam-moi-2027-ngang.jpg',
+      link: '/choi-golf#bang-gia',
       visible: true,
     },
     {
@@ -400,7 +413,8 @@ export const DEFAULT_CATALOG: Catalog = {
       image: '/images/promos/tet-duong-lich-2027.jpg',
       link: '/dat-lich',
       until: '2027-01-01',
-      visible: true,
+      // Bỏ khỏi trang theo yêu cầu 30/12/2026.
+      visible: false,
     },
     {
       id: 'km-golden-hour',
@@ -419,7 +433,8 @@ export const DEFAULT_CATALOG: Catalog = {
         'Mỗi thứ Tư, ra sân một vòng 9 hố chỉ 200.000đ/người. Thỏa sức chơi golf, lan tỏa niềm vui!',
       period: 'Thứ 4 hằng tuần, 09:00 – 15:00',
       image: '/images/promos/ngay-thu-tu-2027.jpg',
-      visible: true,
+      // Bỏ khỏi trang theo yêu cầu 30/12/2026.
+      visible: false,
     },
     {
       id: 'km-gio-vang-luyen-tap',
@@ -428,7 +443,8 @@ export const DEFAULT_CATALOG: Catalog = {
         'Thứ 2 đến thứ 6, trong khung 09:00 – 15:00: gói 100 bóng tập chỉ 150.000đ. Ưu đãi tập luyện mỗi ngày.',
       period: 'Thứ 2 – Thứ 6, 09:00 – 15:00',
       image: '/images/promos/gio-vang-luyen-tap.jpg',
-      visible: true,
+      // Bỏ khỏi trang theo yêu cầu 30/12/2026.
+      visible: false,
     },
     // Chương trình mẫu cũ — tạm ẩn vì trùng tên "Giờ vàng"; bật lại trong Admin nếu cần.
     {

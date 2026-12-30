@@ -16,7 +16,7 @@ export const metadata = buildMetadata({
     'Danh sách các sân golf của Lotus. Xem thông tin, bảng giá dịch vụ và đặt sân trực tuyến.',
   path: '/san-golf',
   image: MEDIA.hero.home,
-  keywords: ['sân golf', 'sân golf An Phú Lotus', 'đặt sân golf'],
+  keywords: ['sân golf', 'sân golf Lotus Golf', 'đặt sân golf'],
 });
 
 /** Danh sách sân golf. Thêm sân mới → thêm một mục vào mảng này. */
@@ -86,7 +86,10 @@ export default function GolfCoursesPage() {
 
                 <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-accent)]">
                   Xem bảng giá & đặt sân
-                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                  <ArrowRight
+                    className="size-4 transition-transform group-hover:translate-x-0.5"
+                    aria-hidden
+                  />
                 </span>
               </div>
             </Link>

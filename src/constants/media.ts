@@ -33,18 +33,18 @@ const LOTUS = {
   playBanner: '/images/lotus/banner-choi-golf.jpg',
   /** Banner trang Khuyến mãi: nữ golfer kéo xe gậy trên fairway, khổ 3:1 (ảnh 30/12/2026). */
   offersBanner: '/images/lotus/banner-khuyen-mai.jpg',
-  /** Banner trang Liên hệ: "Hẹn gặp bạn trên sân golf", bóng và gậy putter, đã có chữ và hotline, khổ 3:1 (ảnh 30/12/2026). */
-  contactBanner: '/images/lotus/banner-lien-he.jpg',
-  /** Banner trang Khám phá & tin tức: gậy driver chạm bóng trên tee, đã có chữ sẵn, khổ 3:1 (ảnh 30/12/2026). */
-  discoverBanner: '/images/lotus/banner-kham-pha.jpg',
+  /** Banner trang Liên hệ: "Hẹn gặp bạn trên sân golf", bóng và gậy putter, đã có chữ và hotline, khổ 3:1 (bản mới 30/12/2026). */
+  contactBanner: '/images/lotus/banner-lien-he-v2.jpg',
+  /** Banner trang Khám phá & tin tức: gậy driver chạm bóng trên tee, đã có chữ sẵn, khổ 3:1 (bản mới 30/12/2026). */
+  discoverBanner: '/images/lotus/banner-kham-pha-v2.jpg',
   /** Hai nữ golfer trên sân, một người đang swing (ảnh 30/12/2026, dọc 4:5). */
   ladiesSwing: '/images/lotus/hai-nu-golfer.jpg',
   /** Golfer nam vung gậy lúc hoàng hôn, phía sau là Landmark 81 (1920×1080). */
   golferSunset: '/images/lotus/golfer-nam-hoang-hon.jpg',
   /** Cảnh Golf Night: tiệc nướng, golfer dưới đèn sân, cắt từ poster 29/12 (bỏ phần chữ, 1240×1440). */
   golfNight: '/images/lotus/golf-night-canh-dem.jpg',
-  /** Sân tập mái che bên hồ lúc hoàng hôn, hai golfer trên thảm tập (1672×941, ảnh 30/12/2026). */
-  rangeSunset: '/images/lotus/san-tap-hoang-hon.jpg',
+  /** Sân tập mái che bên hồ, hai golfer trên thảm tập, ảnh chụp thật (1200×1600, thay ảnh hoàng hôn 30/12/2026). */
+  rangeSunset: '/images/lotus/san-tap-mai-che-hai-golfer.jpg',
   /** Sơ đồ 3D sân 9 hố Lotus Golf, hố 1–9 và mũi tên hướng đánh (758×1208, ảnh 30/12/2026). */
   courseMap: '/images/lotus/so-do-san-9-ho.jpg',
 } as const;

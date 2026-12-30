@@ -12,12 +12,12 @@ import type { BookingExperienceType } from '@/types';
 export const metadata = buildMetadata({
   title: 'Bảng giá & Đăng ký gói',
   description:
-    'Các gói dịch vụ Sân Golf An Phú Lotus học viên có thể đăng ký: gói bóng tập, sân tập Tee dài và Tee ngắn (9/18/36 hố), dịch vụ full ngày, chương trình trải nghiệm SGI/MSC. Đăng ký để chọn ngày giờ và thanh toán. Áp dụng từ 07/08/2026.',
+    'Các gói dịch vụ Lotus Golf học viên có thể đăng ký: gói bóng tập, sân tập Tee dài và Tee ngắn (9/18/36 hố), dịch vụ full ngày, chương trình trải nghiệm SGI/MSC. Đăng ký để chọn ngày giờ và thanh toán. Áp dụng từ 07/08/2026.',
   path: '/bang-gia',
   keywords: [
     'bảng giá golf',
     'đăng ký gói golf',
-    'giá sân golf An Phú Lotus',
+    'bảng giá Lotus Golf',
     'giá bóng tập golf',
     'trải nghiệm golf SGI MSC',
   ],
@@ -249,7 +249,7 @@ export default function PricingPage() {
   return (
     <>
       <PageHero
-        eyebrow="Sân Golf An Phú Lotus"
+        eyebrow="Lotus Golf"
         title="Các gói dịch vụ & đăng ký"
         description="Chọn gói phù hợp rồi bấm “Đăng ký” để chọn ngày giờ và thanh toán. Áp dụng từ 07/08/2026 cho đến khi có thông báo mới; giá đã bao gồm các quyền lợi kèm theo trong từng gói."
         image={MEDIA.hero.membership}
@@ -306,7 +306,10 @@ export default function PricingPage() {
                 {group.bullets ? (
                   <ul className="mt-6 space-y-2 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] p-6">
                     {group.bullets.map((bullet) => (
-                      <li key={bullet} className="flex gap-3 leading-relaxed text-[var(--color-muted)]">
+                      <li
+                        key={bullet}
+                        className="flex gap-3 leading-relaxed text-[var(--color-muted)]"
+                      >
                         <span
                           className="mt-2.5 size-1.5 shrink-0 rounded-full bg-[var(--color-champagne-400)]"
                           aria-hidden
@@ -331,8 +334,8 @@ export default function PricingPage() {
             <div>
               <h2 className="text-xl">Sẵn sàng ra sân?</h2>
               <p className="mt-1 text-sm text-[var(--color-golf-800)]">
-                Đăng ký gói để chọn ngày giờ và giữ chỗ. Thanh toán linh hoạt: ví, MoMo, VNPay, thẻ, chuyển
-                khoản hoặc tại quầy.
+                Đăng ký gói để chọn ngày giờ và giữ chỗ. Thanh toán linh hoạt: ví, MoMo, VNPay, thẻ,
+                chuyển khoản hoặc tại quầy.
               </p>
             </div>
             <Button asChild variant="accent" size="lg" className="shrink-0">
@@ -363,9 +366,7 @@ function PriceCard({ item }: { item: PriceItem }) {
       {item.meta ? <p className="mt-1 text-xs text-[var(--color-muted)]">{item.meta}</p> : null}
 
       {item.price ? (
-        <p className="mt-3 font-semibold text-2xl text-[var(--color-accent)]">
-          {item.price}
-        </p>
+        <p className="mt-3 text-2xl font-semibold text-[var(--color-accent)]">{item.price}</p>
       ) : null}
 
       {item.description ? (

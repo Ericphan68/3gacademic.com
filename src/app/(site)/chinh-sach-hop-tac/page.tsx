@@ -4,13 +4,13 @@ import { buildMetadata } from '@/lib/seo';
 export const metadata = buildMetadata({
   title: 'Chính sách hợp tác và quyền lợi',
   description:
-    'Chính sách hợp tác và quyền lợi của Câu lạc bộ Golf An Phú Lotus dành cho huấn luyện viên, ban điều hành CLB địa phương, đối tác giới thiệu khách và hội viên.',
+    'Chính sách hợp tác và quyền lợi của Câu lạc bộ Lotus Golf dành cho huấn luyện viên, ban điều hành CLB địa phương, đối tác giới thiệu khách và hội viên.',
   path: '/chinh-sach-hop-tac',
   keywords: [
     'chính sách hợp tác golf',
     'quyền lợi huấn luyện viên golf',
     'thẻ thành viên golf',
-    'An Phú Lotus Golf Club',
+    'Lotus Golf Club',
   ],
 });
 
@@ -60,7 +60,7 @@ const SECTIONS: LegalSection[] = [
   {
     heading: 'Chính sách dành cho Chủ tịch và Ban điều hành câu lạc bộ golf địa phương',
     bullets: [
-      'Được giảm 50% phí sân 9 hố khi tham gia chơi, tập golf tại An Phú Lotus.',
+      'Được giảm 50% phí sân 9 hố khi tham gia chơi, tập golf tại Lotus Golf.',
       'Khi đi cùng khách hàng hoặc tổ chức booking cho khách: miễn phí phí sân theo chương trình áp dụng cho huấn luyện viên và booking trước.',
       'Hưởng lợi tức từ 10% trên doanh thu phát sinh khi khách đăng ký tham gia 9 hố, 18 hố. Lợi tức được trả thẳng vào tài khoản Chủ tịch hoặc câu lạc bộ theo cam kết đã ký kết.',
       'Phối hợp cùng Ban Quản lý sân trong công tác phát triển hội viên và tổ chức sự kiện.',
@@ -139,7 +139,7 @@ export default function PartnershipPolicyPage() {
     <LegalPage
       title="Chính sách hợp tác và quyền lợi"
       breadcrumbLabel="Chính sách hợp tác"
-      intro="Câu lạc bộ Golf An Phú Lotus — “Kết nối cộng đồng, Nâng tầm trải nghiệm, Đồng hành phát triển.” Chính sách này nêu rõ quyền lợi, trách nhiệm và điều kiện tham gia dành cho huấn luyện viên, ban điều hành câu lạc bộ địa phương, đối tác giới thiệu khách và hội viên."
+      intro="Câu lạc bộ Lotus Golf — “Kết nối cộng đồng, Nâng tầm trải nghiệm, Đồng hành phát triển.” Chính sách này nêu rõ quyền lợi, trách nhiệm và điều kiện tham gia dành cho huấn luyện viên, ban điều hành câu lạc bộ địa phương, đối tác giới thiệu khách và hội viên."
       updatedAt="07/08/2026"
       sections={SECTIONS}
     />
