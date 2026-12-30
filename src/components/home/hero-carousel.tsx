@@ -21,6 +21,12 @@ const AUTOPLAY_MS = 7000;
 const MAX_COVER_STRETCH = 1.25;
 
 /**
+ * Poster rộng hơn khung thì phóng phủ sẽ cắt hai mép trái/phải — nơi thường đặt logo.
+ * Chỉ cho cắt tối đa 3% chiều ngang; rộng hơn nữa → hiện trọn ảnh như trên.
+ */
+const MAX_SIDE_CROP = 1.03;
+
+/**
  * Banner lớn trang chủ: trượt tự động, có mũi tên, chấm chuyển slide,
  * vuốt trên điện thoại và phím ←/→. Dừng khi rê chuột/focus và khi người
  * dùng bật "giảm chuyển động".
@@ -172,7 +178,8 @@ function Slide({
     hasText ||
     (imageRatio > 0 &&
       frameRatio > 0 &&
-      Math.max(imageRatio / frameRatio, frameRatio / imageRatio) <= MAX_COVER_STRETCH);
+      Math.max(imageRatio / frameRatio, frameRatio / imageRatio) <= MAX_COVER_STRETCH &&
+      imageRatio / frameRatio <= MAX_SIDE_CROP);
 
   const image = (
     <>

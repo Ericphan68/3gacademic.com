@@ -42,6 +42,16 @@ export const TILE_COUNT = 4;
 export const DEFAULT_HOME_BANNERS: HomeBanners = {
   slides: [
     {
+      // Banner năm mới (đã có chữ) thay cho banner địa chỉ ở vị trí đầu, theo yêu cầu 30/12/2026.
+      id: 'slide-chao-mung-2027',
+      image: MEDIA.lotus.newYear2027Banner,
+      title: '',
+      subtitle: 'Lotus Golf — Chào mừng 2027. Xem ưu đãi',
+      buttonText: '',
+      link: '/khuyen-mai',
+      visible: true,
+    },
+    {
       // Ảnh đã có sẵn chữ địa chỉ → để trống tiêu đề: hiện trọn ảnh, cả banner bấm được.
       id: 'slide-dia-chi',
       image: MEDIA.lotus.addressBanner,
@@ -50,7 +60,8 @@ export const DEFAULT_HOME_BANNERS: HomeBanners = {
       buttonText: '',
       // Bấm banner địa chỉ → mở thẳng Google Maps (điện thoại tự bật ứng dụng Maps).
       link: CONTACT.mapUrl,
-      visible: true,
+      // Tạm ẩn từ 30/12/2026: banner "Chào mừng 2027" thay vào vị trí này.
+      visible: false,
     },
     {
       id: 'slide-san-9-ho',
@@ -79,7 +90,8 @@ export const DEFAULT_HOME_BANNERS: HomeBanners = {
       subtitle: 'Thuê bộ gậy đầy đủ ngay tại sân — chỉ cần đến và chơi.',
       buttonText: 'Xem bảng giá',
       link: '/choi-golf',
-      visible: true,
+      // Ẩn theo yêu cầu 30/12/2026: bỏ slide "Không cần mang gậy" khỏi trang chủ.
+      visible: false,
     },
     {
       // Banner đã có sẵn chữ (logo, "Hương vị Việt bên hồ sen", địa chỉ, số đặt bàn) → để trống tiêu đề.

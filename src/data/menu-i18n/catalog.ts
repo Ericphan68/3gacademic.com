@@ -404,6 +404,10 @@ export const CATALOG_PHRASES: PhraseMap = {
     },
   'Món đặc biệt': { en: 'Signature Dishes', ko: '시그니처 요리' },
   Combo: { en: 'Combo', ko: '콤보' },
+  'Lotus Golf — Chào mừng 2027. Xem ưu đãi': {
+    en: 'Lotus Golf — Welcome 2027. See our offers',
+    ko: 'Lotus Golf — 2027년을 환영합니다. 프로모션 보기',
+  },
   'Lotus Golf — Số 9 Liên Phường, Bình Trưng, TP. Hồ Chí Minh. Xem đường đi': {
     en: 'Lotus Golf — 9 Lien Phuong, Binh Trung, Ho Chi Minh City. Get directions',
     ko: 'Lotus Golf — 호치민시 빈쯩 리엔프엉 9번지. 오시는 길 보기',
