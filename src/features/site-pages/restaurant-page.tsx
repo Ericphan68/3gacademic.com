@@ -4,7 +4,7 @@ import Image from 'next/image';
 
 import { PageHero } from '@/components/common/page-hero';
 import { Section, SectionHeader } from '@/components/common/section';
-import { MenuSection } from '@/components/services/catalog-blocks';
+import { MenuSection, RESTAURANT_MENU_FALLBACK_IMAGE } from '@/components/services/catalog-blocks';
 import { Button } from '@/components/ui/button';
 import { BLUR_DATA_URL, MEDIA } from '@/constants/media';
 import { isUploadedImage } from '@/data/home-banners';
@@ -667,7 +667,12 @@ export async function RestaurantPage({ lang }: { lang: SiteLang }) {
           title={t.menuTitle}
           description={t.menuDescription}
         />
-        <MenuSection menu={menu} withNav lang={lang} />
+        <MenuSection
+          menu={menu}
+          withNav
+          lang={lang}
+          fallbackImage={RESTAURANT_MENU_FALLBACK_IMAGE}
+        />
         <p className="mt-10 rounded-[var(--radius-lg)] bg-[var(--color-surface-raised)] p-5 text-sm text-[var(--color-muted)]">
           {t.menuNote(contact.hotline)}
         </p>

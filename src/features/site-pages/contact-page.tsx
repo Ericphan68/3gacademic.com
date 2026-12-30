@@ -25,6 +25,7 @@ import { getContactSettings } from '@/server/services/settingsService';
 const T = {
   vi: {
     metaTitle: 'Liên hệ',
+    bannerAlt: 'Liên hệ Lotus Golf — Hẹn gặp bạn trên sân golf. Hotline / Zalo: 0917 999 148',
     metaDescription:
       'Thông tin liên hệ Lotus Golf Center: địa chỉ, hotline, Zalo, email, giờ mở cửa 06:00–22:00 và hướng dẫn đỗ xe. Gửi câu hỏi trực tiếp qua biểu mẫu liên hệ.',
     keywords: ['liên hệ Lotus Golf Center', 'địa chỉ sân tập golf', 'hotline golf'],
@@ -57,6 +58,7 @@ const T = {
   },
   en: {
     metaTitle: 'Contact us',
+    bannerAlt: 'Contact Lotus Golf — see you on the golf course. Hotline / Zalo: 0917 999 148',
     metaDescription:
       'Contact Lotus Golf Center: address, hotline, Zalo, email, opening hours 06:00–22:00 and parking information. Send us your questions directly through the contact form.',
     keywords: [
@@ -94,6 +96,7 @@ const T = {
   },
   ko: {
     metaTitle: '문의하기',
+    bannerAlt: 'Lotus Golf 문의 — 골프 코스에서 만나요. 핫라인 / Zalo: 0917 999 148',
     metaDescription:
       'Lotus Golf Center 연락처: 주소, 핫라인, Zalo, 이메일, 영업시간 06:00–22:00, 주차 안내. 문의 양식으로 궁금한 점을 바로 보내 주세요.',
     keywords: ['Lotus Golf Center 문의', '호치민 골프 연습장 주소', '호치민 골프 핫라인'],
@@ -178,6 +181,7 @@ export async function ContactPage({ lang }: { lang: SiteLang }) {
         title={t.title}
         description={t.description}
         image={MEDIA.hero.contact}
+        banner={{ src: MEDIA.lotus.contactBanner, width: 2000, height: 667, alt: t.bannerAlt }}
         breadcrumbs={[{ label: t.breadcrumb }]}
         size="sm"
         lang={lang}

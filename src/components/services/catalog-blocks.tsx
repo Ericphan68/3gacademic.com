@@ -296,11 +296,14 @@ export function MenuSection({
   limit,
   withNav = false,
   lang = 'vi',
+  fallbackImage = MENU_FALLBACK_IMAGE,
 }: {
   menu: MenuItem[];
   limit?: number;
   withNav?: boolean;
   lang?: SiteLang;
+  /** Ảnh cho món chưa có ảnh riêng. */
+  fallbackImage?: string;
 }) {
   const items = menu.filter((m) => m.visible).slice(0, limit);
   const categories = [...new Set(items.map((m) => m.category))];
@@ -344,7 +347,7 @@ export function MenuSection({
                     key={item.id}
                     className="flex gap-4 border-b border-dashed border-[var(--color-border)] py-4"
                   >
-                    <MenuThumb item={item} />
+                    <MenuThumb item={item} fallbackImage={fallbackImage} />
                     <MenuItemText item={item} lang={lang} />
                   </li>
                 ))}
@@ -357,19 +360,17 @@ export function MenuSection({
   );
 }
 
-/** Ảnh món (vuông). Chưa có ảnh → ô chờ có logo hoa sen, giữ thực đơn đều hàng. */
-function MenuThumb({ item }: { item: MenuItem }) {
+/** Logo nền xanh (400×400) cho món chưa có ảnh: Lotus Golf (mặc định, trang Cà phê) và Lotus Restaurant. */
+const MENU_FALLBACK_IMAGE = '/images/logo-lotus-golf-nen-xanh.jpg';
+export const RESTAURANT_MENU_FALLBACK_IMAGE = '/images/logo-lotus-restaurant-nen-xanh.jpg';
+
+/** Ảnh món (vuông). Chưa có ảnh → logo nền xanh, giữ thực đơn đều hàng. */
+function MenuThumb({ item, fallbackImage }: { item: MenuItem; fallbackImage: string }) {
   const box = 'relative size-20 shrink-0 overflow-hidden rounded-[var(--radius-md)] sm:size-24';
   if (!item.image) {
     return (
-      <div className={cn(box, 'grid place-items-center bg-[var(--color-accent)]/8')} aria-hidden>
-        <Image
-          src="/images/logo-mark-green.png"
-          alt=""
-          width={40}
-          height={40}
-          className="size-9 opacity-30 sm:size-10"
-        />
+      <div className={cn(box, 'bg-[var(--color-golf-900)]')} aria-hidden>
+        <Image src={fallbackImage} alt="" fill sizes="96px" className="object-cover" />
       </div>
     );
   }

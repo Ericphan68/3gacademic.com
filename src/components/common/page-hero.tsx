@@ -21,6 +21,7 @@ export function PageHero({
   children,
   lang = 'vi',
   banner,
+  bannerTextHidden = false,
 }: {
   lang?: SiteLang;
   eyebrow?: string;
@@ -37,6 +38,11 @@ export function PageHero({
    * không chồng chữ lên. Tiêu đề, mô tả và nút chuyển xuống ngay dưới banner.
    */
   banner?: { src: string; width: number; height: number; alt: string };
+  /**
+   * Banner đã có đủ tiêu đề và khẩu hiệu: chỉ giữ đường dẫn (breadcrumb), tiêu đề h1 ẩn
+   * cho Google và trình đọc màn hình. Trang tự đặt nội dung ngay dưới banner.
+   */
+  bannerTextHidden?: boolean;
 }) {
   if (banner) {
     return (
@@ -56,26 +62,36 @@ export function PageHero({
             className="object-cover"
           />
         </div>
-        <div className="container-lotus py-8 md:py-10">
-          <div className={cn('max-w-3xl', align === 'center' && 'mx-auto text-center')}>
-            <Breadcrumbs items={breadcrumbs} className="mb-4" lang={lang} />
-            {eyebrow ? <p className="eyebrow mb-2 text-[13px] font-bold">{eyebrow}</p> : null}
-            <h1 className="text-3xl md:text-4xl lg:text-5xl">{title}</h1>
-            {description ? (
-              <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-[var(--color-muted)] md:text-lg">
-                {description}
-              </p>
-            ) : null}
-            {actions ? (
-              <div
-                className={cn('mt-6 flex flex-wrap gap-3', align === 'center' && 'justify-center')}
-              >
-                {actions}
-              </div>
-            ) : null}
-            {children}
+        {bannerTextHidden ? (
+          <div className="container-lotus pt-5">
+            <Breadcrumbs items={breadcrumbs} lang={lang} />
+            <h1 className="sr-only">{title}</h1>
           </div>
-        </div>
+        ) : (
+          <div className="container-lotus py-8 md:py-10">
+            <div className={cn('max-w-3xl', align === 'center' && 'mx-auto text-center')}>
+              <Breadcrumbs items={breadcrumbs} className="mb-4" lang={lang} />
+              {eyebrow ? <p className="eyebrow mb-2 text-[13px] font-bold">{eyebrow}</p> : null}
+              <h1 className="text-3xl md:text-4xl lg:text-5xl">{title}</h1>
+              {description ? (
+                <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-[var(--color-muted)] md:text-lg">
+                  {description}
+                </p>
+              ) : null}
+              {actions ? (
+                <div
+                  className={cn(
+                    'mt-6 flex flex-wrap gap-3',
+                    align === 'center' && 'justify-center',
+                  )}
+                >
+                  {actions}
+                </div>
+              ) : null}
+              {children}
+            </div>
+          </div>
+        )}
       </section>
     );
   }

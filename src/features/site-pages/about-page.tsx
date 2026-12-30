@@ -1,4 +1,4 @@
-import { ArrowRight, Quote } from 'lucide-react';
+import { ArrowRight, Check, Maximize2, Quote } from 'lucide-react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -42,7 +42,21 @@ const T = {
     storyEyebrow: 'Câu chuyện thương hiệu',
     storyTitle: 'Vì sao Lotus ra đời',
     story: BRAND_STORY.map((b) => ({ heading: b.heading, body: b.body })),
-    storyImageAlt: 'Golfer vung gậy trên sân Lotus Golf lúc hoàng hôn, phía xa là các toà nhà thành phố',
+    storyImageAlt:
+      'Golfer vung gậy trên sân Lotus Golf lúc hoàng hôn, phía xa là các toà nhà thành phố',
+    mapEyebrow: 'Sơ đồ sân Lotus Golf',
+    mapTitle: 'Sân 9 hố bao quanh mặt hồ',
+    mapText:
+      'Xem trước đường bóng trước khi ra sân: 9 hố của Lotus Golf nối tiếp nhau giữa các hồ nước, có lối đi đá và cây xanh bao quanh.',
+    mapPoints: [
+      'Các hố đánh số từ 1 đến 9 theo thứ tự chơi',
+      'Mũi tên chỉ hướng đánh từ khu phát bóng đến green',
+      'Hồ nước và lối đi đá bao quanh từng hố',
+    ],
+    mapPrices: 'Xem giá ra sân',
+    mapZoom: 'Phóng to sơ đồ',
+    mapAlt:
+      'Sơ đồ 3D sân 9 hố Lotus Golf: các hố đánh số 1 đến 9 nằm giữa các hồ nước, mũi tên chỉ hướng đánh từ khu phát bóng đến green',
     stats: ABOUT_STATS.map((s) => ({ value: s.value, label: s.label })),
     vision: 'Tầm nhìn',
     visionText: VISION_MISSION.vision,
@@ -115,7 +129,21 @@ const T = {
         body: 'Our management system handles the repetitive work: bookings, check-in, remembering your preferences and tracking your lesson progress. That frees our team for the one thing machines can’t do — genuinely caring for every guest.',
       },
     ],
-    storyImageAlt: 'A golfer swinging on the Lotus Golf course at sunset, with the city skyline behind',
+    storyImageAlt:
+      'A golfer swinging on the Lotus Golf course at sunset, with the city skyline behind',
+    mapEyebrow: 'Lotus Golf course map',
+    mapTitle: 'Nine holes set around the lakes',
+    mapText:
+      'Plan your round before you tee off: the nine holes of Lotus Golf run between the lakes, framed by stone paths and greenery.',
+    mapPoints: [
+      'Holes numbered 1 to 9 in order of play',
+      'Arrows show the line of play from tee to green',
+      'Lakes and stone paths surround every hole',
+    ],
+    mapPrices: 'See round prices',
+    mapZoom: 'Enlarge the map',
+    mapAlt:
+      'A 3D map of the Lotus Golf 9-hole course: holes numbered 1 to 9 between the lakes, with arrows showing the line of play from tee to green',
     stats: [
       { value: '06:00–22:00', label: 'Open every day' },
       { value: '48', label: 'Two-level hitting bays' },
@@ -325,6 +353,19 @@ const T = {
       },
     ],
     storyImageAlt: '해 질 녘 Lotus Golf 코스에서 스윙하는 골퍼와 멀리 보이는 도시 스카이라인',
+    mapEyebrow: 'Lotus Golf 코스 맵',
+    mapTitle: '호수를 따라 이어지는 9홀',
+    mapText:
+      '라운드 전에 코스를 미리 살펴보세요. Lotus Golf의 9홀은 호수 사이로 이어지며, 돌길과 나무가 둘러싸고 있습니다.',
+    mapPoints: [
+      '플레이 순서대로 1번부터 9번 홀까지 번호 표시',
+      '화살표는 티에서 그린까지의 공략 방향',
+      '모든 홀을 둘러싼 호수와 돌길',
+    ],
+    mapPrices: '라운드 요금 보기',
+    mapZoom: '맵 크게 보기',
+    mapAlt:
+      'Lotus Golf 9홀 코스 3D 맵: 호수 사이에 1번부터 9번까지 번호가 매겨진 홀과 티에서 그린까지의 방향을 보여주는 화살표',
     stats: [
       { value: '06:00–22:00', label: '매일 운영' },
       { value: '48', label: '2층 타석' },
@@ -503,6 +544,7 @@ const T = {
   {
     story: { heading: string; body: string }[];
     stats: { value: string; label: string }[];
+    mapPoints: string[];
     values: TitleBody[];
     philosophy: TitleBody[];
     tech: TitleBody[];
@@ -547,14 +589,14 @@ export function AboutPage({ lang }: { lang: SiteLang }) {
         <div className="grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
           <div>
             <p className="eyebrow mb-3">{t.storyEyebrow}</p>
-            <h2 className="text-3xl md:text-4xl lg:text-[2.75rem]">{t.storyTitle}</h2>
+            <h2 className="text-[1.75rem] md:text-[2.25rem] lg:text-[2.5rem]">{t.storyTitle}</h2>
             <span className="mt-6 block h-px w-16 bg-[var(--color-champagne-400)]" aria-hidden />
 
             <ol className="mt-8 space-y-9">
               {t.story.map((block, index) => (
                 <Reveal key={block.heading} as="li" delay={index * 0.06}>
                   <div className="grid grid-cols-[3rem_1fr] gap-4">
-                    <span className="font-semibold text-3xl leading-none text-[var(--color-champagne-500)]">
+                    <span className="text-3xl leading-none font-semibold text-[var(--color-champagne-500)]">
                       {num(index)}
                     </span>
                     <div>
@@ -565,6 +607,21 @@ export function AboutPage({ lang }: { lang: SiteLang }) {
                 </Reveal>
               ))}
             </ol>
+
+            {/* Bốn chỉ số ngay dưới mục 03, thẳng hàng với phần chữ */}
+            <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-champagne-300)]/40 bg-[var(--color-champagne-300)]/20 shadow-[var(--shadow-lift)] sm:ml-16">
+              {t.stats.map((stat) => (
+                <div key={stat.label} className="bg-[var(--color-golf-900)] px-5 py-5">
+                  <dt className="sr-only">{stat.label}</dt>
+                  <dd>
+                    <p className="text-2xl leading-tight font-semibold text-[var(--color-champagne-300)] md:text-3xl">
+                      {stat.value}
+                    </p>
+                    <p className="mt-1 text-sm text-[var(--color-golf-100)]">{stat.label}</p>
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
           <div className="lg:pt-10">
@@ -580,25 +637,68 @@ export function AboutPage({ lang }: { lang: SiteLang }) {
                   className="object-cover object-[32%_center]"
                 />
               </div>
-
-              {/* Chỉ số nổi trên ảnh, nền xanh đậm như bảng giá Chơi golf */}
-              <dl className="relative -mt-16 mx-4 grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-champagne-300)]/40 bg-[var(--color-champagne-300)]/20 shadow-[var(--shadow-lift)] sm:mx-8">
-                {t.stats.map((stat) => (
-                  <div key={stat.label} className="bg-[var(--color-golf-900)] px-5 py-5">
-                    <dt className="sr-only">{stat.label}</dt>
-                    <dd>
-                      <p className="font-semibold text-2xl leading-tight text-[var(--color-champagne-300)] md:text-3xl">
-                        {stat.value}
-                      </p>
-                      <p className="mt-1 text-sm text-[var(--color-golf-100)]">{stat.label}</p>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
             </div>
           </div>
         </div>
       </Section>
+
+      {/* Sơ đồ sân 9 hố — khách thấy ngay sân trông thế nào, ngay sau câu chuyện thương hiệu */}
+      <section id="so-do-san" className="section-y scroll-mt-20 bg-[var(--color-lotus-white)]">
+        <div className="container-lotus grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+          <div className="max-w-xl">
+            <p className="eyebrow mb-3">{t.mapEyebrow}</p>
+            <h2 className="text-[1.75rem] md:text-[2.25rem] lg:text-[2.5rem]">{t.mapTitle}</h2>
+            <span className="mt-6 block h-px w-16 bg-[var(--color-champagne-400)]" aria-hidden />
+            <p className="mt-6 leading-relaxed text-[var(--color-muted)] md:text-[17px]">
+              {t.mapText}
+            </p>
+            <ul className="mt-6 space-y-3 text-[15px] text-[var(--color-foreground)]">
+              {t.mapPoints.map((point) => (
+                <li key={point} className="flex gap-3">
+                  <Check
+                    className="mt-0.5 size-4 shrink-0 text-[var(--color-champagne-600)]"
+                    aria-hidden
+                  />
+                  {point}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild variant="accent">
+                <Link href={href('/choi-golf#bang-gia')}>
+                  {t.mapPrices}
+                  <ArrowRight aria-hidden />
+                </Link>
+              </Button>
+              <Button asChild variant="outline">
+                <a href={MEDIA.lotus.courseMap} target="_blank" rel="noopener">
+                  <Maximize2 aria-hidden />
+                  {t.mapZoom}
+                </a>
+              </Button>
+            </div>
+          </div>
+
+          <a
+            href={MEDIA.lotus.courseMap}
+            target="_blank"
+            rel="noopener"
+            aria-label={t.mapZoom}
+            className="group mx-auto block w-full max-w-[30rem] overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-champagne-200)] bg-[#fdf2ea] shadow-[var(--shadow-lift)]"
+          >
+            <Image
+              src={MEDIA.lotus.courseMap}
+              alt={t.mapAlt}
+              width={758}
+              height={1208}
+              sizes="(min-width: 1024px) 30rem, 92vw"
+              placeholder="blur"
+              blurDataURL={BLUR_DATA_URL}
+              className="block h-auto w-full transition-transform duration-700 group-hover:scale-[1.02] motion-reduce:transition-none"
+            />
+          </a>
+        </div>
+      </section>
 
       {/* Tầm nhìn & sứ mệnh */}
       <section className="relative isolate overflow-hidden bg-[var(--color-golf-900)] text-[var(--color-ivory)]">
@@ -624,7 +724,7 @@ export function AboutPage({ lang }: { lang: SiteLang }) {
               <Reveal key={item.title} delay={index * 0.08}>
                 <div className="text-center md:px-10 lg:px-16">
                   <p className="eyebrow mb-4 text-[var(--color-champagne-300)]">{item.title}</p>
-                  <p className="font-semibold text-xl leading-relaxed text-[var(--color-ivory)] md:text-2xl">
+                  <p className="text-xl leading-relaxed font-semibold text-[var(--color-ivory)] md:text-2xl">
                     {item.text}
                   </p>
                 </div>
@@ -647,10 +747,13 @@ export function AboutPage({ lang }: { lang: SiteLang }) {
             <Reveal key={value.title} delay={Math.min(index * 0.05, 0.25)}>
               <div className="group h-full rounded-[var(--radius-lg)] border border-[var(--color-champagne-200)] bg-white p-7 transition-shadow duration-300 hover:shadow-[var(--shadow-lift)]">
                 <div className="flex items-baseline justify-between gap-4">
-                  <span className="font-semibold text-4xl leading-none text-[var(--color-champagne-500)]">
+                  <span className="text-4xl leading-none font-semibold text-[var(--color-champagne-500)]">
                     {num(index)}
                   </span>
-                  <span className="h-px flex-1 bg-[var(--color-champagne-200)] transition-colors group-hover:bg-[var(--color-champagne-400)]" aria-hidden />
+                  <span
+                    className="h-px flex-1 bg-[var(--color-champagne-200)] transition-colors group-hover:bg-[var(--color-champagne-400)]"
+                    aria-hidden
+                  />
                 </div>
                 <h3 className="mt-5 text-xl text-[var(--color-golf-800)]">{value.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--color-muted)]">
@@ -687,12 +790,14 @@ export function AboutPage({ lang }: { lang: SiteLang }) {
               {t.philosophy.map((item, index) => (
                 <Reveal key={item.title} as="li" delay={index * 0.07}>
                   <div className="grid grid-cols-[2.75rem_1fr] gap-4 py-6">
-                    <span className="flex size-10 items-center justify-center rounded-full bg-[var(--color-golf-900)] font-semibold text-base text-[var(--color-champagne-300)]">
+                    <span className="flex size-10 items-center justify-center rounded-full bg-[var(--color-golf-900)] text-base font-semibold text-[var(--color-champagne-300)]">
                       {index + 1}
                     </span>
                     <div>
                       <h3 className="text-lg">{item.title}</h3>
-                      <p className="mt-2 leading-relaxed text-[var(--color-muted)]">{item.description}</p>
+                      <p className="mt-2 leading-relaxed text-[var(--color-muted)]">
+                        {item.description}
+                      </p>
                     </div>
                   </div>
                 </Reveal>
@@ -722,7 +827,9 @@ export function AboutPage({ lang }: { lang: SiteLang }) {
                     </span>
                     <div>
                       <h3 className="text-base text-[var(--color-ivory)]">{team.name}</h3>
-                      <p className="text-xs font-medium text-[var(--color-champagne-300)]">{team.count}</p>
+                      <p className="text-xs font-medium text-[var(--color-champagne-300)]">
+                        {team.count}
+                      </p>
                     </div>
                   </div>
                   <p className="p-6 text-sm leading-relaxed text-[var(--color-muted)]">
@@ -791,8 +898,13 @@ export function AboutPage({ lang }: { lang: SiteLang }) {
         />
         <div className="container-lotus py-16 md:py-24">
           <div className="mx-auto max-w-2xl text-center">
-            <span className="mx-auto mb-6 block h-px w-16 bg-[var(--color-champagne-400)]" aria-hidden />
-            <h2 className="text-3xl text-[var(--color-ivory)] md:text-4xl lg:text-5xl">{t.ctaTitle}</h2>
+            <span
+              className="mx-auto mb-6 block h-px w-16 bg-[var(--color-champagne-400)]"
+              aria-hidden
+            />
+            <h2 className="text-3xl text-[var(--color-ivory)] md:text-4xl lg:text-5xl">
+              {t.ctaTitle}
+            </h2>
             <p className="mt-4 text-[var(--color-golf-100)]">{t.ctaDescription}</p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Button asChild variant="gold" size="lg">

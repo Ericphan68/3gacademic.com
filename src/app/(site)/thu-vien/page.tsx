@@ -3,6 +3,7 @@ import {
   BookOpen,
   CalendarDays,
   Flag,
+  GraduationCap,
   HeartHandshake,
   Newspaper,
   ScrollText,
@@ -24,6 +25,14 @@ import { cn } from '@/lib/utils';
 import { listPublishedPosts, type PostCard } from '@/server/services/postService';
 
 export const dynamic = 'force-dynamic';
+
+/** Bốn lối vào nhanh dưới banner. "Trải nghiệm Lotus" dẫn sang trang Về chúng tôi (câu chuyện, sơ đồ sân). */
+const DISCOVER_LINKS: { label: string; href: string; icon: LucideIcon }[] = [
+  { label: 'Kiến thức golf', href: '/thu-vien#kien-thuc', icon: BookOpen },
+  { label: 'Dành cho người mới', href: '/thu-vien?chu-de=nhap-mon#kien-thuc', icon: GraduationCap },
+  { label: 'Tin tức & sự kiện', href: '/thu-vien#tin-tuc', icon: CalendarDays },
+  { label: 'Trải nghiệm Lotus', href: '/about', icon: Sprout },
+];
 
 export const metadata = buildMetadata({
   title: 'Khám phá & tin tức',
@@ -83,25 +92,45 @@ export default async function ThuVienPage({
         title="Khám phá & tin tức"
         description="Kiến thức golf từ nhập môn đến luật chơi, cùng tin tức và sự kiện mới nhất tại Lotus Golf."
         image={MEDIA.lotus.lotusPair}
+        banner={{
+          src: MEDIA.lotus.discoverBanner,
+          width: 2000,
+          height: 667,
+          alt: 'Khám phá Lotus Golf — Cả thế giới golf trong tầm tay bạn: kiến thức golf, câu chuyện thú vị và những hoạt động tại Lotus Golf',
+        }}
         breadcrumbs={[{ label: 'Khám phá & tin tức' }]}
-        size="sm"
-        actions={
-          <div className="flex flex-wrap gap-2 text-sm">
-            <a
-              href="#kien-thuc"
-              className="rounded-full bg-black/40 px-4 py-2 font-medium text-white backdrop-blur transition-colors hover:bg-black/55"
-            >
-              Kiến thức golf · {knowledge.length} bài
-            </a>
-            <a
-              href="#tin-tuc"
-              className="rounded-full bg-black/40 px-4 py-2 font-medium text-white backdrop-blur transition-colors hover:bg-black/55"
-            >
-              Tin tức & sự kiện · {news.length} bài
-            </a>
-          </div>
-        }
+        bannerTextHidden
       />
+
+      {/* Khám phá theo chủ đề — 4 lối vào nhanh ngay dưới banner */}
+      <section aria-labelledby="kham-pha-chu-de" className="pt-6 pb-2 md:pt-8">
+        <div className="container-lotus">
+          <h2
+            id="kham-pha-chu-de"
+            className="flex items-center gap-4 text-lg font-bold tracking-[0.04em] text-[var(--color-golf-900)] uppercase md:text-xl"
+          >
+            Khám phá theo chủ đề
+            <span className="h-px w-16 bg-[var(--color-golf-300)]" aria-hidden />
+          </h2>
+          <ul className="mt-5 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
+            {DISCOVER_LINKS.map(({ label, href, icon: Icon }) => (
+              <li key={label}>
+                <Link
+                  href={href}
+                  className="group flex h-full items-center gap-3 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white p-3 transition-colors hover:border-[var(--color-accent)] md:gap-4 md:p-4"
+                >
+                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[var(--color-golf-50)] text-[var(--color-golf-700)] transition-colors group-hover:bg-[var(--color-golf-100)] md:size-12">
+                    <Icon className="size-5 md:size-6" aria-hidden />
+                  </span>
+                  <span className="text-sm leading-snug font-semibold text-[var(--color-golf-900)] md:text-[15px]">
+                    {label}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       {/* 1. Kiến thức golf */}
       <Section id="kien-thuc" className="scroll-mt-20">

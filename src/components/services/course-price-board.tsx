@@ -36,7 +36,7 @@ function splitPrice(price: string) {
 }
 
 /**
- * Bảng giá ra sân trên nền xanh đậm. Nút gạt Thứ 2–6 / Thứ 7–CN đổi giá ngay tại chỗ,
+ * Bảng giá ra sân: thẻ gói xanh đậm đặt trên nền trắng sen của trang. Nút gạt Thứ 2–6 / Thứ 7–CN đổi giá ngay tại chỗ,
  * thay cho hai thẻ ngày thường và cuối tuần đứng riêng.
  */
 export function CoursePriceBoard({
@@ -55,7 +55,7 @@ export function CoursePriceBoard({
         <div
           role="group"
           aria-label={labels.dayGroup}
-          className="mb-6 inline-flex rounded-full border border-[var(--color-champagne-300)]/50 p-1"
+          className="mb-6 inline-flex rounded-full border border-[var(--color-champagne-300)] bg-white p-1"
         >
           {[false, true].map((isWeekend) => (
             <button
@@ -67,7 +67,7 @@ export function CoursePriceBoard({
                 'rounded-full px-5 py-2 text-[15px] font-medium transition-colors',
                 weekend === isWeekend
                   ? 'bg-[var(--color-champagne-300)] text-[var(--color-golf-900)]'
-                  : 'text-[var(--color-champagne-100)] hover:text-white',
+                  : 'text-[var(--color-golf-800)] hover:text-[var(--color-golf-900)]',
               )}
             >
               {isWeekend ? labels.weekend : labels.weekday}
@@ -95,8 +95,8 @@ export function CoursePriceBoard({
               className={cn(
                 'relative flex scroll-mt-28 flex-col rounded-[var(--radius-xl)] p-7 transition-opacity',
                 card.featured
-                  ? 'border-2 border-[var(--color-champagne-300)] bg-[var(--color-golf-800)]'
-                  : 'border border-[var(--color-champagne-300)]/25 bg-white/[0.04]',
+                  ? 'border-2 border-[var(--color-champagne-300)] bg-[var(--color-golf-800)] shadow-[var(--shadow-lift)]'
+                  : 'border border-[var(--color-golf-800)] bg-[var(--color-golf-900)] shadow-[var(--shadow-card)]',
                 dimmed && 'opacity-60',
               )}
             >
@@ -119,11 +119,11 @@ export function CoursePriceBoard({
               </div>
 
               <p className="mt-5 leading-none" aria-live="polite" aria-atomic="true">
-                <span className="font-semibold text-5xl text-[var(--color-ivory)] tabular-nums md:text-[3.5rem]">
+                <span className="text-5xl font-semibold text-[var(--color-ivory)] tabular-nums md:text-[3.5rem]">
                   {amount}
                 </span>
                 {currency ? (
-                  <span className="ml-1 font-semibold text-2xl text-[var(--color-champagne-300)]">
+                  <span className="ml-1 text-2xl font-semibold text-[var(--color-champagne-300)]">
                     {currency}
                   </span>
                 ) : null}

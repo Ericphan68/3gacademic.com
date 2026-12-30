@@ -744,7 +744,7 @@ export async function HomePage({ lang }: { lang: SiteLang }) {
           className="absolute inset-0 -z-10 bg-gradient-to-r from-[var(--color-golf-900)] via-[var(--color-golf-900)]/90 to-[var(--color-golf-900)]/60"
           aria-hidden
         />
-        <div className="container-lotus grid gap-8 py-16 md:grid-cols-[1fr_auto] md:items-center md:py-20">
+        <div className="container-lotus grid gap-8 py-12 md:grid-cols-[1fr_auto] md:items-center md:py-14">
           <div>
             <span className="mb-5 block h-px w-16 bg-[var(--color-champagne-400)]" aria-hidden />
             <h2 className="text-[1.75rem] text-[var(--color-ivory)] md:text-[2.25rem] lg:text-[2.5rem]">

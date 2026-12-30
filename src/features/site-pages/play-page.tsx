@@ -6,6 +6,7 @@ import {
   Flag,
   Gift,
   MapPin,
+  Maximize2,
   MessageCircle,
   Phone,
   Users,
@@ -50,6 +51,8 @@ const T = {
     bookNow: 'Đặt lịch ngay',
     pricesEyebrow: 'Bảng giá ra sân · theo khung giờ',
     pricesTitle: 'Chọn cách bạn ra sân',
+    coursePhotoAlt:
+      'Golfer vung gậy trên sân 9 hố Lotus Golf lúc hoàng hôn, phía xa là các toà nhà thành phố',
     pricesDescription:
       'Một vòng 9 hố giữa thành phố, giá theo khung giờ và tính theo mỗi người. Khung 9h – 15h ngày thường giá tốt nhất; tối sân lên đèn đến 22:00. Đặt trước để giữ giờ đẹp, thanh toán tại quầy.',
     posterLink: 'Xem bảng giá dạng ảnh',
@@ -70,7 +73,8 @@ const T = {
     bookShort: 'Đặt',
     balls: 'bóng',
     giftBadge: 'Tặng vòng golf',
-    practiceImageAlt: 'Golfer tập swing trên thảm cỏ ở sân tập Lotus Golf',
+    practiceImageAlt:
+      'Hai golfer tập trên thảm ở sân tập mái che bên hồ Lotus Golf lúc hoàng hôn, phía xa là các toà nhà thành phố',
     clubRental: 'Thuê gậy',
     memberEyebrow: 'Gói hội viên',
     memberTitle: 'Chơi nhiều buổi, giá tốt hơn',
@@ -101,7 +105,9 @@ const T = {
       },
     ],
     openHours: (hours: string) => `Mở cửa ${hours}`,
-    imageAlt: 'Sân tập bóng nhìn ra hồ tại Lotus Golf',
+    imageAlt:
+      'Sơ đồ 3D sân 9 hố Lotus Golf: các hố đánh số 1 đến 9 nằm giữa các hồ nước, mũi tên chỉ hướng đánh từ khu phát bóng đến green',
+    mapCaption: 'Sơ đồ sân 9 hố Lotus Golf · bấm để phóng to',
   },
   en: {
     metaTitle: 'Play golf — Practice buckets, club rental & 9-hole rounds',
@@ -124,6 +130,8 @@ const T = {
     bookNow: 'Book now',
     pricesEyebrow: '9-hole prices · by time of day',
     pricesTitle: 'Choose how you play',
+    coursePhotoAlt:
+      'A golfer swinging on the Lotus Golf 9-hole course at sunset, with the city skyline behind',
     pricesDescription:
       'A 9-hole round in the heart of the city, priced per person by time of day. Weekdays 9am – 3pm are the best value, and the course is floodlit until 10pm. Book ahead to secure the best tee times and pay at the counter.',
     posterLink: 'View the price list as an image',
@@ -144,7 +152,8 @@ const T = {
     bookShort: 'Book',
     balls: 'balls',
     giftBadge: 'Free round',
-    practiceImageAlt: 'A golfer practising a swing on the grass at the Lotus Golf range',
+    practiceImageAlt:
+      'Two golfers practising on the mats of the covered Lotus Golf range by the lake at sunset, with the city skyline behind',
     clubRental: 'Club rental',
     memberEyebrow: 'Memberships',
     memberTitle: 'Play more often for less',
@@ -175,7 +184,9 @@ const T = {
       },
     ],
     openHours: (hours: string) => `Open ${hours}`,
-    imageAlt: 'Driving range overlooking the lake at Lotus Golf',
+    imageAlt:
+      'A 3D map of the Lotus Golf 9-hole course: holes numbered 1 to 9 between the lakes, with arrows showing the line of play from tee to green',
+    mapCaption: 'Lotus Golf 9-hole course map · tap to enlarge',
   },
   ko: {
     metaTitle: '골프 플레이 — 연습볼 패키지, 클럽 대여, 9홀 라운드',
@@ -191,6 +202,7 @@ const T = {
     bookNow: '지금 예약',
     pricesEyebrow: '9홀 요금 · 시간대별',
     pricesTitle: '라운드 방식을 선택하세요',
+    coursePhotoAlt: '해 질 녘 Lotus Golf 9홀 코스에서 스윙하는 골퍼와 멀리 보이는 도시 스카이라인',
     pricesDescription:
       '도심 속 9홀 라운드, 요금은 시간대별 1인 기준입니다. 평일 9시 – 15시가 가장 저렴하며, 밤 22시까지 조명이 켜집니다. 원하는 시간을 미리 예약하시고 결제는 현장 카운터에서 하시면 됩니다.',
     posterLink: '요금표 이미지로 보기',
@@ -211,7 +223,8 @@ const T = {
     bookShort: '예약',
     balls: '개',
     giftBadge: '라운드 무료',
-    practiceImageAlt: 'Lotus Golf 연습장 잔디 위에서 스윙 연습하는 골퍼',
+    practiceImageAlt:
+      '해 질 녘 호숫가 Lotus Golf 지붕 연습장 매트에서 연습하는 두 골퍼와 멀리 보이는 도시 스카이라인',
     clubRental: '클럽 대여',
     memberEyebrow: '회원 패키지',
     memberTitle: '자주 칠수록 더 합리적으로',
@@ -242,7 +255,9 @@ const T = {
       },
     ],
     openHours: (hours: string) => `영업시간 ${hours}`,
-    imageAlt: '호수가 보이는 Lotus Golf 연습장',
+    imageAlt:
+      'Lotus Golf 9홀 코스 3D 맵: 호수 사이에 1번부터 9번까지 번호가 매겨진 홀과 티에서 그린까지의 방향을 보여주는 화살표',
+    mapCaption: 'Lotus Golf 9홀 코스 맵 · 눌러서 크게 보기',
   },
 } satisfies Record<SiteLang, unknown>;
 
@@ -371,10 +386,7 @@ export async function PlayPage({ lang }: { lang: SiteLang }) {
       />
 
       {courseCards.length ? (
-        <section
-          id="bang-gia"
-          className="section-y scroll-mt-20 bg-[var(--color-golf-900)] text-[var(--color-ivory)]"
-        >
+        <section id="bang-gia" className="section-y scroll-mt-20 bg-[var(--color-lotus-white)]">
           <div
             className={cn(
               'container-lotus grid gap-10',
@@ -382,39 +394,61 @@ export async function PlayPage({ lang }: { lang: SiteLang }) {
                 'lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:items-center lg:gap-14',
             )}
           >
-            <div className="max-w-xl">
-              <p className="eyebrow mb-4 text-[var(--color-champagne-300)]">{t.pricesEyebrow}</p>
-              <h2 className="text-4xl text-[var(--color-ivory)] md:text-5xl lg:text-[3.5rem] lg:leading-[1.05]">
-                {t.pricesTitle}
-              </h2>
-              <p className="mt-5 text-[17px] leading-relaxed text-[var(--color-champagne-100)]/80">
-                {t.pricesDescription}
-              </p>
-              <ul className="mt-8 space-y-3 text-[15px] text-[var(--color-ivory)]/90">
-                {catalog.clubRental.visible ? (
-                  <li id="thue-gay" className="flex scroll-mt-28 gap-3">
-                    <Check
-                      className="mt-0.5 size-4 shrink-0 text-[var(--color-champagne-300)]"
+            <div
+              className={cn(
+                'grid gap-8',
+                !compactCourse &&
+                  'lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-14',
+              )}
+            >
+              <div className="max-w-xl">
+                <p className="eyebrow mb-4">{t.pricesEyebrow}</p>
+                <h2 className="text-[2rem] md:text-[2.5rem] lg:text-[3rem] lg:leading-[1.1]">
+                  {t.pricesTitle}
+                </h2>
+                <p className="mt-5 text-[17px] leading-relaxed text-[var(--color-muted)]">
+                  {t.pricesDescription}
+                </p>
+                <ul className="mt-8 space-y-3 text-[15px] text-[var(--color-foreground)]">
+                  {catalog.clubRental.visible ? (
+                    <li id="thue-gay" className="flex scroll-mt-28 gap-3">
+                      <Check
+                        className="mt-0.5 size-4 shrink-0 text-[var(--color-champagne-600)]"
+                        aria-hidden
+                      />
+                      {t.clubRentalFact(price(catalog.clubRental.price), catalog.clubRental.unit)}
+                    </li>
+                  ) : null}
+                  <li className="flex gap-3">
+                    <Clock
+                      className="mt-0.5 size-4 shrink-0 text-[var(--color-champagne-600)]"
                       aria-hidden
                     />
-                    {t.clubRentalFact(price(catalog.clubRental.price), catalog.clubRental.unit)}
+                    {t.openHours(contact.openHours)}
                   </li>
-                ) : null}
-                <li className="flex gap-3">
-                  <Clock
-                    className="mt-0.5 size-4 shrink-0 text-[var(--color-champagne-300)]"
-                    aria-hidden
+                  <li className="flex gap-3">
+                    <Check
+                      className="mt-0.5 size-4 shrink-0 text-[var(--color-champagne-600)]"
+                      aria-hidden
+                    />
+                    {t.noAccount}
+                  </li>
+                </ul>
+              </div>
+              {/* Ảnh sân 9 hố lúc hoàng hôn, lấp khoảng trống bên phải tiêu đề */}
+              {!compactCourse ? (
+                <div className="relative aspect-[16/9] overflow-hidden rounded-[var(--radius-xl)] shadow-[var(--shadow-lift)]">
+                  <Image
+                    src={MEDIA.lotus.golferSunset}
+                    alt={t.coursePhotoAlt}
+                    fill
+                    sizes="(min-width: 1024px) 45vw, 100vw"
+                    placeholder="blur"
+                    blurDataURL={BLUR_DATA_URL}
+                    className="object-cover"
                   />
-                  {t.openHours(contact.openHours)}
-                </li>
-                <li className="flex gap-3">
-                  <Check
-                    className="mt-0.5 size-4 shrink-0 text-[var(--color-champagne-300)]"
-                    aria-hidden
-                  />
-                  {t.noAccount}
-                </li>
-              </ul>
+                </div>
+              ) : null}
             </div>
             <CoursePriceBoard
               cards={courseCards}
@@ -442,13 +476,13 @@ export async function PlayPage({ lang }: { lang: SiteLang }) {
               />
               <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-2xl)] lg:aspect-auto lg:min-h-[18rem] lg:flex-1">
                 <Image
-                  src={MEDIA.lotus.practice}
+                  src={MEDIA.lotus.rangeSunset}
                   alt={t.practiceImageAlt}
                   fill
                   sizes="(min-width: 1024px) 38vw, 100vw"
                   placeholder="blur"
                   blurDataURL={BLUR_DATA_URL}
-                  className="object-cover"
+                  className="object-cover object-[30%_center]"
                 />
               </div>
             </div>
@@ -483,7 +517,7 @@ export async function PlayPage({ lang }: { lang: SiteLang }) {
                     >
                       {balls ? (
                         <>
-                          <span className="font-semibold text-2xl leading-none tabular-nums sm:text-3xl">
+                          <span className="text-2xl leading-none font-semibold tabular-nums sm:text-3xl">
                             {new Intl.NumberFormat(lang === 'vi' ? 'vi-VN' : 'en-US').format(balls)}
                           </span>
                           <span className="mt-1 text-xs font-semibold tracking-wider uppercase">
@@ -526,7 +560,7 @@ export async function PlayPage({ lang }: { lang: SiteLang }) {
                       <div className="sm:text-right">
                         <p
                           className={cn(
-                            'font-semibold text-3xl leading-none tabular-nums md:text-4xl',
+                            'text-3xl leading-none font-semibold tabular-nums md:text-4xl',
                             featured
                               ? 'text-[var(--color-champagne-200)]'
                               : 'text-[var(--color-accent)]',
@@ -606,7 +640,7 @@ export async function PlayPage({ lang }: { lang: SiteLang }) {
                       ) : null}
                     </div>
                     <p className="mt-5 leading-none">
-                      <span className="font-semibold text-4xl text-[var(--color-accent)] tabular-nums">
+                      <span className="text-4xl font-semibold text-[var(--color-accent)] tabular-nums">
                         {price(Math.round(perSession / 1000) * 1000)}
                       </span>
                       <span className="ml-1 text-sm text-[var(--color-muted)]">
@@ -692,7 +726,7 @@ export async function PlayPage({ lang }: { lang: SiteLang }) {
               </div>
               <div className="md:text-right">
                 <p className="leading-none">
-                  <span className="font-semibold text-5xl tabular-nums">
+                  <span className="text-5xl font-semibold tabular-nums">
                     {price(service.price)}
                   </span>
                 </p>
@@ -759,17 +793,30 @@ export async function PlayPage({ lang }: { lang: SiteLang }) {
               </li>
             </ul>
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-xl)]">
-            <Image
-              src={MEDIA.facility['driving-range']}
-              alt={t.imageAlt}
-              fill
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              placeholder="blur"
-              blurDataURL={BLUR_DATA_URL}
-              className="object-cover"
-            />
-          </div>
+          {/* Sơ đồ 3D sân 9 hố — khách xem trước đường bóng ngay cạnh bảng giá */}
+          <figure className="mx-auto w-full max-w-[28rem]">
+            <a
+              href={MEDIA.lotus.courseMap}
+              target="_blank"
+              rel="noopener"
+              className="group block overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-champagne-200)] bg-[#fdf2ea] shadow-[var(--shadow-lift)]"
+            >
+              <Image
+                src={MEDIA.lotus.courseMap}
+                alt={t.imageAlt}
+                width={758}
+                height={1208}
+                sizes="(min-width: 1024px) 28rem, 92vw"
+                placeholder="blur"
+                blurDataURL={BLUR_DATA_URL}
+                className="block h-auto w-full transition-transform duration-700 group-hover:scale-[1.02] motion-reduce:transition-none"
+              />
+            </a>
+            <figcaption className="mt-3 flex items-center justify-center gap-2 text-sm text-[var(--color-muted)]">
+              <Maximize2 className="size-4" aria-hidden />
+              {t.mapCaption}
+            </figcaption>
+          </figure>
         </div>
       </Section>
     </>
