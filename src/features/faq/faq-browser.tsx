@@ -33,7 +33,7 @@ export function FaqBrowser({ catalog }: { catalog?: FaqItem[] }) {
   }, [results]);
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[16rem_1fr] lg:gap-14">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-14">
       {/* Bộ lọc nhóm */}
       <aside className="lg:sticky lg:top-28 lg:self-start">
         <Field label="Tìm câu hỏi" htmlFor="faq-search">
@@ -56,7 +56,7 @@ export function FaqBrowser({ catalog }: { catalog?: FaqItem[] }) {
           <p className="mb-3 text-[11px] font-semibold tracking-widest text-[var(--color-muted)] uppercase">
             Nhóm chủ đề
           </p>
-          <ul className="scrollbar-none flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:gap-1 lg:overflow-visible lg:pb-0">
+          <ul className="flex scrollbar-none gap-2 overflow-x-auto pb-2 lg:flex-col lg:gap-1 lg:overflow-visible lg:pb-0">
             <li className="shrink-0">
               <button
                 type="button"
@@ -99,7 +99,9 @@ export function FaqBrowser({ catalog }: { catalog?: FaqItem[] }) {
       {/* Kết quả */}
       <div>
         <p className="mb-6 text-sm text-[var(--color-muted)]" aria-live="polite">
-          Hiển thị <span className="font-medium text-[var(--color-foreground)]">{results.length}</span> câu hỏi
+          Hiển thị{' '}
+          <span className="font-medium text-[var(--color-foreground)]">{results.length}</span> câu
+          hỏi
         </p>
 
         {results.length === 0 ? (

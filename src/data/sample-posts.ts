@@ -67,7 +67,7 @@ Bạn không cần sở hữu dụng cụ golf để bắt đầu. Hãy chuẩn 
 - Giày thể thao đế mềm, bám tốt.
 - Mũ, kem chống nắng và một chai nước.
 - Găng tay golf nếu có (không bắt buộc, nhưng giúp đỡ phồng tay).
-Nếu chưa có gậy, bạn có thể thuê bộ gậy ngay tại Lotus Golf với giá 100.000đ/bộ.
+Nếu chưa có gậy, bạn có thể thuê bộ gậy ngay tại Lotus Golf với giá 200.000đ/bộ.
 
 ## Chọn rổ bóng bao nhiêu là vừa?
 Tại Lotus Golf có hai lựa chọn: rổ 50 bóng giá 100.000đ và rổ 100 bóng giá 200.000đ. Với buổi đầu, rổ 50 bóng thường là đủ, vì tay và lưng của bạn chưa quen với động tác vung gậy liên tục. Khi đã tập đều, rổ 100 bóng giúp bạn có thời gian luyện nhiều loại gậy hơn.
@@ -118,7 +118,7 @@ Giá một vòng 9 hố tại Lotus Golf tính theo ngày trong tuần:
 - Thứ Hai đến thứ Sáu: 400.000đ/người.
 - Thứ Bảy và Chủ nhật: 500.000đ/người.
 Nếu rảnh vào ngày thường, khung Golden Hour từ 09:00 đến 14:00 có giá 350.000đ/người, gồm một vòng 9 hố và 50 bóng tập; đi 4 người chỉ tính tiền 3.
-Nếu chưa có gậy, bạn có thể thuê bộ gậy với giá 100.000đ/bộ. Vào thứ Tư, sân còn có ưu đãi vòng 9 hố giá 200.000đ trong khung giờ 09:00 đến 15:00.
+Nếu chưa có gậy, bạn có thể thuê bộ gậy với giá 200.000đ/bộ. Vào thứ Tư, sân còn có ưu đãi vòng 9 hố giá 200.000đ trong khung giờ 09:00 đến 15:00.
 Sau vòng chơi, bạn có thể nghỉ ngơi tại Cà Phê Lotus hoặc dùng bữa ở Lotus Restaurant cạnh hồ sen. Hãy đặt lịch trên website để chọn giờ phù hợp với bạn.`,
   },
 
@@ -390,7 +390,7 @@ Bạn có thể bắt đầu với khoảng 7 đến 9 gậy:
 Nhiều hãng có bán bộ gậy trọn gói dành cho người mới với túi đựng, giá hợp lý hơn so với mua lẻ.
 
 ## Thuê gậy hay mua gậy?
-Trong vài tháng đầu, thuê gậy là lựa chọn rất hợp lý. Bạn có thể thử nhiều loại gậy, hiểu cú swing của mình trước khi quyết định đầu tư. Tại Lotus Golf, bộ gậy thuê có giá 100.000đ/bộ, phù hợp cho cả buổi tập ở sân tập lẫn vòng chơi 9 hố.
+Trong vài tháng đầu, thuê gậy là lựa chọn rất hợp lý. Bạn có thể thử nhiều loại gậy, hiểu cú swing của mình trước khi quyết định đầu tư. Tại Lotus Golf, bộ gậy thuê có giá 200.000đ/bộ, phù hợp cho cả buổi tập ở sân tập lẫn vòng chơi 9 hố.
 Khi đã chơi đều đặn và muốn mua gậy riêng, hãy cân nhắc:
 - Độ cứng cán gậy (shaft) phù hợp với tốc độ vung của bạn.
 - Chiều dài gậy phù hợp với chiều cao và tư thế đứng.
@@ -646,7 +646,7 @@ Giữa tuần là thời điểm lý tưởng để ra sân: sân thoáng, khôn
 - Người mới muốn thử chơi trên sân thật với chi phí thấp.
 - Người đi làm có lịch linh hoạt giữa tuần.
 - Nhóm bạn, đồng nghiệp muốn có một buổi giao lưu nhẹ nhàng.
-Nếu chưa có gậy, bạn có thể thuê bộ gậy tại sân với giá 100.000đ/bộ.
+Nếu chưa có gậy, bạn có thể thuê bộ gậy tại sân với giá 200.000đ/bộ.
 
 ## Cách đặt chỗ
 Đặt lịch trên website Lotus Golf, chọn thứ Tư và khung giờ trong khoảng 09:00 đến 15:00. Không cần tạo tài khoản, thanh toán tại quầy khi đến. Số lượng chỗ mỗi khung giờ có hạn, bạn nên đặt trước để giữ giờ đẹp.

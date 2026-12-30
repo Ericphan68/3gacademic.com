@@ -9,6 +9,8 @@ export interface NavItem {
   description?: string;
   descriptionEn?: string;
   descriptionKo?: string;
+  /** Tạm ẩn khỏi menu (trang vẫn còn, mở lại bằng cách bỏ cờ này). */
+  hidden?: boolean;
 }
 
 export interface NavGroup {
@@ -31,9 +33,14 @@ export interface MainNavEntry {
   labelKo?: string;
   href: Route;
   children?: NavItem[];
+  /** Tạm ẩn khỏi menu (trang vẫn còn, mở lại bằng cách bỏ cờ này). */
+  hidden?: boolean;
 }
 
-export const MAIN_NAV: MainNavEntry[] = [
+/** Tạm ẩn Học golf khỏi mọi menu (header, menu điện thoại, footer) — đổi thành false để hiện lại. */
+const LESSONS_HIDDEN = true;
+
+const ALL_MAIN_NAV: MainNavEntry[] = [
   {
     label: 'Về chúng tôi',
     labelEn: 'About us',
@@ -119,6 +126,7 @@ export const MAIN_NAV: MainNavEntry[] = [
     labelEn: 'Lessons',
     labelKo: '골프 레슨',
     href: '/hoc-golf',
+    hidden: LESSONS_HIDDEN,
     children: [
       {
         label: 'Tất cả gói học',
@@ -235,8 +243,15 @@ export const MAIN_NAV: MainNavEntry[] = [
   { label: 'Liên hệ', labelEn: 'Contact', labelKo: '문의하기', href: '/contact' },
 ];
 
+/** Menu chính đang hiện (bỏ các mục tạm ẩn). */
+export const MAIN_NAV: MainNavEntry[] = ALL_MAIN_NAV.filter((entry) => !entry.hidden);
+
+/** Bỏ các mục tạm ẩn trong từng nhóm. */
+const withoutHidden = (groups: NavGroup[]): NavGroup[] =>
+  groups.map((group) => ({ ...group, items: group.items.filter((item) => !item.hidden) }));
+
 /** Menu mobile. */
-export const MOBILE_NAV_GROUPS: NavGroup[] = [
+export const MOBILE_NAV_GROUPS: NavGroup[] = withoutHidden([
   {
     title: 'Về chúng tôi',
     titleEn: 'About us',
@@ -290,6 +305,7 @@ export const MOBILE_NAV_GROUPS: NavGroup[] = [
         labelEn: 'Lessons',
         labelKo: '골프 레슨',
         href: '/hoc-golf',
+        hidden: LESSONS_HIDDEN,
         description: 'Học cùng huấn luyện viên',
         descriptionEn: 'Learn with our coaches',
         descriptionKo: '코치와 함께 배우기',
@@ -329,7 +345,7 @@ export const MOBILE_NAV_GROUPS: NavGroup[] = [
       { label: 'Câu hỏi thường gặp', labelEn: 'FAQ', labelKo: '자주 묻는 질문', href: '/faq' },
     ],
   },
-];
+]);
 
 /** Sidebar Dashboard khách hàng. */
 export const DASHBOARD_NAV = [
@@ -368,7 +384,7 @@ export const COACH_NAV = [
 ] as const;
 
 /** Cấu trúc footer. */
-export const FOOTER_NAV: NavGroup[] = [
+export const FOOTER_NAV: NavGroup[] = withoutHidden([
   {
     title: 'Chơi golf',
     titleEn: 'Play',
@@ -406,7 +422,13 @@ export const FOOTER_NAV: NavGroup[] = [
     titleEn: 'Services',
     titleKo: '서비스',
     items: [
-      { label: 'Học golf', labelEn: 'Lessons', labelKo: '골프 레슨', href: '/hoc-golf' },
+      {
+        label: 'Học golf',
+        labelEn: 'Lessons',
+        labelKo: '골프 레슨',
+        href: '/hoc-golf',
+        hidden: LESSONS_HIDDEN,
+      },
       { label: 'Cà Phê Lotus', labelEn: 'Lotus Café', labelKo: '로터스 카페', href: '/ca-phe' },
       { label: 'Nhà hàng', labelEn: 'Restaurant', labelKo: '레스토랑', href: '/nha-hang' },
       { label: 'Khuyến mãi', labelEn: 'Offers', labelKo: '프로모션', href: '/khuyen-mai' },
@@ -423,4 +445,4 @@ export const FOOTER_NAV: NavGroup[] = [
       { label: 'Liên hệ', labelEn: 'Contact', labelKo: '문의하기', href: '/contact' },
     ],
   },
-];
+]);

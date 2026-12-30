@@ -271,7 +271,7 @@ export const DEFAULT_CATALOG: Catalog = {
     },
   ],
   clubRental: {
-    price: 100000,
+    price: 200000,
     unit: 'bộ',
     description: 'Bộ gậy đầy đủ cho một người, nhân viên chọn theo chiều cao và tay thuận.',
     visible: true,

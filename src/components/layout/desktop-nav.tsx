@@ -98,8 +98,8 @@ export function DesktopNav({
                   href={localePath(lang, entry.href)}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    // Màn 1280–1535px: chữ và đệm nhỏ hơn chút để 8 mục vừa một hàng.
-                    'relative rounded-[var(--radius-sm)] py-2 pl-1.5 text-[14px] font-medium whitespace-nowrap capitalize transition-colors 2xl:pl-2 2xl:text-[15px]',
+                    // Chữ to dễ đọc; màn 1280–1535px nhỏ hơn một nấc để 7 mục vừa một hàng.
+                    'relative rounded-[var(--radius-sm)] py-2 pl-1.5 text-[16px] font-medium whitespace-nowrap capitalize transition-colors 2xl:pl-2 2xl:text-[17px]',
                     hasChildren ? 'pr-0.5 2xl:pr-1' : 'pr-1.5 2xl:pr-2',
                     inverse
                       ? 'text-white/85 hover:text-white'
