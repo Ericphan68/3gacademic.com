@@ -12,6 +12,7 @@ export interface ContactForm {
   hotline: string;
   email: string;
   address: string;
+  mapUrl: string;
   openHours: string;
   zalo: string;
   whatsapp: string;
@@ -70,6 +71,19 @@ export function SettingsEditor({ initial }: { initial: ContactForm }) {
           <Field label="Địa chỉ" htmlFor="s-address">
             <Input id="s-address" value={form.address} onChange={set('address')} />
           </Field>
+          <Field
+            label="Link Google Maps"
+            htmlFor="s-map"
+            helper="Mở Google Maps → tìm Lotus Golf → Chia sẻ → Sao chép đường liên kết. Dùng cho mọi nút Chỉ đường trên website."
+          >
+            <Input
+              id="s-map"
+              type="url"
+              value={form.mapUrl}
+              onChange={set('mapUrl')}
+              placeholder="https://maps.app.goo.gl/..."
+            />
+          </Field>
           <Field label="Giờ mở cửa" htmlFor="s-hours" helper="Ví dụ: 06:00 – 22:00">
             <Input id="s-hours" value={form.openHours} onChange={set('openHours')} />
           </Field>
@@ -81,24 +95,54 @@ export function SettingsEditor({ initial }: { initial: ContactForm }) {
         <div className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Zalo" htmlFor="s-zalo">
-              <Input id="s-zalo" value={form.zalo} onChange={set('zalo')} placeholder="https://zalo.me/..." />
+              <Input
+                id="s-zalo"
+                value={form.zalo}
+                onChange={set('zalo')}
+                placeholder="https://zalo.me/..."
+              />
             </Field>
             <Field label="WhatsApp" htmlFor="s-wa" helper="Dán link wa.me kèm số (mã VN 84).">
-              <Input id="s-wa" value={form.whatsapp} onChange={set('whatsapp')} placeholder="https://wa.me/8490..." />
+              <Input
+                id="s-wa"
+                value={form.whatsapp}
+                onChange={set('whatsapp')}
+                placeholder="https://wa.me/8490..."
+              />
             </Field>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Facebook" htmlFor="s-fb">
-              <Input id="s-fb" value={form.facebook} onChange={set('facebook')} placeholder="https://facebook.com/..." />
+              <Input
+                id="s-fb"
+                value={form.facebook}
+                onChange={set('facebook')}
+                placeholder="https://facebook.com/..."
+              />
             </Field>
             <Field label="Instagram" htmlFor="s-ig">
-              <Input id="s-ig" value={form.instagram} onChange={set('instagram')} placeholder="https://instagram.com/..." />
+              <Input
+                id="s-ig"
+                value={form.instagram}
+                onChange={set('instagram')}
+                placeholder="https://instagram.com/..."
+              />
             </Field>
             <Field label="YouTube" htmlFor="s-yt">
-              <Input id="s-yt" value={form.youtube} onChange={set('youtube')} placeholder="https://youtube.com/..." />
+              <Input
+                id="s-yt"
+                value={form.youtube}
+                onChange={set('youtube')}
+                placeholder="https://youtube.com/..."
+              />
             </Field>
             <Field label="TikTok" htmlFor="s-tt">
-              <Input id="s-tt" value={form.tiktok} onChange={set('tiktok')} placeholder="https://tiktok.com/..." />
+              <Input
+                id="s-tt"
+                value={form.tiktok}
+                onChange={set('tiktok')}
+                placeholder="https://tiktok.com/..."
+              />
             </Field>
           </div>
         </div>
@@ -112,23 +156,45 @@ export function SettingsEditor({ initial }: { initial: ContactForm }) {
         <div className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Ngân hàng" htmlFor="s-bank">
-              <Input id="s-bank" value={form.bankName} onChange={set('bankName')} placeholder="Vietcombank" />
+              <Input
+                id="s-bank"
+                value={form.bankName}
+                onChange={set('bankName')}
+                placeholder="Vietcombank"
+              />
             </Field>
             <Field label="Số tài khoản" htmlFor="s-acc">
-              <Input id="s-acc" value={form.accountNumber} onChange={set('accountNumber')} placeholder="0123456789" />
+              <Input
+                id="s-acc"
+                value={form.accountNumber}
+                onChange={set('accountNumber')}
+                placeholder="0123456789"
+              />
             </Field>
             <Field label="Chủ tài khoản" htmlFor="s-holder">
-              <Input id="s-holder" value={form.accountHolder} onChange={set('accountHolder')} placeholder="CONG TY TNHH LOTUS GOLF" />
+              <Input
+                id="s-holder"
+                value={form.accountHolder}
+                onChange={set('accountHolder')}
+                placeholder="CONG TY TNHH LOTUS GOLF"
+              />
             </Field>
             <Field label="Chi nhánh (tuỳ chọn)" htmlFor="s-branch">
-              <Input id="s-branch" value={form.branch} onChange={set('branch')} placeholder="Chi nhánh TP.HCM" />
+              <Input
+                id="s-branch"
+                value={form.branch}
+                onChange={set('branch')}
+                placeholder="Chi nhánh TP.HCM"
+              />
             </Field>
           </div>
         </div>
       </section>
 
       <div className="flex items-center justify-end gap-3 border-t border-[var(--color-border)] pt-5">
-        {dirty ? <span className="text-xs text-[var(--color-warning)]">Có thay đổi chưa lưu</span> : null}
+        {dirty ? (
+          <span className="text-xs text-[var(--color-warning)]">Có thay đổi chưa lưu</span>
+        ) : null}
         <Button variant="accent" size="lg" onClick={save} loading={saving} disabled={!dirty}>
           <Save aria-hidden />
           Lưu thay đổi

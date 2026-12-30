@@ -11,6 +11,12 @@ const schema = z.object({
   hotline: z.string().trim().max(40).optional(),
   email: z.string().trim().max(120).optional(),
   address: z.string().trim().max(300).optional(),
+  mapUrl: z
+    .string()
+    .trim()
+    .max(500)
+    .refine((v) => v === '' || /^https:\/\/\S+$/.test(v), 'Link bản đồ phải bắt đầu bằng https://')
+    .optional(),
   openHours: z.string().trim().max(60).optional(),
   zalo: z.string().trim().max(300).optional(),
   whatsapp: z.string().trim().max(300).optional(),
@@ -29,6 +35,7 @@ const KEY_MAP: Record<string, { key: string; group: string }> = {
   hotline: { key: 'site.hotline', group: 'general' },
   email: { key: 'site.email', group: 'general' },
   address: { key: 'site.address', group: 'general' },
+  mapUrl: { key: 'site.mapUrl', group: 'general' },
   openHours: { key: 'site.openHours', group: 'general' },
   zalo: { key: 'social.zalo', group: 'social' },
   whatsapp: { key: 'social.whatsapp', group: 'social' },

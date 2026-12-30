@@ -575,25 +575,24 @@ export const COMBO_CATEGORY = 'Combo';
 
 const COMBOS: MenuItem[] = [
   {
-    id: 'nh-combo-599',
-    name: 'Combo 01 — Đại tiệc sum vầy',
+    id: 'nh-combo-01',
+    name: 'Combo 01',
     category: COMBO_CATEGORY,
-    price: 599_000,
+    price: 299_000,
     unit: 'Combo',
     // Các món cách nhau bằng " · " → trang Nhà hàng hiện thành danh sách.
-    description: 'Gỏi ngó sen · Chả giò sen · Mẹt cá lóc chiên xù · Bắp bò nhúng mẻ',
-    image: '/images/restaurant/combo-599.jpg',
+    description: 'Gỏi củ hủ dừa · Củ sen kẹp thịt chiên giòn · Lẩu gà lá giang',
+    image: '/images/restaurant/combo-01.jpg',
     visible: true,
   },
   {
-    id: 'nh-combo-02',
+    id: 'nh-combo-599',
     name: 'Combo 02',
     category: COMBO_CATEGORY,
     price: 599_000,
     unit: 'Combo',
-    description:
-      'Gỏi củ hủ dừa · Củ sen kẹp thịt chiên giòn · Cá diêu hồng chiên giòn · Lẩu gà lá giang',
-    image: '/images/restaurant/combo-02.jpg',
+    description: 'Gỏi ngó sen · Chả giò sen · Mẹt cá lóc chiên xù · Bắp bò nhúng mẻ',
+    image: '/images/restaurant/combo-599.jpg',
     visible: true,
   },
   {

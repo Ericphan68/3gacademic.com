@@ -177,10 +177,10 @@ export const CATALOG_PHRASES: PhraseMap = {
     en: 'Year-end feast to welcome spring 2027',
     ko: '2027 새봄맞이 연말 만찬',
   },
-  'Bốn combo từ 599.000đ tại Lotus Restaurant cho tiệc gia đình, sinh nhật, thôi nôi, tất niên. Đặt tiệc theo nhóm được tặng món, giảm hóa đơn hoặc trang trí.':
+  'Bốn combo từ 299.000đ tại Lotus Restaurant cho tiệc gia đình, sinh nhật, thôi nôi, tất niên. Đặt tiệc theo nhóm được tặng món, giảm hóa đơn hoặc trang trí.':
     {
-      en: 'Four combos from 599,000đ at Lotus Restaurant for family meals, birthdays, first birthdays and year-end parties. Group bookings get free dishes, a bill discount or decorations.',
-      ko: 'Lotus Restaurant의 콤보 4종, 599,000đ부터. 가족 모임, 생일, 돌잔치, 송년회에 좋습니다. 단체 예약 시 요리 증정, 할인 또는 장식 혜택을 드립니다.',
+      en: 'Four combos from 299,000đ at Lotus Restaurant for family meals, birthdays, first birthdays and year-end parties. Group bookings get free dishes, a bill discount or decorations.',
+      ko: 'Lotus Restaurant의 콤보 4종, 299,000đ부터. 가족 모임, 생일, 돌잔치, 송년회에 좋습니다. 단체 예약 시 요리 증정, 할인 또는 장식 혜택을 드립니다.',
     },
   'Đón xuân 2027': { en: 'Welcoming spring 2027', ko: '2027 새봄맞이' },
   'Tết Dương lịch: Lotus Golf vẫn mở cửa': {
@@ -203,6 +203,30 @@ export const CATALOG_PHRASES: PhraseMap = {
   'Thứ 4 hằng tuần, 09:00 – 15:00': {
     en: 'Every Wednesday, 09:00 – 15:00',
     ko: '매주 수요일, 09:00 – 15:00',
+  },
+  'Combo Golf & Ẩm thực — 1.399.000đ/4 khách': {
+    en: 'Golf & Dining Combo — 1,399,000đ for 4 guests',
+    ko: '골프 & 다이닝 콤보 — 4인 1,399,000đ',
+  },
+  '4 golfer chơi 9 hố sân Lotus và 1 bàn tiệc 4 món theo set menu: gỏi ngó sen tôm thịt, cá lóc nướng trui, chả giò sen, lẩu bắp bò nhúng mẻ.': {
+    en: 'Four golfers play 9 holes at Lotus, then share a 4-course set menu: lotus stem salad with shrimp and pork, whole grilled snakehead fish, lotus spring rolls, and beef shank hotpot with fermented rice.',
+    ko: '골퍼 4명이 Lotus에서 9홀 라운드 후 4코스 세트 메뉴를 즐깁니다: 새우·돼지고기 연근줄기 샐러드, 가물치 통구이, 연근 스프링롤, 발효쌀 소고기 샤브 전골.',
+  },
+  'Nhóm 4 khách · Gọi đặt trước': {
+    en: 'Groups of 4 · Call to book',
+    ko: '4인 그룹 · 전화 예약',
+  },
+  'Đặt tiệc theo nhóm — Combo 03, Combo 04 và quà tặng': {
+    en: 'Group Parties — Combo 03, Combo 04 and perks',
+    ko: '단체 연회 — 콤보 03, 콤보 04와 특별 혜택',
+  },
+  'Combo 03 699.000đ, Combo 04 799.000đ. Dưới 10 khách tặng món hoặc thức uống; trên 10 khách tặng món và giảm hóa đơn; trên 20 khách tặng trang trí backdrop; trên 30 khách tặng trang trí và giảm hóa đơn; trên 50 khách tặng trang trí và âm thanh.': {
+    en: 'Combo 03 699,000đ, Combo 04 799,000đ. Under 10 guests: a free dish or drink; over 10: a free dish and a bill discount; over 20: a free backdrop; over 30: free decoration and a bill discount; over 50: free decoration and sound system.',
+    ko: '콤보 03 699,000đ, 콤보 04 799,000đ. 10인 미만: 요리 또는 음료 서비스, 10인 이상: 요리 서비스와 할인, 20인 이상: 백드롭 장식 무료, 30인 이상: 장식 무료와 할인, 50인 이상: 장식과 음향 무료.',
+  },
+  'Đón xuân 2027 · Lotus Restaurant': {
+    en: 'Spring 2027 · Lotus Restaurant',
+    ko: '2027 봄맞이 · Lotus Restaurant',
   },
   'Giờ vàng buổi sáng': { en: 'Morning Golden Hours', ko: '아침 골든타임' },
   'Giảm 20% gói bóng tập khi đến trước 09:00.': {
@@ -271,10 +295,16 @@ export const CATALOG_PHRASES: PhraseMap = {
     },
   'Món đặc biệt': { en: 'Signature Dishes', ko: '시그니처 요리' },
   Combo: { en: 'Combo', ko: '콤보' },
-  'Combo 01 — Đại tiệc sum vầy': {
-    en: 'Combo 01 — Family Feast',
-    ko: '콤보 01 — 다 함께 즐기는 만찬',
+  'Lotus Golf — Số 9 Liên Phường, Bình Trưng, TP. Hồ Chí Minh. Xem đường đi': {
+    en: 'Lotus Golf — 9 Lien Phuong, Binh Trung, Ho Chi Minh City. Get directions',
+    ko: 'Lotus Golf — 호치민시 빈쯩 리엔프엉 9번지. 오시는 길 보기',
   },
+  'Lotus Restaurant — Hương vị Việt bên hồ sen. Số 9 Liên Phường, Bình Trưng, TP.HCM. Đặt bàn: 0918 898 481':
+    {
+      en: 'Lotus Restaurant — Vietnamese flavours by the lotus pond. 9 Lien Phuong, Binh Trung, Ho Chi Minh City. Reservations: 0918 898 481',
+      ko: 'Lotus Restaurant — 연꽃 연못가의 베트남 맛. 호치민시 빈쯩 리엔프엉 9번지. 예약: 0918 898 481',
+    },
+  'Combo 01': { en: 'Combo 01', ko: '콤보 01' },
   'Combo 02': { en: 'Combo 02', ko: '콤보 02' },
   'Combo 03': { en: 'Combo 03', ko: '콤보 03' },
   'Combo 04': { en: 'Combo 04', ko: '콤보 04' },
@@ -282,9 +312,9 @@ export const CATALOG_PHRASES: PhraseMap = {
     en: 'Lotus stem salad · Lotus spring rolls · Crispy fried snakehead fish platter · Beef shank hotpot in fermented rice broth',
     ko: '연꽃 줄기 샐러드 · 연꽃 스프링롤 · 바삭한 가물치 튀김 플래터 · 발효 쌀 육수 소 아롱사태 샤부샤부',
   },
-  'Gỏi củ hủ dừa · Củ sen kẹp thịt chiên giòn · Cá diêu hồng chiên giòn · Lẩu gà lá giang': {
-    en: 'Coconut heart salad · Crispy lotus root stuffed with pork · Crispy fried red tilapia · Chicken hotpot with sour giang leaves',
-    ko: '코코넛 순 샐러드 · 고기 채운 연근 튀김 · 바삭한 홍틸라피아 튀김 · 새콤한 장 잎 닭 전골',
+  'Gỏi củ hủ dừa · Củ sen kẹp thịt chiên giòn · Lẩu gà lá giang': {
+    en: 'Coconut heart salad · Crispy lotus root stuffed with pork · Chicken hotpot with sour giang leaves',
+    ko: '코코넛 순 샐러드 · 고기 채운 연근 튀김 · 새콤한 장 잎 닭 전골',
   },
   'Gỏi bò bóp thấu · Cánh gà chiên mắm · Cá diêu hồng hấp Hồng Kông · Bắp bò nhúng mẻ': {
     en: 'Tangy beef salad · Fish sauce chicken wings · Hong Kong-style steamed red tilapia · Beef shank hotpot in fermented rice broth',

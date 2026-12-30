@@ -13,6 +13,13 @@ import type { SiteLang } from '@/lib/i18n/site';
 const AUTOPLAY_MS = 5500;
 
 /**
+ * Poster có sẵn chữ được phóng phủ kín khung khi tỉ lệ ảnh gần với tỉ lệ khung
+ * (chỉ mất tối đa ~20% mép trên/dưới hoặc hai bên). Lệch nhiều hơn → hiện trọn ảnh
+ * để không cắt mất chữ, phần trống lấp bằng chính ảnh đó làm mờ.
+ */
+const MAX_COVER_STRETCH = 1.25;
+
+/**
  * Banner lớn trang chủ: trượt tự động, có mũi tên, chấm chuyển slide,
  * vuốt trên điện thoại và phím ←/→. Dừng khi rê chuột/focus và khi người
  * dùng bật "giảm chuyển động".
@@ -142,10 +149,34 @@ function Slide({
   position: string;
 }) {
   const hasText = Boolean(slide.title);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const [imageRatio, setImageRatio] = useState(0);
+  const [frameRatio, setFrameRatio] = useState(0);
+
+  // Tỉ lệ khung đổi theo cỡ màn hình (4:3 → 16:7 → 21:8, cao tối đa 42rem).
+  useEffect(() => {
+    const el = frameRef.current;
+    if (!el || hasText) return;
+    const measure = () => {
+      const { width, height } = el.getBoundingClientRect();
+      if (width && height) setFrameRatio(width / height);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [hasText]);
+
+  const cover =
+    hasText ||
+    (imageRatio > 0 &&
+      frameRatio > 0 &&
+      Math.max(imageRatio / frameRatio, frameRatio / imageRatio) <= MAX_COVER_STRETCH);
+
   const image = (
     <>
-      {/* Poster có sẵn chữ: hiện trọn ảnh, hai bên lấp bằng chính ảnh đó làm mờ. */}
-      {hasText ? null : (
+      {/* Poster có sẵn chữ lệch tỉ lệ khung: hiện trọn ảnh, phần trống lấp bằng chính ảnh đó làm mờ. */}
+      {cover ? null : (
         <Image
           src={slide.image}
           alt=""
@@ -165,13 +196,20 @@ function Slide({
         placeholder={hasText ? 'blur' : 'empty'}
         blurDataURL={hasText ? BLUR_DATA_URL : undefined}
         unoptimized={isUploadedImage(slide.image)}
-        className={hasText ? 'object-cover' : 'object-contain'}
+        onLoad={(event) => {
+          const img = event.currentTarget;
+          if (img.naturalWidth && img.naturalHeight) {
+            setImageRatio(img.naturalWidth / img.naturalHeight);
+          }
+        }}
+        className={cover ? 'object-cover' : 'object-contain'}
       />
     </>
   );
 
   return (
     <div
+      ref={frameRef}
       role="group"
       aria-roledescription="slide"
       aria-label={position}
@@ -207,6 +245,16 @@ function Slide({
             </div>
           </div>
         </>
+      ) : slide.link && /^https?:\/\//.test(slide.link) ? (
+        <a
+          href={slide.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="absolute inset-0"
+          aria-label={slide.subtitle || slide.title || 'Lotus Golf'}
+        >
+          {image}
+        </a>
       ) : slide.link ? (
         <Link
           href={slide.link}

@@ -1,4 +1,5 @@
 import { MEDIA } from '@/constants/media';
+import { CONTACT } from '@/constants/site';
 
 /**
  * Banner trang chủ: 1 banner lớn trượt (4–5 slide) + 4 banner nhỏ bên dưới.
@@ -41,6 +42,17 @@ export const TILE_COUNT = 4;
 export const DEFAULT_HOME_BANNERS: HomeBanners = {
   slides: [
     {
+      // Ảnh đã có sẵn chữ địa chỉ → để trống tiêu đề: hiện trọn ảnh, cả banner bấm được.
+      id: 'slide-dia-chi',
+      image: MEDIA.lotus.addressBanner,
+      title: '',
+      subtitle: 'Lotus Golf — Số 9 Liên Phường, Bình Trưng, TP. Hồ Chí Minh. Xem đường đi',
+      buttonText: '',
+      // Bấm banner địa chỉ → mở thẳng Google Maps (điện thoại tự bật ứng dụng Maps).
+      link: CONTACT.mapUrl,
+      visible: true,
+    },
+    {
       id: 'slide-san-9-ho',
       image: MEDIA.hero.home,
       title: 'Sân golf 9 hố giữa thành phố',
@@ -68,12 +80,14 @@ export const DEFAULT_HOME_BANNERS: HomeBanners = {
       visible: true,
     },
     {
+      // Banner đã có sẵn chữ (logo, "Hương vị Việt bên hồ sen", địa chỉ, số đặt bàn) → để trống tiêu đề.
       id: 'slide-nha-hang',
-      image: MEDIA.hero.lounge,
-      title: 'Nhà hàng ngay cạnh sân',
-      subtitle: 'Bữa trưa sau vòng golf, tiệc sinh nhật, liên hoan công ty.',
-      buttonText: 'Đặt bàn',
-      link: '/nha-hang#dat-ban',
+      image: MEDIA.restaurant.banner,
+      title: '',
+      subtitle:
+        'Lotus Restaurant — Hương vị Việt bên hồ sen. Số 9 Liên Phường, Bình Trưng, TP.HCM. Đặt bàn: 0918 898 481',
+      buttonText: '',
+      link: '/nha-hang',
       visible: true,
     },
     {

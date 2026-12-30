@@ -20,6 +20,12 @@ import { cn } from '@/lib/utils';
 import { getCatalog } from '@/server/services/serviceCatalogService';
 import { getContactSettings } from '@/server/services/settingsService';
 
+/** Poster Đại tiệc cuối năm đón xuân 2027 (mặt trước: combo 01–02, mặt sau: combo 03–04 và ưu đãi nhóm). */
+const COMBO_POSTERS = [
+  '/images/promos/dai-tiec-cuoi-nam-2027-1.jpg',
+  '/images/promos/dai-tiec-cuoi-nam-2027-2.jpg',
+];
+
 const T = {
   vi: {
     metaTitle: 'Lotus Restaurant — Thực đơn và đặt bàn trước',
@@ -38,6 +44,8 @@ const T = {
     heroDescription:
       'Hương sen thanh khiết · Vị quê đẳng cấp. Món đồng quê, hải sản tươi sống, lẩu và tiệc — ngay cạnh sân golf.',
     breadcrumb: 'Nhà hàng',
+    bannerAlt:
+      'Lotus Restaurant — Hương vị Việt bên hồ sen. Chòi lá giữa đầm sen, số 9 Liên Phường, Bình Trưng, TP.HCM. Đặt bàn 0918 898 481',
     reserve: 'Đặt bàn trước',
     seeMenu: 'Xem thực đơn',
     hoursTitle: 'Giờ phục vụ',
@@ -48,7 +56,7 @@ const T = {
     groupsText: 'Bàn cho nhóm bạn, gia đình, khách đi cùng golfer.',
     partiesTitle: 'Tiệc & sự kiện',
     partiesText: 'Sinh nhật, liên hoan công ty, tiệc sau giải golf.',
-    imageAlt: 'Lối đi lát gạch giữa sân vườn Lotus Restaurant, nắng xuyên qua rặng tre',
+    imageAlt: 'Sân hiên Lotus Restaurant bên đầm sen lúc chiều tối, dây đèn vừa lên',
     galleryEyebrow: 'Không gian',
     galleryTitle: 'Ăn ngon giữa hồ sen và sân vườn',
     galleryDescription:
@@ -61,7 +69,9 @@ const T = {
     aboutEyebrow: 'Giới thiệu',
     aboutTitle: 'Lánh xa phố thị, giữa cánh đồng sen',
     comboEyebrow: 'Combo',
-    comboTitle: 'Combo tiệc cho cả nhóm',
+    comboTitle: 'Đại tiệc cuối năm đón xuân 2027',
+    comboDescription: 'Sum vầy gia đình, bạn bè, sinh nhật, thôi nôi, tất niên.',
+    comboPosters: ['Poster mặt trước', 'Poster mặt sau'],
     comboReserve: 'Đặt bàn combo',
     perksTitle: 'Ưu đãi đặt tiệc theo nhóm',
     perksDescription: 'Áp dụng cho tiệc gia đình, sinh nhật, thôi nôi và tất niên.',
@@ -128,6 +138,8 @@ const T = {
     heroDescription:
       'The pure scent of lotus · Refined countryside flavours. Vietnamese country cooking, live seafood, hotpots and parties — right beside the golf course.',
     breadcrumb: 'Restaurant',
+    bannerAlt:
+      'Lotus Restaurant — Vietnamese flavours by the lotus pond. Thatched huts over the water, 9 Lien Phuong, Binh Trung, Ho Chi Minh City. Reservations 0918 898 481',
     reserve: 'Reserve a table',
     seeMenu: 'See the menu',
     hoursTitle: 'Opening hours',
@@ -138,7 +150,7 @@ const T = {
     groupsText: 'Tables for friends, families and guests joining golfers.',
     partiesTitle: 'Parties & events',
     partiesText: 'Birthdays, company gatherings and post-tournament dinners.',
-    imageAlt: 'Brick path through the Lotus Restaurant garden, sunlight through the bamboo',
+    imageAlt: 'The Lotus Restaurant terrace by the lotus pond at dusk, string lights glowing',
     galleryEyebrow: 'The space',
     galleryTitle: 'Dine between the lotus pond and the garden',
     galleryDescription:
@@ -151,7 +163,9 @@ const T = {
     aboutEyebrow: 'About us',
     aboutTitle: 'Away from the city, amid the lotus fields',
     comboEyebrow: 'Combo',
-    comboTitle: 'Set menus for the whole group',
+    comboTitle: 'Year-end feast, welcoming spring 2027',
+    comboDescription: 'For family and friends, birthdays, first birthdays and year-end parties.',
+    comboPosters: ['Poster (front)', 'Poster (back)'],
     comboReserve: 'Reserve this combo',
     perksTitle: 'Group party perks',
     perksDescription: 'For family meals, birthdays, first birthdays and year-end parties.',
@@ -219,6 +233,8 @@ const T = {
     heroDescription:
       '맑은 연꽃 향 · 품격 있는 고향의 맛. 베트남 시골 요리, 활해산물, 전골과 연회를 골프장 바로 옆에서 즐기세요.',
     breadcrumb: '레스토랑',
+    bannerAlt:
+      'Lotus Restaurant — 연꽃 연못가의 베트남 맛. 연못 위 초가 정자, 호치민시 빈쯩 리엔프엉 9번지. 예약 0918 898 481',
     reserve: '테이블 예약하기',
     seeMenu: '메뉴 보기',
     hoursTitle: '영업시간',
@@ -229,7 +245,7 @@ const T = {
     groupsText: '친구 모임, 가족, 골퍼와 동행하신 분들을 위한 테이블을 준비해 드립니다.',
     partiesTitle: '연회 & 이벤트',
     partiesText: '생일, 회사 회식, 골프 대회 후 연회.',
-    imageAlt: '대나무 사이로 햇살이 비치는 Lotus Restaurant 정원의 벽돌길',
+    imageAlt: '해 질 녘 전구가 켜진 연꽃 연못가 Lotus Restaurant 테라스',
     galleryEyebrow: '공간',
     galleryTitle: '연꽃 호수와 정원 사이에서 즐기는 식사',
     galleryDescription:
@@ -242,7 +258,9 @@ const T = {
     aboutEyebrow: '소개',
     aboutTitle: '도심을 벗어나 연꽃 들판 한가운데로',
     comboEyebrow: '콤보',
-    comboTitle: '일행 모두를 위한 콤보 세트',
+    comboTitle: '2027년 새봄맞이 송년 만찬',
+    comboDescription: '가족·친구 모임, 생일, 돌잔치, 송년회에 어울리는 콤보입니다.',
+    comboPosters: ['포스터 앞면', '포스터 뒷면'],
     comboReserve: '콤보 예약하기',
     perksTitle: '단체 연회 혜택',
     perksDescription: '가족 모임, 생일, 돌잔치, 송년회에 적용됩니다.',
@@ -364,6 +382,7 @@ export async function RestaurantPage({ lang }: { lang: SiteLang }) {
         title={t.heroTitle}
         description={t.heroDescription}
         image={MEDIA.restaurant.pond}
+        banner={{ src: MEDIA.restaurant.banner, width: 2000, height: 817, alt: t.bannerAlt }}
         breadcrumbs={[{ label: t.breadcrumb }]}
         actions={
           <>
@@ -373,7 +392,7 @@ export async function RestaurantPage({ lang }: { lang: SiteLang }) {
                 <ArrowRight aria-hidden />
               </Button>
             </QuickReserve>
-            <Button asChild variant="inverse-outline" size="lg">
+            <Button asChild variant="outline" size="lg">
               <a href="#thuc-don">{t.seeMenu}</a>
             </Button>
           </>
@@ -385,7 +404,7 @@ export async function RestaurantPage({ lang }: { lang: SiteLang }) {
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-xl)]">
             <Image
-              src={MEDIA.restaurant.gardenPath}
+              src={MEDIA.restaurant.terraceEvening}
               alt={t.imageAlt}
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
@@ -457,91 +476,67 @@ export async function RestaurantPage({ lang }: { lang: SiteLang }) {
       {/* Combo — poster lớn */}
       {combos.length || parties.length ? (
         <Section tone="ivory" id="combo" className="scroll-mt-20">
-          <SectionHeader eyebrow={t.comboEyebrow} title={t.comboTitle} />
+          <SectionHeader
+            eyebrow={t.comboEyebrow}
+            title={t.comboTitle}
+            description={t.comboDescription}
+          />
           <div className="space-y-6">
-            {combos.slice(0, 1).map((combo) => (
-              <article
-                key={combo.id}
-                className="grid overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] md:grid-cols-2"
-              >
-                {combo.image ? (
-                  <div className="relative aspect-square">
-                    <Image
-                      src={combo.image}
-                      alt={combo.name}
-                      fill
-                      sizes="(min-width: 768px) 50vw, 100vw"
-                      className="object-cover"
-                      unoptimized={isUploadedImage(combo.image)}
-                    />
-                  </div>
-                ) : null}
-                <div className="flex flex-col justify-center p-6 md:p-10">
-                  <h3 className="text-2xl md:text-3xl">{combo.name}</h3>
-                  <p className="mt-4 text-3xl font-semibold text-[var(--color-accent)] tabular-nums md:text-4xl">
-                    {menuPriceTextFor(lang, combo)}
-                    {combo.unit ? (
-                      <span className="ml-2 text-base font-normal text-[var(--color-muted)]">
-                        / {combo.unit}
-                      </span>
-                    ) : null}
-                  </p>
-                  <ComboDishes text={combo.description} className="mt-5" />
-                  <div className="mt-8 flex flex-wrap gap-3">
-                    <QuickReserve {...reserveProps} item={reserveItem(combo)}>
-                      <Button variant="accent" size="lg">
-                        {t.comboReserve}
-                        <ArrowRight aria-hidden />
-                      </Button>
-                    </QuickReserve>
-                    <Button asChild variant="outline" size="lg">
-                      <a href={`tel:${CONTACT.restaurantHotline.replace(/\s/g, '')}`}>
-                        <Phone aria-hidden />
-                        {t.call(CONTACT.restaurantHotline)}
+            {/* 4 combo ngang hàng, giống poster */}
+            {combos.length ? (
+              <>
+                <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                  {combos.map((combo) => (
+                    <li
+                      key={combo.id}
+                      className="flex flex-col overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-surface-raised)]"
+                    >
+                      {combo.image ? (
+                        <div className="relative aspect-[3/2]">
+                          <Image
+                            src={combo.image}
+                            alt={combo.name}
+                            fill
+                            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                            className="object-cover"
+                            unoptimized={isUploadedImage(combo.image)}
+                          />
+                        </div>
+                      ) : null}
+                      <div className="flex flex-1 flex-col p-5 md:p-6">
+                        <h3 className="text-xl">{combo.name}</h3>
+                        <p className="mt-1 text-2xl font-semibold text-[var(--color-accent)] tabular-nums">
+                          {menuPriceTextFor(lang, combo)}
+                        </p>
+                        <ComboDishes text={combo.description} className="mt-4 flex-1 text-sm" />
+                        <QuickReserve {...reserveProps} item={reserveItem(combo)}>
+                          <Button variant="accent" className="mt-6 self-start">
+                            {t.comboReserve}
+                            <ArrowRight aria-hidden />
+                          </Button>
+                        </QuickReserve>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+                <div className="flex flex-wrap items-center gap-3">
+                  <Button asChild variant="outline">
+                    <a href={`tel:${CONTACT.restaurantHotline.replace(/\s/g, '')}`}>
+                      <Phone aria-hidden />
+                      {t.call(CONTACT.restaurantHotline)}
+                    </a>
+                  </Button>
+                  {COMBO_POSTERS.map((poster, i) => (
+                    <Button key={poster} asChild variant="ghost">
+                      <a href={poster} target="_blank" rel="noopener">
+                        {t.comboPosters[i]}
+                        <ArrowUpRight aria-hidden />
                       </a>
                     </Button>
-                  </div>
-                  <p className="mt-4 text-xs text-[var(--color-muted)]">{t.comboHint}</p>
+                  ))}
+                  <p className="w-full text-xs text-[var(--color-muted)]">{t.comboHint}</p>
                 </div>
-              </article>
-            ))}
-
-            {/* Các combo còn lại: thẻ nhỏ xếp hàng ngang */}
-            {combos.length > 1 ? (
-              <ul className="grid gap-5 md:grid-cols-3">
-                {combos.slice(1).map((combo) => (
-                  <li
-                    key={combo.id}
-                    className="flex flex-col overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-surface-raised)]"
-                  >
-                    {combo.image ? (
-                      <div className="relative aspect-[3/2]">
-                        <Image
-                          src={combo.image}
-                          alt={combo.name}
-                          fill
-                          sizes="(min-width: 768px) 33vw, 100vw"
-                          className="object-cover"
-                          unoptimized={isUploadedImage(combo.image)}
-                        />
-                      </div>
-                    ) : null}
-                    <div className="flex flex-1 flex-col p-6">
-                      <h3 className="text-xl">{combo.name}</h3>
-                      <p className="mt-1 text-2xl font-semibold text-[var(--color-accent)] tabular-nums">
-                        {menuPriceTextFor(lang, combo)}
-                      </p>
-                      <ComboDishes text={combo.description} className="mt-4 flex-1 text-sm" />
-                      <QuickReserve {...reserveProps} item={reserveItem(combo)}>
-                        <Button variant="outline" className="mt-6 self-start">
-                          {t.comboReserve}
-                          <ArrowRight aria-hidden />
-                        </Button>
-                      </QuickReserve>
-                    </div>
-                  </li>
-                ))}
-              </ul>
+              </>
             ) : null}
 
             {parties.length ? (

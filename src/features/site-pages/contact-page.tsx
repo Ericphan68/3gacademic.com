@@ -1,4 +1,13 @@
-import { ArrowRight, Car, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import {
+  ArrowRight,
+  Car,
+  Clock,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Navigation,
+  Phone,
+} from 'lucide-react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -36,8 +45,8 @@ const T = {
     openHoursPrefix: 'Tất cả các ngày trong tuần, ',
     parking: 'Đỗ xe',
     parkingNote: CONTACT.parkingNote as string,
-    mapLink: 'Mở chỉ đường trên Google Maps',
-    mapAlt: 'Lotus Golf, số 9 Liên Phường, Bình Trưng, Thành phố Hồ Chí Minh',
+    mapLink: 'Chỉ đường đến Lotus Golf',
+    mapTitle: 'Bản đồ Google: Lotus Golf, số 9 Liên Phường, Bình Trưng',
     entranceAlt: 'Lối đi lát gạch trong khuôn viên Lotus Golf',
     loungeAlt: 'Ghế ngồi trong chòi lá bên đầm sen',
     ctaTitle: 'Muốn đến thử ngay?',
@@ -73,8 +82,8 @@ const T = {
     parking: 'Parking',
     parkingNote:
       'Private on-site parking, free for guests with a booking. Cars enter through Gate 2, motorbikes through Gate 1.',
-    mapLink: 'Get directions on Google Maps',
-    mapAlt: 'Lotus Golf, 9 Lien Phuong, Binh Trung, Ho Chi Minh City',
+    mapLink: 'Get directions',
+    mapTitle: 'Google map: Lotus Golf, 9 Lien Phuong, Binh Trung',
     entranceAlt: 'Brick path through the Lotus Golf grounds',
     loungeAlt: 'Seating in a thatched hut by the lotus pond',
     ctaTitle: 'Want to try it out?',
@@ -106,8 +115,8 @@ const T = {
     parking: '주차',
     parkingNote:
       '단지 내 전용 주차장이 있으며, 예약 고객은 무료입니다. 승용차는 2번 게이트, 오토바이는 1번 게이트로 진입해 주세요.',
-    mapLink: 'Google 지도에서 길 찾기',
-    mapAlt: 'Lotus Golf, 9 Liên Phường, Bình Trưng, 호치민시',
+    mapLink: '길찾기',
+    mapTitle: 'Google 지도: Lotus Golf, 빈쯩 리엔프엉 9번지',
     entranceAlt: 'Lotus Golf 구내 벽돌길',
     loungeAlt: '연못가 초가 정자 좌석',
     ctaTitle: '지금 바로 방문해 보시겠어요?',
@@ -245,29 +254,32 @@ export async function ContactPage({ lang }: { lang: SiteLang }) {
               </li>
             </ul>
 
-            {/* Ảnh địa chỉ → bấm mở chỉ đường */}
-            <a
-              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Lotus Golf, ${CONTACT.addressLine}`)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group mt-8 block overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)]"
-            >
-              <span className="relative block aspect-video">
-                <Image
-                  src={MEDIA.lotus.addressCard}
-                  alt={t.mapAlt}
-                  fill
-                  sizes="(min-width: 1024px) 48vw, 100vw"
-                  placeholder="blur"
-                  blurDataURL={BLUR_DATA_URL}
-                  className="object-cover"
-                />
-              </span>
-              <span className="flex items-center gap-2 px-4 py-3 text-sm font-medium text-[var(--color-accent)] group-hover:underline">
-                <MapPin className="size-4" aria-hidden />
-                {t.mapLink}
-              </span>
-            </a>
+            {/* Bản đồ Google thật, ghim đúng sân + nút mở chỉ đường */}
+            <div className="mt-8 overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-raised)]">
+              <iframe
+                src={CONTACT.mapEmbedUrl}
+                title={t.mapTitle}
+                className="block aspect-[4/3] w-full border-0 sm:aspect-video"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+              <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+                <p className="flex items-start gap-2 text-sm text-[var(--color-muted)]">
+                  <MapPin
+                    className="mt-0.5 size-4 shrink-0 text-[var(--color-accent)]"
+                    aria-hidden
+                  />
+                  {contact.address}
+                </p>
+                <Button asChild variant="accent" className="shrink-0 rounded-full">
+                  <a href={contact.mapUrl} target="_blank" rel="noopener noreferrer">
+                    <Navigation aria-hidden />
+                    {t.mapLink}
+                  </a>
+                </Button>
+              </div>
+            </div>
 
             {/* Ảnh lối vào */}
             <div className="mt-6 grid grid-cols-2 gap-4">

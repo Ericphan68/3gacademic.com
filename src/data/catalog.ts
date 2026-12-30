@@ -286,6 +286,16 @@ export const DEFAULT_CATALOG: Catalog = {
   },
   promos: [
     {
+      id: 'km-combo-golf-am-thuc',
+      title: 'Combo Golf & Ẩm thực — 1.399.000đ/4 khách',
+      description:
+        '4 golfer chơi 9 hố sân Lotus và 1 bàn tiệc 4 món theo set menu: gỏi ngó sen tôm thịt, cá lóc nướng trui, chả giò sen, lẩu bắp bò nhúng mẻ.',
+      period: 'Nhóm 4 khách · Gọi đặt trước',
+      image: '/images/promos/combo-golf-am-thuc.jpg',
+      link: 'tel:0917999148',
+      visible: true,
+    },
+    {
       id: 'km-golf-night-2026',
       title: 'Lotus Golf Night — Golf thả ga, nướng mê say',
       description:
@@ -300,10 +310,20 @@ export const DEFAULT_CATALOG: Catalog = {
       id: 'km-dai-tiec-cuoi-nam',
       title: 'Đại tiệc cuối năm đón xuân 2027',
       description:
-        'Bốn combo từ 599.000đ tại Lotus Restaurant cho tiệc gia đình, sinh nhật, thôi nôi, tất niên. Đặt tiệc theo nhóm được tặng món, giảm hóa đơn hoặc trang trí.',
+        'Bốn combo từ 299.000đ tại Lotus Restaurant cho tiệc gia đình, sinh nhật, thôi nôi, tất niên. Đặt tiệc theo nhóm được tặng món, giảm hóa đơn hoặc trang trí.',
       period: 'Đón xuân 2027',
-      image: '/images/promos/dai-tiec-cuoi-nam.jpg',
+      image: '/images/promos/dai-tiec-cuoi-nam-2027-1.jpg',
       link: '/nha-hang#combo',
+      visible: true,
+    },
+    {
+      id: 'km-dai-tiec-theo-nhom',
+      title: 'Đặt tiệc theo nhóm — Combo 03, Combo 04 và quà tặng',
+      description:
+        'Combo 03 699.000đ, Combo 04 799.000đ. Dưới 10 khách tặng món hoặc thức uống; trên 10 khách tặng món và giảm hóa đơn; trên 20 khách tặng trang trí backdrop; trên 30 khách tặng trang trí và giảm hóa đơn; trên 50 khách tặng trang trí và âm thanh.',
+      period: 'Đón xuân 2027 · Lotus Restaurant',
+      image: '/images/promos/dai-tiec-cuoi-nam-2027-2.jpg',
+      link: 'tel:0918898481',
       visible: true,
     },
     {
@@ -323,7 +343,8 @@ export const DEFAULT_CATALOG: Catalog = {
         '1 vòng golf 9 hố + 50 bóng tập chỉ 350.000đ/người. Đi 4 người chỉ tính tiền 3: 1.050.000đ/nhóm.',
       period: 'Thứ 2 – Thứ 6, 09:00 – 14:00',
       link: '/choi-golf#golden-hour',
-      visible: true,
+      // Tạm ẩn khỏi trang Khuyến mãi (30/12/2026). Gói Golden Hour vẫn có trong bảng giá Chơi golf.
+      visible: false,
     },
     {
       id: 'km-thu-tu',
@@ -331,7 +352,7 @@ export const DEFAULT_CATALOG: Catalog = {
       description:
         'Mỗi thứ Tư, ra sân một vòng 9 hố chỉ 200.000đ/người. Thỏa sức chơi golf, lan tỏa niềm vui!',
       period: 'Thứ 4 hằng tuần, 09:00 – 15:00',
-      image: '/images/promos/khuyen-mai-thu-tu.jpg',
+      image: '/images/promos/ngay-thu-tu-2027.jpg',
       visible: true,
     },
     {

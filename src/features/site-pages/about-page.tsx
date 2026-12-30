@@ -43,7 +43,7 @@ const T = {
     storyEyebrow: 'Câu chuyện thương hiệu',
     storyTitle: 'Vì sao Lotus ra đời',
     story: BRAND_STORY.map((b) => ({ heading: b.heading, body: b.body })),
-    storyImageAlt: 'Người chơi tập gậy trên thảm cỏ Lotus Golf',
+    storyImageAlt: 'Hai nữ golfer trên sân Lotus Golf, một người đang swing',
     stats: ABOUT_STATS.map((s) => ({ value: s.value, label: s.label })),
     vision: 'Tầm nhìn',
     visionText: VISION_MISSION.vision,
@@ -116,7 +116,7 @@ const T = {
         body: 'Our management system handles the repetitive work: bookings, check-in, remembering your preferences and tracking your lesson progress. That frees our team for the one thing machines can’t do — genuinely caring for every guest.',
       },
     ],
-    storyImageAlt: 'A golfer practising on the grass at Lotus Golf',
+    storyImageAlt: 'Two women golfers on the Lotus Golf course, one mid-swing',
     stats: [
       { value: '06:00–22:00', label: 'Open every day' },
       { value: '48', label: 'Two-level hitting bays' },
@@ -325,7 +325,7 @@ const T = {
         body: 'Lotus의 관리 시스템이 예약, 체크인, 고객 취향 기억, 레슨 진도 관리 같은 반복적인 일을 맡습니다. 덕분에 저희 직원들은 기계가 할 수 없는 일, 즉 한 분 한 분을 진심으로 챙기는 일에 집중할 수 있습니다.',
       },
     ],
-    storyImageAlt: 'Lotus Golf 잔디에서 연습하는 골퍼',
+    storyImageAlt: 'Lotus Golf 코스에서 스윙하는 여성 골퍼와 동반자',
     stats: [
       { value: '06:00–22:00', label: '매일 운영' },
       { value: '48', label: '2층 타석' },
@@ -564,7 +564,7 @@ export function AboutPage({ lang }: { lang: SiteLang }) {
           <div className="lg:pt-16">
             <div className="relative aspect-[3/4] overflow-hidden rounded-[var(--radius-xl)] bg-[var(--color-muted-surface)]">
               <Image
-                src={MEDIA.lotus.practice}
+                src={MEDIA.lotus.ladiesSwing}
                 alt={t.storyImageAlt}
                 fill
                 sizes="(min-width: 1024px) 35vw, 92vw"

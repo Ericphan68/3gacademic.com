@@ -93,6 +93,7 @@ export function localBusinessJsonLd() {
         closes: CONTACT.closeTime,
       },
     ],
+    hasMap: CONTACT.mapUrl,
     sameAs: [CONTACT.zalo],
     amenityFeature: [
       { '@type': 'LocationFeatureSpecification', name: 'Driving Range', value: true },

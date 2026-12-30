@@ -14,6 +14,8 @@ export interface ContactSettings {
   hotline: string;
   email: string;
   address: string;
+  /** Link Google Maps của sân (https). */
+  mapUrl: string;
   openHours: string;
   zalo: string;
   whatsapp: string;
@@ -25,6 +27,10 @@ export interface ContactSettings {
 
 const asString = (value: unknown, fallback: string): string =>
   typeof value === 'string' && value.length > 0 ? value : fallback;
+
+/** Chỉ nhận link https — link này được gắn vào nút bấm trên toàn website. */
+const httpsOnly = (value: unknown, fallback: string): string =>
+  typeof value === 'string' && /^https:\/\/\S+$/.test(value) ? value : fallback;
 
 /** Link Zalo mẫu có sẵn từ lúc dựng web, đã lỡ lưu vào Cấu hình — coi như chưa nhập. */
 const DEMO_ZALO = 'https://zalo.me/lotusgolf';
@@ -39,6 +45,7 @@ export async function getContactSettings(): Promise<ContactSettings> {
             'site.hotline',
             'site.email',
             'site.address',
+            'site.mapUrl',
             'site.openHours',
             'social.zalo',
             'social.whatsapp',
@@ -57,6 +64,7 @@ export async function getContactSettings(): Promise<ContactSettings> {
       hotline: asString(map.get('site.hotline'), CONTACT.hotline),
       email: asString(map.get('site.email'), CONTACT.email),
       address: asString(map.get('site.address'), CONTACT.addressLine),
+      mapUrl: httpsOnly(map.get('site.mapUrl'), CONTACT.mapUrl),
       openHours: asString(map.get('site.openHours'), CONTACT.openHours),
       zalo: asString(map.get('social.zalo'), CONTACT.zalo),
       whatsapp: asString(map.get('social.whatsapp'), CONTACT.whatsapp),
@@ -71,6 +79,7 @@ export async function getContactSettings(): Promise<ContactSettings> {
       hotline: CONTACT.hotline,
       email: CONTACT.email,
       address: CONTACT.addressLine,
+      mapUrl: CONTACT.mapUrl,
       openHours: CONTACT.openHours,
       zalo: CONTACT.zalo,
       whatsapp: CONTACT.whatsapp,

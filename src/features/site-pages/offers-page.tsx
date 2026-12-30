@@ -23,6 +23,8 @@ const T = {
     description:
       'Nhắc nhân viên chương trình bạn muốn dùng khi được gọi xác nhận hoặc khi thanh toán tại quầy.',
     breadcrumb: 'Khuyến mãi',
+    bannerAlt:
+      'Nữ golfer đội mũ xanh kéo xe gậy trên fairway Lotus Golf, phía sau là các golfer đang ra sân',
     bookNow: 'Đặt lịch ngay',
   },
   en: {
@@ -40,6 +42,8 @@ const T = {
     description:
       'Just mention the offer you’d like to use when our staff call to confirm your booking, or when you pay at the counter.',
     breadcrumb: 'Offers',
+    bannerAlt:
+      'A golfer in a green bucket hat pulling her trolley on the Lotus Golf fairway, with other players behind her',
     bookNow: 'Book now',
   },
   ko: {
@@ -52,6 +56,8 @@ const T = {
     description:
       '이용하실 프로모션은 직원의 예약 확인 전화 때나 현장 카운터에서 결제하실 때 말씀해 주세요.',
     breadcrumb: '프로모션',
+    bannerAlt:
+      'Lotus Golf 페어웨이에서 골프 카트를 끄는 초록 모자의 여성 골퍼, 뒤로 라운드 중인 골퍼들',
     bookNow: '지금 예약',
   },
 } satisfies Record<SiteLang, unknown>;
@@ -80,6 +86,7 @@ export async function OffersPage({ lang }: { lang: SiteLang }) {
         title={t.title}
         description={t.description}
         image={MEDIA.hero.membership}
+        banner={{ src: MEDIA.lotus.offersBanner, width: 2000, height: 667, alt: t.bannerAlt }}
         breadcrumbs={[{ label: t.breadcrumb }]}
         size="sm"
       />

@@ -20,6 +20,7 @@ export function PageHero({
   size = 'md',
   children,
   lang = 'vi',
+  banner,
 }: {
   lang?: SiteLang;
   eyebrow?: string;
@@ -31,7 +32,54 @@ export function PageHero({
   align?: 'left' | 'center';
   size?: 'sm' | 'md' | 'lg';
   children?: React.ReactNode;
+  /**
+   * Banner đã thiết kế sẵn chữ (logo, khẩu hiệu…): hiện trọn chiều ngang theo đúng tỉ lệ ảnh,
+   * không chồng chữ lên. Tiêu đề, mô tả và nút chuyển xuống ngay dưới banner.
+   */
+  banner?: { src: string; width: number; height: number; alt: string };
 }) {
+  if (banner) {
+    return (
+      <section>
+        <div
+          className="relative w-full overflow-hidden lg:max-h-[42rem]"
+          style={{ aspectRatio: `${banner.width} / ${banner.height}` }}
+        >
+          <Image
+            src={banner.src}
+            alt={banner.alt}
+            fill
+            priority
+            sizes="100vw"
+            placeholder="blur"
+            blurDataURL={BLUR_DATA_URL}
+            className="object-cover"
+          />
+        </div>
+        <div className="container-lotus py-8 md:py-10">
+          <div className={cn('max-w-3xl', align === 'center' && 'mx-auto text-center')}>
+            <Breadcrumbs items={breadcrumbs} className="mb-4" lang={lang} />
+            {eyebrow ? <p className="eyebrow mb-2 text-[13px] font-bold">{eyebrow}</p> : null}
+            <h1 className="text-3xl md:text-4xl lg:text-5xl">{title}</h1>
+            {description ? (
+              <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-[var(--color-muted)] md:text-lg">
+                {description}
+              </p>
+            ) : null}
+            {actions ? (
+              <div
+                className={cn('mt-6 flex flex-wrap gap-3', align === 'center' && 'justify-center')}
+              >
+                {actions}
+              </div>
+            ) : null}
+            {children}
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   const heightClass = {
     sm: 'min-h-[15rem] py-14 md:min-h-[18rem]',
     md: 'min-h-[19rem] py-16 md:min-h-[24rem] md:py-20',

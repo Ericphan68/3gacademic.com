@@ -41,7 +41,13 @@ export const CONTACT = {
   district: 'TP. Hồ Chí Minh',
   country: 'VN',
   postalCode: '700000',
-  geo: { lat: 10.7769, lng: 106.7009 },
+  /** Toạ độ ghim "Lotus Golf - 9 hole course & drive range" trên Google Maps. */
+  geo: { lat: 10.8018827, lng: 106.7620361 },
+  /** Link chia sẻ của ghim trên Google Maps (Admin → Cấu hình có thể đổi). */
+  mapUrl: 'https://maps.app.goo.gl/N2BbxSkDjbFrgp8Z7',
+  /** Bản đồ nhúng ở trang Liên hệ, đặt ghim đúng toạ độ sân (không cần API key). */
+  mapEmbedUrl:
+    'https://maps.google.com/maps?q=Lotus+Golf+-+9+hole+course+%26+drive+range&ll=10.8018827,106.7620361&z=16&output=embed',
   openHours: '06:00 – 22:00',
   openTime: '06:00',
   closeTime: '22:00',

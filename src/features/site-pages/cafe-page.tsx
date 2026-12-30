@@ -25,6 +25,8 @@ const T = {
     keywords: ['Cà Phê Lotus', 'cà phê Lavazza', 'golf bar', 'điểm tâm sáng', 'Lotus Golf'],
     eyebrow: 'Club House & Golf Bar',
     title: 'Cà Phê Lotus',
+    bannerAlt:
+      'Sảnh Cà Phê Lotus: sofa da, bàn ghế mây, quầy bar xanh và vách kính nhìn ra sân golf, bảng hiệu Lotus Golf',
     seeMenu: 'Xem thực đơn',
     menuEyebrow: 'Thực đơn',
     menuTitle: 'Cà phê, thức uống & món nhắm',
@@ -51,6 +53,8 @@ const T = {
     ],
     eyebrow: 'Club House & Golf Bar',
     title: 'Lotus Café',
+    bannerAlt:
+      'Lotus Café lounge: leather sofas, rattan seating, a green bar counter and glass walls looking out over the golf course, with the Lotus Golf sign',
     seeMenu: 'See the menu',
     menuEyebrow: 'Menu',
     menuTitle: 'Coffee, drinks & bites',
@@ -70,6 +74,8 @@ const T = {
     keywords: ['로터스 카페', '라바짜 커피', '골프 바', '호치민 카페', '골퍼 조식', 'Lotus Golf'],
     eyebrow: '클럽하우스 & 골프 바',
     title: '로터스 카페',
+    bannerAlt:
+      '로터스 카페 라운지: 가죽 소파, 라탄 좌석, 녹색 바 카운터와 골프장이 보이는 유리창, Lotus Golf 간판',
     seeMenu: '메뉴 보기',
     menuEyebrow: '메뉴',
     menuTitle: '커피, 음료 & 안주',
@@ -111,6 +117,7 @@ export async function CafePage({ lang }: { lang: SiteLang }) {
         title={t.title}
         description={catalog.cafe.intro}
         image={HERO_IMAGE}
+        banner={{ src: MEDIA.lotus.cafeBanner, width: 2000, height: 667, alt: t.bannerAlt }}
         breadcrumbs={[{ label: t.title }]}
         actions={
           <Button asChild variant="gold" size="lg">
@@ -148,7 +155,9 @@ export async function CafePage({ lang }: { lang: SiteLang }) {
             <h3 className="mt-4 text-lg font-medium">{t.locationTitle}</h3>
             <p className="mt-1 text-sm text-[var(--color-muted)]">{contact.address}</p>
             <Button asChild variant="link" className="mt-2 h-auto px-0">
-              <Link href={href('/contact')}>{t.directions}</Link>
+              <a href={contact.mapUrl} target="_blank" rel="noopener noreferrer">
+                {t.directions}
+              </a>
             </Button>
           </Card>
           <Card className="p-6">

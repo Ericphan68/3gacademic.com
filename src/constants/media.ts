@@ -23,6 +23,16 @@ const LOTUS = {
   gardenWalk: '/images/lotus/loi-di-khuon-vien.jpg',
   lotusPair: '/images/lotus/hai-bong-sen.jpg',
   addressCard: '/images/lotus/dia-chi-lien-phuong.jpg',
+  /** Banner trang chủ: địa chỉ Số 9 Liên Phường, khổ ngang 3:1, đã có chữ sẵn (ảnh 30/12/2026). */
+  addressBanner: '/images/lotus/banner-dia-chi.jpg',
+  /** Banner trang Cà phê: sảnh café tầng trên, bảng hiệu Lotus Golf, khổ 3:1 (ảnh 30/12/2026). */
+  cafeBanner: '/images/lotus/banner-cafe.jpg',
+  /** Banner trang Chơi golf: ba golfer trên green lúc hoàng hôn, khổ 3:1 (ảnh 30/12/2026). */
+  playBanner: '/images/lotus/banner-choi-golf.jpg',
+  /** Banner trang Khuyến mãi: nữ golfer kéo xe gậy trên fairway, khổ 3:1 (ảnh 30/12/2026). */
+  offersBanner: '/images/lotus/banner-khuyen-mai.jpg',
+  /** Hai nữ golfer trên sân, một người đang swing (ảnh 30/12/2026, dọc 4:5). */
+  ladiesSwing: '/images/lotus/hai-nu-golfer.jpg',
 } as const;
 
 export const MEDIA = {
@@ -36,6 +46,12 @@ export const MEDIA = {
     eveningPath: '/images/restaurant/loi-di-len-den.jpg',
     eveningGarden: '/images/restaurant/san-vuon-buoi-toi.jpg',
     partyMenu: '/images/restaurant/thuc-don-tiec.jpg',
+    /** Sân hiên bên đầm sen lúc chiều tối (ảnh 30/12/2026). */
+    terraceEvening: '/images/restaurant/san-hien-buoi-toi.jpg',
+    /** Banner trang chủ "Hương vị Việt bên hồ sen" — đã có chữ sẵn (ảnh 30/12/2026, 2000×817). */
+    banner: '/images/restaurant/banner-huong-vi-viet.jpg',
+    /** Nhóm nữ golfer nâng ly bên bàn tiệc (ảnh 30/12/2026). */
+    golfersToast: '/images/restaurant/golfer-nang-ly.jpg',
   },
   hero: {
     home: LOTUS.lakeGolfers,

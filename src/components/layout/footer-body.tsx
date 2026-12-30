@@ -17,6 +17,7 @@ const TEXT = {
     tagline: SITE.tagline,
     description: SITE.description,
     open: 'Mở cửa hằng ngày',
+    directions: 'Chỉ đường',
     zalo: 'Nhắn tin qua Zalo',
     follow: 'Kết nối với chúng tôi',
     rights: 'Bảo lưu mọi quyền.',
@@ -28,6 +29,7 @@ const TEXT = {
     description:
       'A 9-hole golf course, driving range, golf lessons with our coaches and a restaurant right by the course. Book online, pay at the counter.',
     open: 'Open daily',
+    directions: 'Get directions',
     zalo: 'Message us on Zalo',
     follow: 'Follow us',
     rights: 'All rights reserved.',
@@ -39,6 +41,7 @@ const TEXT = {
     description:
       '9홀 골프 코스, 드라이빙 레인지, 코치와 함께하는 골프 레슨, 코스 바로 옆 레스토랑. 온라인으로 예약하고 현장에서 결제하세요.',
     open: '매일 영업',
+    directions: '길찾기',
     zalo: 'Zalo로 문의하기',
     follow: '팔로우하기',
     rights: 'All rights reserved.',
@@ -70,7 +73,17 @@ export function FooterBody({ contact }: { contact: ContactSettings }) {
                   className="mt-0.5 size-4 shrink-0 text-[var(--color-champagne-300)]"
                   aria-hidden
                 />
-                <span>{contact.address}</span>
+                <span>
+                  {contact.address}
+                  <a
+                    href={contact.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1 block font-medium text-[var(--color-champagne-300)] transition-colors hover:text-white hover:underline"
+                  >
+                    {t.directions} →
+                  </a>
+                </span>
               </li>
               <li className="flex gap-3">
                 <Clock

@@ -47,7 +47,7 @@ const T = {
     allLessons: 'Tất cả gói học',
     restaurantEyebrow: 'Nhà hàng',
     restaurantTitle: 'Ăn ngon sau vòng golf',
-    restaurantAlt: 'Nhà hàng Lotus Golf',
+    restaurantAlt: 'Nhóm golfer nâng ly bên bàn tiệc tại Lotus Restaurant',
     bookTable: 'Đặt bàn',
     seeMenu: 'Xem thực đơn',
     promoEyebrow: 'Khuyến mãi',
@@ -80,7 +80,7 @@ const T = {
     allLessons: 'All lessons',
     restaurantEyebrow: 'Restaurant',
     restaurantTitle: 'Great food after your round',
-    restaurantAlt: 'Lotus Golf restaurant',
+    restaurantAlt: 'Golfers raising a toast over a shared meal at Lotus Restaurant',
     bookTable: 'Book a table',
     seeMenu: 'See the menu',
     promoEyebrow: 'Offers',
@@ -113,7 +113,7 @@ const T = {
     allLessons: '전체 레슨',
     restaurantEyebrow: '레스토랑',
     restaurantTitle: '라운드 후 즐기는 맛있는 식사',
-    restaurantAlt: 'Lotus Golf 레스토랑',
+    restaurantAlt: 'Lotus Restaurant에서 건배하는 골퍼들',
     bookTable: '테이블 예약',
     seeMenu: '메뉴 보기',
     promoEyebrow: '프로모션',
@@ -221,7 +221,7 @@ export async function HomePage({ lang }: { lang: SiteLang }) {
             />
             <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-xl)]">
               <Image
-                src={MEDIA.restaurant.pond}
+                src={MEDIA.restaurant.golfersToast}
                 alt={t.restaurantAlt}
                 fill
                 sizes="(min-width: 1024px) 40vw, 100vw"
@@ -292,7 +292,10 @@ export async function HomePage({ lang }: { lang: SiteLang }) {
               </Link>
             </Button>
             <Button asChild variant="inverse-outline" size="lg">
-              <Link href={href('/contact')}>{t.directions}</Link>
+              <a href={contact.mapUrl} target="_blank" rel="noopener noreferrer">
+                <MapPin aria-hidden />
+                {t.directions}
+              </a>
             </Button>
           </div>
         </div>
