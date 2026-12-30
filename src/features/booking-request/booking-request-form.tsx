@@ -21,43 +21,14 @@ import { Field, Input, QuantityStepper, Switch, Textarea } from '@/components/ui
 import {
   estimatePrice,
   RESTAURANT_SERVICE_ID,
-  TIME_SLOTS,
   visibleServices,
   type Catalog,
   type ServiceItem,
 } from '@/data/catalog';
 import { localePath, type SiteLang } from '@/lib/i18n/site';
 import { isValidPhone } from '@/lib/phone';
+import { availableSlots, nextDays, slotPeriod } from '@/lib/vn-date';
 import { cn } from '@/lib/utils';
-
-/* ------------------------------------------------------------------ */
-/* Ngày giờ theo giờ Việt Nam (khớp với API kiểm tra ngày)            */
-/* ------------------------------------------------------------------ */
-
-/** "Bây giờ" theo giờ Việt Nam, đọc bằng các hàm getUTC*. */
-const nowVN = () => new Date(Date.now() + 7 * 3600_000);
-const isoDate = (d: Date) => d.toISOString().slice(0, 10);
-/** 7 ngày tới, tính từ hôm nay (giờ Việt Nam). */
-function nextDays(count: number): string[] {
-  const start = nowVN();
-  return Array.from({ length: count }, (_, i) =>
-    isoDate(new Date(start.getTime() + i * 86_400_000)),
-  );
-}
-/** Khung giờ còn đặt được: hôm nay thì phải sau giờ hiện tại ít nhất 30 phút. */
-function availableSlots(date: string): string[] {
-  const now = nowVN();
-  if (date !== isoDate(now)) return TIME_SLOTS;
-  const minutesNow = now.getUTCHours() * 60 + now.getUTCMinutes() + 30;
-  return TIME_SLOTS.filter((slot) => {
-    const [h, m] = slot.split(':').map(Number);
-    return h! * 60 + m! >= minutesNow;
-  });
-}
-const slotPeriod = (slot: string) => {
-  const h = Number(slot.slice(0, 2));
-  return h < 12 ? 'morning' : h < 18 ? 'afternoon' : 'evening';
-};
 
 /* ------------------------------------------------------------------ */
 /* Chữ hiển thị                                                       */

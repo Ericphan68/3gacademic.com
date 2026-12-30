@@ -9,8 +9,10 @@ import { Button } from '@/components/ui/button';
 import { BLUR_DATA_URL, MEDIA } from '@/constants/media';
 import { isUploadedImage } from '@/data/home-banners';
 import { CONTACT } from '@/constants/site';
+import type { MenuItem } from '@/data/catalog';
 import { COMBO_CATEGORY, PARTY_CATEGORY } from '@/data/restaurant-menu';
-import { ReservationForm } from '@/features/restaurant/reservation-form';
+import { QuickReserve } from '@/features/restaurant/quick-reserve';
+import { ReservationForm, type ReserveItem } from '@/features/restaurant/reservation-form';
 import type { SiteLang } from '@/lib/i18n/site';
 import { localizeCatalog, menuPriceTextFor, priceTextFor } from '@/lib/i18n/translate-catalog';
 import { buildMetadata } from '@/lib/seo';
@@ -93,7 +95,7 @@ const T = {
         'Sẵn sàng thực đơn chay 6 món riêng biệt, phục vụ chu đáo khách ăn chay trong đoàn.',
       ],
     ] as [string, string][],
-    comboHint: 'Ghi tên combo vào ô “Yêu cầu thêm” khi đặt bàn.',
+    comboHint: 'Bấm đặt là mở khung đặt bàn ngay, combo đã ghi sẵn.',
     menuEyebrow: 'Thực đơn',
     menuTitle: 'Thực đơn Lotus Restaurant',
     menuDescription:
@@ -183,7 +185,8 @@ const T = {
         'A separate six-course vegetarian menu is available for vegetarian guests in your group.',
       ],
     ] as [string, string][],
-    comboHint: 'Add the combo name to the “Special requests” box when you reserve.',
+    comboHint:
+      'Tap reserve and the booking form opens right here, with the combo already filled in.',
     menuEyebrow: 'Menu',
     menuTitle: 'Lotus Restaurant menu',
     menuDescription:
@@ -270,7 +273,7 @@ const T = {
       ],
       ['채식 메뉴', '일행 중 채식하시는 분을 위한 별도의 6코스 채식 메뉴가 준비되어 있습니다.'],
     ] as [string, string][],
-    comboHint: '테이블 예약 시 “추가 요청사항”란에 콤보 이름을 적어 주세요.',
+    comboHint: '예약 버튼을 누르면 콤보가 선택된 예약 창이 바로 열립니다.',
     menuEyebrow: '메뉴',
     menuTitle: 'Lotus Restaurant 메뉴',
     menuDescription:
@@ -337,6 +340,14 @@ export async function RestaurantPage({ lang }: { lang: SiteLang }) {
   const combos = catalog.restaurant.menu.filter((m) => comboIds.has(m.id));
   const parties = catalog.restaurant.menu.filter((m) => partyIds.has(m.id));
   const menu = catalog.restaurant.menu.filter((m) => !comboIds.has(m.id) && !partyIds.has(m.id));
+  // Món khách bấm đặt: tên theo ngôn ngữ trang, tên tiếng Việt gửi nhân viên.
+  const viName = new Map(rawCatalog.restaurant.menu.map((m) => [m.id, m.name]));
+  const reserveItem = (m: MenuItem): ReserveItem => ({
+    name: m.name,
+    staffName: viName.get(m.id) ?? m.name,
+    priceText: `${menuPriceTextFor(lang, m)}${m.unit ? ` / ${m.unit}` : ''}`,
+  });
+  const reserveProps = { hotline: contact.hotline, lang };
 
   const highlights = [
     { icon: Clock, title: t.hoursTitle, text: t.hoursText(contact.openHours) },
@@ -356,12 +367,12 @@ export async function RestaurantPage({ lang }: { lang: SiteLang }) {
         breadcrumbs={[{ label: t.breadcrumb }]}
         actions={
           <>
-            <Button asChild variant="gold" size="lg">
-              <a href="#dat-ban">
+            <QuickReserve {...reserveProps}>
+              <Button variant="gold" size="lg">
                 {t.reserve}
                 <ArrowRight aria-hidden />
-              </a>
-            </Button>
+              </Button>
+            </QuickReserve>
             <Button asChild variant="inverse-outline" size="lg">
               <a href="#thuc-don">{t.seeMenu}</a>
             </Button>
@@ -477,12 +488,12 @@ export async function RestaurantPage({ lang }: { lang: SiteLang }) {
                   </p>
                   <ComboDishes text={combo.description} className="mt-5" />
                   <div className="mt-8 flex flex-wrap gap-3">
-                    <Button asChild variant="accent" size="lg">
-                      <a href="#dat-ban">
+                    <QuickReserve {...reserveProps} item={reserveItem(combo)}>
+                      <Button variant="accent" size="lg">
                         {t.comboReserve}
                         <ArrowRight aria-hidden />
-                      </a>
-                    </Button>
+                      </Button>
+                    </QuickReserve>
                     <Button asChild variant="outline" size="lg">
                       <a href={`tel:${CONTACT.restaurantHotline.replace(/\s/g, '')}`}>
                         <Phone aria-hidden />
@@ -521,12 +532,12 @@ export async function RestaurantPage({ lang }: { lang: SiteLang }) {
                         {menuPriceTextFor(lang, combo)}
                       </p>
                       <ComboDishes text={combo.description} className="mt-4 flex-1 text-sm" />
-                      <Button asChild variant="outline" className="mt-6 self-start">
-                        <a href="#dat-ban">
+                      <QuickReserve {...reserveProps} item={reserveItem(combo)}>
+                        <Button variant="outline" className="mt-6 self-start">
                           {t.comboReserve}
                           <ArrowRight aria-hidden />
-                        </a>
-                      </Button>
+                        </Button>
+                      </QuickReserve>
                     </div>
                   </li>
                 ))}
@@ -590,12 +601,20 @@ export async function RestaurantPage({ lang }: { lang: SiteLang }) {
                               </li>
                             ))}
                         </ol>
-                        <Button asChild variant="outline" className="mt-6 self-start">
-                          <a href="#dat-ban" aria-label={`${t.partyReserve}: ${party.name}`}>
+                        <QuickReserve
+                          {...reserveProps}
+                          item={reserveItem(party)}
+                          defaultGuests={guests || undefined}
+                        >
+                          <Button
+                            variant="accent"
+                            className="mt-6 self-start"
+                            aria-label={`${t.partyReserve}: ${party.name}`}
+                          >
                             {t.partyReserve}
                             <ArrowRight aria-hidden />
-                          </a>
-                        </Button>
+                          </Button>
+                        </QuickReserve>
                       </li>
                     );
                   })}
