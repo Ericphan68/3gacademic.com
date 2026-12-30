@@ -33,6 +33,8 @@ const LOTUS = {
   offersBanner: '/images/lotus/banner-khuyen-mai.jpg',
   /** Hai nữ golfer trên sân, một người đang swing (ảnh 30/12/2026, dọc 4:5). */
   ladiesSwing: '/images/lotus/hai-nu-golfer.jpg',
+  /** Golfer nam vung gậy lúc hoàng hôn, phía sau là Landmark 81 (1920×1080). */
+  golferSunset: '/images/lotus/golfer-nam-hoang-hon.jpg',
 } as const;
 
 export const MEDIA = {

@@ -56,14 +56,14 @@ export function FooterBody({ contact }: { contact: ContactSettings }) {
   const t = TEXT[lang];
 
   return (
-    <footer className="border-t border-white/10 bg-[var(--color-navy-900)] text-[var(--color-navy-100)]">
+    <footer className="border-t border-white/10 bg-[var(--color-golf-950)] text-[var(--color-golf-100)]">
       <div className="container-lotus py-14 md:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.15fr_2fr]">
           {/* Cột thương hiệu */}
           <div>
             <Logo inverse size="lg" href={localePath(lang, '/')} />
             <p className="mt-5 max-w-sm text-sm leading-relaxed">{t.tagline}</p>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-[var(--color-navy-200)]">
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-[var(--color-golf-200)]">
               {t.description}
             </p>
 
@@ -174,7 +174,7 @@ export function FooterBody({ contact }: { contact: ContactSettings }) {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-lotus flex flex-col gap-3 py-6 text-xs text-[var(--color-navy-200)] sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-lotus flex flex-col gap-3 py-6 text-xs text-[var(--color-golf-200)] sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {SITE.legalName}. {t.rights}
           </p>

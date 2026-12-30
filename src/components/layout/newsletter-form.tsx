@@ -48,13 +48,13 @@ export function NewsletterForm() {
     <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-center">
       <div>
         <h2 className="text-2xl text-white md:text-3xl">Nhận ưu đãi trước tất cả mọi người</h2>
-        <p className="mt-3 max-w-lg text-sm leading-relaxed text-[var(--color-navy-200)]">
+        <p className="mt-3 max-w-lg text-sm leading-relaxed text-[var(--color-golf-200)]">
           Flash Sale giờ thấp điểm thường hết trong vài giờ. Đăng ký để nhận thông báo sớm, kèm lịch sự
           kiện và các ưu đãi dành riêng cho người đăng ký.
         </p>
         <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2.5">
           {PERKS.map((perk) => (
-            <li key={perk.label} className="flex items-center gap-2 text-sm text-[var(--color-navy-100)]">
+            <li key={perk.label} className="flex items-center gap-2 text-sm text-[var(--color-golf-100)]">
               <perk.icon className="size-4 text-[var(--color-champagne-300)]" aria-hidden />
               {perk.label}
             </li>

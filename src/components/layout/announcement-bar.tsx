@@ -28,7 +28,7 @@ export function AnnouncementBar({
   if (hydrated && dismissed) return null;
 
   return (
-    <div className="relative z-50 bg-[var(--color-navy-800)] text-[var(--color-champagne-50)]">
+    <div className="relative z-50 bg-[var(--color-golf-800)] text-[var(--color-champagne-50)]">
       <div className="container-lotus flex items-center justify-center gap-3 py-2.5 pr-10 text-center">
         <Sparkles
           className="hidden size-4 shrink-0 text-[var(--color-champagne-300)] sm:block"

@@ -53,7 +53,7 @@ export const FAQS: FaqItem[] = [
     ],
     [
       'Một buổi tập tốn khoảng bao nhiêu?',
-      'Gói cơ bản từ 320.000đ cho một giờ tập. Gói dành cho người mới có kèm hướng dẫn từ 390.000đ. Bạn xem chi tiết ở trang Trải nghiệm.',
+      'Gói 50 bóng tập 100.000đ. Gói 100 bóng tập 150.000đ trong khung 9h – 15h, 200.000đ khung 6h – 9h và 15h – 20h. Một vòng 9 hố từ 300.000đ (9h – 15h ngày thường). Xem đủ bảng giá ở trang Chơi golf.',
     ],
     [
       'Bao lâu thì tôi chơi được ra sân 18 hố?',
@@ -83,7 +83,7 @@ export const FAQS: FaqItem[] = [
     ],
     [
       'Khung giờ nào rẻ nhất?',
-      'Khung 09:00–15:00 các ngày trong tuần là giờ thấp điểm, có mức giá tốt nhất và thường vắng hơn.',
+      'Khung 9h – 15h: 100 bóng tập chỉ 150.000đ, một vòng 9 hố ngày thường chỉ 300.000đ. Thứ 7, Chủ nhật ra sân 500.000đ cả ngày.',
     ],
     [
       'Check-in như thế nào?',
@@ -206,7 +206,7 @@ export const FAQS: FaqItem[] = [
   ]),
   ...make('equipment', [
     ['Tôi chưa có gậy, có sao không?', 'Không sao. Lotus cho mượn bộ gậy đầy đủ, chọn theo chiều cao và tay thuận của bạn.'],
-    ['Mượn gậy có mất phí không?', 'Một số gói đã bao gồm. Nếu chưa, phí thuê là 150.000đ một bộ.'],
+    ['Mượn gậy có mất phí không?', 'Phí thuê là 200.000đ một bộ gậy. Báo nhân viên khi đặt lịch để được chuẩn bị sẵn.'],
     ['Tôi mang gậy riêng được không?', 'Hoàn toàn được, và Lotus khuyến khích nếu bạn đã quen với gậy của mình.'],
     ['Có dịch vụ gửi gậy tại trung tâm không?', 'Có tủ gửi gậy dành cho hội viên Premium và Founder.'],
     ['Trung tâm có bán dụng cụ không?', 'Quầy pro shop có găng tay, bóng, tee và một số phụ kiện cơ bản.'],

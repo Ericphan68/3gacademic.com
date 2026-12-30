@@ -212,29 +212,21 @@ export function PromoGrid({ promos, lang = 'vi' }: { promos: Promo[]; lang?: Sit
       {items.map((promo) => (
         <Card key={promo.id} className="flex flex-col overflow-hidden">
           {promo.image ? (
-            // Khung vuông đều nhau, poster hiện trọn (không cắt chữ); bấm để xem ảnh lớn.
+            // Poster lấp kín bề ngang thẻ, giữ đúng tỉ lệ gốc: không viền mờ, không cắt chữ.
             <a
               href={promo.image}
               target="_blank"
               rel="noopener"
               aria-label={UI[lang].viewPoster(promo.title)}
-              className="relative block aspect-square overflow-hidden bg-[var(--color-navy-900)]"
+              className="block bg-[var(--color-navy-900)]"
             >
               <Image
                 src={promo.image}
-                alt=""
-                fill
-                sizes="200px"
-                className="scale-125 object-cover opacity-70 blur-xl"
-                unoptimized={isUploadedImage(promo.image)}
-                aria-hidden
-              />
-              <Image
-                src={promo.image}
                 alt={promo.title}
-                fill
+                width={1200}
+                height={1200}
                 sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                className="object-contain"
+                className="block h-auto w-full"
                 unoptimized={isUploadedImage(promo.image)}
               />
             </a>

@@ -7,18 +7,17 @@ import { Section, SectionHeader } from '@/components/common/section';
 import { HeroCarousel } from '@/components/home/hero-carousel';
 import { PromoTiles } from '@/components/home/promo-tiles';
 import {
-  ClubRentalCard,
+  bookingHref,
   MenuSection,
   PromoGrid,
   ServiceCard,
-  ServiceGrid,
 } from '@/components/services/catalog-blocks';
 import { Button } from '@/components/ui/button';
 import { BLUR_DATA_URL, MEDIA } from '@/constants/media';
 import { RESTAURANT_SERVICE_ID, visibleServices } from '@/data/catalog';
 import { isActiveUntil } from '@/lib/active-until';
 import { localePath, type SiteLang } from '@/lib/i18n/site';
-import { localizeBanners, localizeCatalog } from '@/lib/i18n/translate-catalog';
+import { localizeBanners, localizeCatalog, priceTextFor } from '@/lib/i18n/translate-catalog';
 import { buildMetadata } from '@/lib/seo';
 import { getHomeBanners } from '@/server/services/homeBannerService';
 import { getCatalog } from '@/server/services/serviceCatalogService';
@@ -56,6 +55,11 @@ const T = {
     openDaily: 'Mở cửa hằng ngày',
     bookNow: 'Đặt lịch ngay',
     directions: 'Chỉ đường',
+    clubRental: 'Thuê gậy',
+    bookShort: 'Đặt ngay',
+    fullPrices: 'Xem bảng giá đầy đủ',
+    allPromos: 'Xem tất cả ưu đãi',
+    bestValue: 'Giá tốt nhất ngày',
   },
   en: {
     metaTitle: 'Lotus Golf — 9-hole golf course, driving range, lessons & restaurant',
@@ -89,6 +93,11 @@ const T = {
     openDaily: 'Open daily',
     bookNow: 'Book now',
     directions: 'Get directions',
+    clubRental: 'Club rental',
+    bookShort: 'Book now',
+    fullPrices: 'See full price list',
+    allPromos: 'See all offers',
+    bestValue: 'Best value',
   },
   ko: {
     metaTitle: 'Lotus Golf — 9홀 골프 코스, 드라이빙 레인지, 골프 레슨, 레스토랑',
@@ -122,6 +131,11 @@ const T = {
     openDaily: '매일 영업',
     bookNow: '지금 예약',
     directions: '오시는 길',
+    clubRental: '클럽 대여',
+    bookShort: '예약하기',
+    fullPrices: '전체 요금 보기',
+    allPromos: '모든 혜택 보기',
+    bestValue: '최고 가성비',
   },
 } satisfies Record<SiteLang, unknown>;
 
@@ -136,6 +150,15 @@ export function homeMetadata(lang: SiteLang): Metadata {
   });
 }
 
+/** Số ưu đãi hiện ở trang chủ; đủ danh sách ở trang Khuyến mãi. */
+const HOME_PROMO_LIMIT = 3;
+
+/** "400.000đ" → số và chữ "đ" tách riêng để tô màu. */
+function splitPrice(price: string) {
+  const match = price.match(/^(.*\d)\s*(đ)$/);
+  return match ? { amount: match[1], currency: match[2] } : { amount: price, currency: '' };
+}
+
 export async function HomePage({ lang }: { lang: SiteLang }) {
   const t = T[lang];
   const href = (path: string) => localePath(lang, path);
@@ -148,7 +171,7 @@ export async function HomePage({ lang }: { lang: SiteLang }) {
   const banners = localizeBanners(rawBanners, lang);
   const play = visibleServices(catalog, 'play');
   const lessons = visibleServices(catalog, 'lesson');
-  const hasPromos = catalog.promos.some((p) => p.visible && isActiveUntil(p.until));
+  const activePromos = catalog.promos.filter((p) => p.visible && isActiveUntil(p.until));
 
   return (
     <>
@@ -165,30 +188,107 @@ export async function HomePage({ lang }: { lang: SiteLang }) {
         </div>
       </section>
 
-      {/* 1. Chơi golf */}
-      <Section>
-        <SectionHeader
-          eyebrow={t.playEyebrow}
-          title={t.playTitle}
-          description={t.playDescription}
-          action={
-            <Button asChild variant="outline">
+      {/* 1. Chơi golf — dải xanh đậm, cùng kiểu bảng giá trang Chơi golf */}
+      <section className="section-y bg-[var(--color-golf-900)] text-[var(--color-ivory)]">
+        <div className="container-lotus">
+          <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl">
+              <p className="eyebrow mb-3 text-[var(--color-champagne-300)]">{t.playEyebrow}</p>
+              <h2 className="text-3xl text-[var(--color-ivory)] md:text-4xl lg:text-[2.75rem]">
+                {t.playTitle}
+              </h2>
+              <p className="mt-4 text-[15px] leading-relaxed text-[var(--color-golf-100)] md:text-base">
+                {t.playDescription}
+              </p>
+            </div>
+            <Button asChild variant="gold" className="self-start md:self-auto">
               <Link href={href('/choi-golf')}>
-                {t.details}
+                {t.fullPrices}
                 <ArrowRight aria-hidden />
               </Link>
             </Button>
-          }
-        />
-        <ServiceGrid services={play} lang={lang} />
-        <div className="mt-5">
-          <ClubRentalCard clubRental={catalog.clubRental} lang={lang} />
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {play.map((service) => {
+              const featured = Boolean(service.featured);
+              const { amount, currency } = splitPrice(priceTextFor(lang, service.price));
+              return (
+                <div
+                  key={service.id}
+                  className={
+                    featured
+                      ? 'relative flex flex-col rounded-[var(--radius-xl)] border-2 border-[var(--color-champagne-300)] bg-[var(--color-golf-800)] p-6 shadow-[var(--shadow-lift)]'
+                      : 'flex flex-col rounded-[var(--radius-xl)] border border-white/10 bg-white/[0.04] p-6 transition-colors hover:border-white/25'
+                  }
+                >
+                  {featured ? (
+                    <span className="absolute -top-3 left-6 rounded-full bg-[var(--color-champagne-300)] px-3 py-0.5 text-xs font-semibold text-[var(--color-golf-900)]">
+                      {t.bestValue}
+                    </span>
+                  ) : null}
+                  <h3 className="text-lg text-[var(--color-ivory)]">{service.name}</h3>
+                  <p className="mt-3 flex items-baseline gap-1">
+                    <span className="font-[family-name:var(--font-display)] text-4xl leading-none text-[var(--color-ivory)] tabular-nums">
+                      {amount}
+                    </span>
+                    {currency ? (
+                      <span className="text-lg text-[var(--color-champagne-300)]">{currency}</span>
+                    ) : null}
+                    {service.price ? (
+                      <span className="ml-1 text-sm text-[var(--color-ivory)]/60">
+                        / {service.unit}
+                      </span>
+                    ) : null}
+                  </p>
+                  {service.duration ? (
+                    <p className="mt-3 flex items-center gap-2 text-sm text-[var(--color-golf-100)]">
+                      <Clock className="size-4 text-[var(--color-champagne-300)]" aria-hidden />
+                      {service.duration}
+                    </p>
+                  ) : null}
+                  <p className="mt-3 line-clamp-2 flex-1 text-sm leading-relaxed text-[var(--color-ivory)]/70">
+                    {service.description}
+                  </p>
+                  <Link
+                    href={bookingHref(service.id, lang)}
+                    className="mt-5 inline-flex items-center gap-2 self-start text-sm font-medium text-[var(--color-champagne-300)] hover:underline"
+                  >
+                    {t.bookShort}
+                    <ArrowRight className="size-4" aria-hidden />
+                  </Link>
+                </div>
+              );
+            })}
+          </div>
+
+          {catalog.clubRental.visible ? (
+            <div
+              id="thue-gay"
+              className="mt-8 flex scroll-mt-28 flex-col gap-3 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between"
+            >
+              <p className="text-sm text-[var(--color-golf-100)]">
+                <span className="font-medium text-[var(--color-ivory)]">{t.clubRental}</span>
+                {catalog.clubRental.description ? ` · ${catalog.clubRental.description}` : null}
+              </p>
+              <p className="shrink-0">
+                <span className="font-[family-name:var(--font-display)] text-2xl text-[var(--color-champagne-300)] tabular-nums">
+                  {priceTextFor(lang, catalog.clubRental.price)}
+                </span>
+                {catalog.clubRental.price ? (
+                  <span className="ml-1 text-sm text-[var(--color-ivory)]/60">
+                    / {catalog.clubRental.unit}
+                  </span>
+                ) : null}
+              </p>
+            </div>
+          ) : null}
         </div>
-      </Section>
+      </section>
 
       {/* 2. Học golf */}
       {lessons.length ? (
-        <Section tone="surface">
+        <Section tone="ivory">
           <SectionHeader
             eyebrow={t.lessonEyebrow}
             title={t.lessonTitle}
@@ -243,22 +343,48 @@ export async function HomePage({ lang }: { lang: SiteLang }) {
         </div>
       </Section>
 
-      {/* 4. Khuyến mãi */}
-      {hasPromos ? (
+      {/* 4. Khuyến mãi — 3 ưu đãi mới nhất, xem đủ ở trang Khuyến mãi */}
+      {activePromos.length ? (
         <Section tone="ivory">
-          <SectionHeader eyebrow={t.promoEyebrow} title={t.promoTitle} />
-          <PromoGrid promos={catalog.promos} lang={lang} />
+          <SectionHeader
+            eyebrow={t.promoEyebrow}
+            title={t.promoTitle}
+            action={
+              activePromos.length > HOME_PROMO_LIMIT ? (
+                <Button asChild variant="outline">
+                  <Link href={href('/khuyen-mai')}>
+                    {t.allPromos}
+                    <ArrowRight aria-hidden />
+                  </Link>
+                </Button>
+              ) : undefined
+            }
+          />
+          <PromoGrid promos={activePromos.slice(0, HOME_PROMO_LIMIT)} lang={lang} />
         </Section>
       ) : null}
 
-      {/* 5. Liên hệ */}
-      <Section tone="navy">
-        <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
+      {/* 5. Liên hệ — nền ảnh phủ xanh đậm như cuối trang Về chúng tôi */}
+      <section className="relative isolate overflow-hidden bg-[var(--color-golf-900)]">
+        <Image
+          src={MEDIA.lotus.lakeGolfers}
+          alt=""
+          fill
+          sizes="100vw"
+          className="-z-10 object-cover opacity-35"
+          aria-hidden
+        />
+        <div
+          className="absolute inset-0 -z-10 bg-gradient-to-r from-[var(--color-golf-900)] via-[var(--color-golf-900)]/90 to-[var(--color-golf-900)]/60"
+          aria-hidden
+        />
+        <div className="container-lotus grid gap-8 py-16 md:grid-cols-[1fr_auto] md:items-center md:py-20">
           <div>
-            <h2 className="text-3xl text-[var(--color-champagne-50)] md:text-4xl">
+            <span className="mb-5 block h-px w-16 bg-[var(--color-champagne-400)]" aria-hidden />
+            <h2 className="text-3xl text-[var(--color-ivory)] md:text-4xl lg:text-5xl">
               {t.visitTitle}
             </h2>
-            <ul className="mt-6 space-y-3 text-[var(--color-navy-100)]">
+            <ul className="mt-6 space-y-3 text-[var(--color-golf-100)]">
               <li className="flex gap-3">
                 <MapPin
                   className="mt-0.5 size-5 shrink-0 text-[var(--color-champagne-300)]"
@@ -278,7 +404,10 @@ export async function HomePage({ lang }: { lang: SiteLang }) {
                   className="mt-0.5 size-5 shrink-0 text-[var(--color-champagne-300)]"
                   aria-hidden
                 />
-                <a href={`tel:${contact.hotline.replace(/\s/g, '')}`} className="hover:text-white">
+                <a
+                  href={`tel:${contact.hotline.replace(/\s/g, '')}`}
+                  className="hover:text-[var(--color-ivory)]"
+                >
                   {contact.hotline}
                 </a>
               </li>
@@ -299,7 +428,7 @@ export async function HomePage({ lang }: { lang: SiteLang }) {
             </Button>
           </div>
         </div>
-      </Section>
+      </section>
     </>
   );
 }

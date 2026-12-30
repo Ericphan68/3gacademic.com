@@ -77,7 +77,7 @@ export const RESTAURANT_SERVICE_ID = 'nha-hang';
 
 export const DEFAULT_CATALOG: Catalog = {
   services: [
-    // ---- Bảng giá dịch vụ golf áp dụng từ 15/11/2026
+    // ---- Bảng giá dịch vụ golf — giá bóng tập và giá sân theo khung giờ (cập nhật 01/2027)
     {
       id: 'bong-50',
       group: 'play',
@@ -90,10 +90,33 @@ export const DEFAULT_CATALOG: Catalog = {
     {
       id: 'bong-100',
       group: 'play',
-      name: 'Gói 100 bóng tập',
+      name: 'Gói 100 bóng tập · 6h – 9h',
       price: 200000,
       unit: 'người',
-      description: 'Đủ thời gian luyện đều các gậy, từ wedge, gậy sắt đến driver.',
+      duration: '06:00 – 09:00',
+      description:
+        'Tập sáng sớm cho mát. Đủ thời gian luyện đều các gậy, từ wedge, gậy sắt đến driver.',
+      visible: true,
+    },
+    {
+      id: 'bong-100-gio-vang',
+      group: 'play',
+      name: 'Gói 100 bóng tập · 9h – 15h',
+      price: 150000,
+      unit: 'người',
+      duration: '09:00 – 15:00',
+      description: 'Giá êm nhất ngày, luyện swing thả ga.',
+      featured: true,
+      visible: true,
+    },
+    {
+      id: 'bong-100-chieu',
+      group: 'play',
+      name: 'Gói 100 bóng tập · 15h – 20h',
+      price: 200000,
+      unit: 'người',
+      duration: '15:00 – 20:00',
+      description: 'Tập buổi chiều và sau giờ làm.',
       visible: true,
     },
     {
@@ -106,13 +129,36 @@ export const DEFAULT_CATALOG: Catalog = {
       visible: true,
     },
     {
+      id: 'ra-san-sang',
+      group: 'play',
+      name: 'Ra sân 9 hố · 6h – 9h',
+      price: 350000,
+      unit: 'người / vòng',
+      duration: '06:00 – 09:00 · Thứ 2 – Thứ 6',
+      description: 'Một vòng 9 hố buổi sáng ngày thường. Từ vòng 2 trong ngày: phụ thu 200.000đ.',
+      visible: true,
+    },
+    {
+      id: 'ra-san-gio-vang',
+      group: 'play',
+      name: 'Ra sân 9 hố · 9h – 15h',
+      price: 300000,
+      unit: 'người / vòng',
+      duration: '09:00 – 15:00 · Thứ 2 – Thứ 6',
+      description:
+        'Giá tốt nhất ngày cho một vòng 9 hố ngày thường. Từ vòng 2 trong ngày: phụ thu 200.000đ.',
+      featured: true,
+      visible: true,
+    },
+    {
       id: 'ra-san-ngay-thuong',
       group: 'play',
-      name: 'Ra sân 9 hố · Thứ 2 – Thứ 6',
+      name: 'Ra sân 9 hố · 15h – 22h',
       price: 400000,
       unit: 'người / vòng',
-      duration: '2 – 2,5 giờ',
-      description: 'Một vòng 9 hố ngày thường. Từ vòng 2 trong ngày: phụ thu 200.000đ.',
+      duration: '15:00 – 22:00 · Thứ 2 – Thứ 6',
+      description:
+        'Một vòng 9 hố buổi chiều và buổi tối, sân lên đèn đến 22:00. Từ vòng 2 trong ngày: phụ thu 200.000đ.',
       visible: true,
     },
     {
@@ -121,8 +167,9 @@ export const DEFAULT_CATALOG: Catalog = {
       name: 'Ra sân 9 hố · Thứ 7 – Chủ nhật',
       price: 500000,
       unit: 'người / vòng',
-      duration: '2 – 2,5 giờ',
-      description: 'Một vòng 9 hố cuối tuần. Từ vòng 2 trong ngày: phụ thu 200.000đ.',
+      duration: 'Cả ngày Thứ 7, Chủ nhật',
+      description:
+        'Một vòng 9 hố cuối tuần, áp dụng mọi khung giờ. Từ vòng 2 trong ngày: phụ thu 200.000đ.',
       visible: true,
     },
     {
@@ -134,7 +181,8 @@ export const DEFAULT_CATALOG: Catalog = {
       duration: '09:00 – 14:00 · Thứ 2 – Thứ 6',
       description: '1 vòng golf 9 hố + 50 bóng tập. Đi 4 người chỉ tính tiền 3: 1.050.000đ/nhóm.',
       freeEvery: 4,
-      visible: true,
+      // Ngưng theo bảng giá khung giờ 01/2027 (9h – 15h ra sân 300.000đ). Bật lại trong Admin nếu mở lại.
+      visible: false,
     },
     {
       id: 'ra-san-tee-ngan',
@@ -285,6 +333,24 @@ export const DEFAULT_CATALOG: Catalog = {
     menu: RESTAURANT_MENU,
   },
   promos: [
+    {
+      id: 'km-golf-night-bbq',
+      title: 'Golf Night & BBQ — Golf thả ga, nướng mê say',
+      description:
+        'Nướng thả ga, chơi thoải mái dưới ánh đèn sân golf. Đặt trước 799.000đ/người, không đặt trước 899.000đ/người. Khách không chơi golf 449.000đ/người, trẻ em dưới 1,3 m giảm 50%. Nhớ đăng ký trước để bếp lên đồ nóng hổi!',
+      period: 'Thứ Ba & Thứ Sáu, 18:00 – 22:00',
+      link: 'tel:0917999148',
+      visible: true,
+    },
+    {
+      id: 'km-golf-night',
+      title: 'Golf Night — Sân lên đèn mỗi đêm',
+      description:
+        'Từ Thứ Hai đến Chủ nhật, sân lên đèn mỗi đêm: chơi tự do, ăn tự lo. Golfer được tặng mã giảm 10% tại Lotus Restaurant.',
+      period: 'Mỗi tối, Thứ 2 – Chủ nhật',
+      link: '/choi-golf#ra-san-ngay-thuong',
+      visible: true,
+    },
     {
       id: 'km-combo-golf-am-thuc',
       title: 'Combo Golf & Ẩm thực — 1.399.000đ/4 khách',

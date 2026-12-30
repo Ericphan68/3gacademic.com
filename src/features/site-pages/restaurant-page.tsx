@@ -111,7 +111,7 @@ const T = {
     menuDescription:
       'Đơn giá tính bằng VNĐ. Hải sản tươi sống và đặc sản theo thời giá được nhân viên báo giá rõ ràng trước khi chế biến.',
     menuNote: (hotline: string) =>
-      `Nhận đặt tiệc gia đình, hội nghị và thiết kế thực đơn riêng theo yêu cầu. Món ghi “đặt trước” vui lòng báo trước khi đến — ghi vào ô “Yêu cầu thêm” khi đặt bàn bên dưới, hoặc gọi ${hotline}.`,
+      `Nhận tổ chức tiệc sinh nhật, cưới hỏi, kỷ niệm ngày cưới, sự kiện và hội nghị, thiết kế thực đơn riêng theo yêu cầu — check-in sang trọng giữa sân golf và hồ sen. Món ghi “đặt trước” vui lòng báo trước khi đến — ghi vào ô “Yêu cầu thêm” khi đặt bàn bên dưới, hoặc gọi ${hotline}.`,
     bookEyebrow: 'Đặt bàn trước',
     bookTitle: 'Giữ chỗ trước, đến là có bàn',
     bookDescription:
@@ -206,7 +206,7 @@ const T = {
     menuDescription:
       'Prices are in VND. Live seafood and market-price specialities are quoted clearly by our staff before cooking.',
     menuNote: (hotline: string) =>
-      `We cater for family celebrations and conferences, and can design a set menu on request. For dishes marked “Pre-order”, please let us know before you arrive — add it to the “Special requests” box when you reserve below, or call ${hotline}.`,
+      `We host birthdays, weddings, anniversaries, events and conferences, and can design a set menu on request — an elegant setting between the golf course and the lotus pond. For dishes marked “Pre-order”, please let us know before you arrive — add it to the “Special requests” box when you reserve below, or call ${hotline}.`,
     bookEyebrow: 'Reserve a table',
     bookTitle: 'Reserve ahead, your table will be ready',
     bookDescription:
@@ -297,7 +297,7 @@ const T = {
     menuDescription:
       '가격은 베트남 동(VND) 기준입니다. 활해산물과 시가 특선 요리는 조리 전에 직원이 가격을 정확히 안내해 드립니다.',
     menuNote: (hotline: string) =>
-      `가족 연회, 회의 행사 예약을 받으며 요청에 따라 맞춤 메뉴도 구성해 드립니다. “사전 예약”으로 표시된 메뉴는 방문 전에 미리 알려 주세요 — 아래 테이블 예약 시 “추가 요청사항”란에 적어 주시거나 ${hotline}로 전화해 주세요.`,
+      `생일, 결혼식, 결혼기념일, 각종 이벤트와 컨퍼런스를 진행하며 요청에 따라 맞춤 메뉴도 구성해 드립니다. 골프장과 연꽃 호수 사이의 품격 있는 공간입니다. “사전 예약”으로 표시된 메뉴는 방문 전에 미리 알려 주세요 — 아래 테이블 예약 시 “추가 요청사항”란에 적어 주시거나 ${hotline}로 전화해 주세요.`,
     bookEyebrow: '테이블 사전 예약',
     bookTitle: '미리 예약하시면 도착하자마자 바로 앉으실 수 있어요',
     bookDescription:
@@ -633,7 +633,7 @@ export async function RestaurantPage({ lang }: { lang: SiteLang }) {
             ) : null}
 
             {/* Ưu đãi đặt tiệc theo nhóm */}
-            <div className="grid gap-8 rounded-[var(--radius-xl)] bg-[var(--color-navy-900)] p-6 text-white md:p-10 lg:grid-cols-[1fr_1.4fr] lg:items-center">
+            <div className="grid gap-8 rounded-[var(--radius-xl)] bg-[var(--color-golf-900)] p-6 text-white md:p-10 lg:grid-cols-[1fr_1.4fr] lg:items-center">
               <div>
                 <h3 className="text-2xl md:text-3xl">{t.perksTitle}</h3>
                 <p className="mt-3 text-white/80">{t.perksDescription}</p>

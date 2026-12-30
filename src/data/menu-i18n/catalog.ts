@@ -200,6 +200,113 @@ export const CATALOG_PHRASES: PhraseMap = {
     en: 'Every Wednesday, play a 9-hole round for just 200,000đ per person. Play all you like and share the fun!',
     ko: '매주 수요일, 9홀 라운드를 1인 200,000đ에 즐기세요. 마음껏 골프를 치고 즐거움을 나누세요!',
   },
+  'Gói 100 bóng tập · 6h – 9h': {
+    en: '100-Ball Practice Bucket · 6am – 9am',
+    ko: '연습볼 100개 패키지 · 06시 – 09시',
+  },
+  'Gói 100 bóng tập · 9h – 15h': {
+    en: '100-Ball Practice Bucket · 9am – 3pm',
+    ko: '연습볼 100개 패키지 · 09시 – 15시',
+  },
+  'Gói 100 bóng tập · 15h – 20h': {
+    en: '100-Ball Practice Bucket · 3pm – 8pm',
+    ko: '연습볼 100개 패키지 · 15시 – 20시',
+  },
+  'Tập sáng sớm cho mát. Đủ thời gian luyện đều các gậy, từ wedge, gậy sắt đến driver.': {
+    en: 'Practise in the cool of the early morning — enough to work through every club, from wedges and irons to the driver.',
+    ko: '선선한 이른 아침 연습. 웨지, 아이언부터 드라이버까지 모든 클럽을 고르게 연습하기에 충분합니다.',
+  },
+  'Giá êm nhất ngày, luyện swing thả ga.': {
+    en: 'The best price of the day — swing as much as you like.',
+    ko: '하루 중 가장 좋은 가격, 마음껏 스윙하세요.',
+  },
+  'Tập buổi chiều và sau giờ làm.': {
+    en: 'For afternoon and after-work practice.',
+    ko: '오후와 퇴근 후 연습에 좋습니다.',
+  },
+  '06:00 – 09:00': {
+    en: '06:00 – 09:00',
+    ko: '06:00 – 09:00',
+  },
+  '09:00 – 15:00': {
+    en: '09:00 – 15:00',
+    ko: '09:00 – 15:00',
+  },
+  '15:00 – 20:00': {
+    en: '15:00 – 20:00',
+    ko: '15:00 – 20:00',
+  },
+  'Ra sân 9 hố · 6h – 9h': {
+    en: '9-Hole Round · 6am – 9am',
+    ko: '9홀 라운드 · 06시 – 09시',
+  },
+  'Ra sân 9 hố · 9h – 15h': {
+    en: '9-Hole Round · 9am – 3pm',
+    ko: '9홀 라운드 · 09시 – 15시',
+  },
+  'Ra sân 9 hố · 15h – 22h': {
+    en: '9-Hole Round · 3pm – 10pm',
+    ko: '9홀 라운드 · 15시 – 22시',
+  },
+  '06:00 – 09:00 · Thứ 2 – Thứ 6': {
+    en: '06:00 – 09:00 · Mon – Fri',
+    ko: '06:00 – 09:00 · 월 – 금',
+  },
+  '09:00 – 15:00 · Thứ 2 – Thứ 6': {
+    en: '09:00 – 15:00 · Mon – Fri',
+    ko: '09:00 – 15:00 · 월 – 금',
+  },
+  '15:00 – 22:00 · Thứ 2 – Thứ 6': {
+    en: '15:00 – 22:00 · Mon – Fri',
+    ko: '15:00 – 22:00 · 월 – 금',
+  },
+  'Cả ngày Thứ 7, Chủ nhật': {
+    en: 'All day Saturday and Sunday',
+    ko: '토·일요일 종일',
+  },
+  'Một vòng 9 hố buổi sáng ngày thường. Từ vòng 2 trong ngày: phụ thu 200.000đ.': {
+    en: 'One weekday morning 9-hole round. Each extra round on the same day: +200,000đ.',
+    ko: '평일 오전 9홀 1라운드. 같은 날 2라운드부터 200,000đ 추가.',
+  },
+  'Giá tốt nhất ngày cho một vòng 9 hố ngày thường. Từ vòng 2 trong ngày: phụ thu 200.000đ.': {
+    en: 'The best weekday price for a 9-hole round. Each extra round on the same day: +200,000đ.',
+    ko: '평일 9홀 라운드 최저가. 같은 날 2라운드부터 200,000đ 추가.',
+  },
+  'Một vòng 9 hố buổi chiều và buổi tối, sân lên đèn đến 22:00. Từ vòng 2 trong ngày: phụ thu 200.000đ.':
+    {
+      en: 'One afternoon or evening 9-hole round, floodlit until 10pm. Each extra round on the same day: +200,000đ.',
+      ko: '오후·저녁 9홀 1라운드, 밤 22시까지 조명 운영. 같은 날 2라운드부터 200,000đ 추가.',
+    },
+  'Một vòng 9 hố cuối tuần, áp dụng mọi khung giờ. Từ vòng 2 trong ngày: phụ thu 200.000đ.': {
+    en: 'One weekend 9-hole round, any time of day. Each extra round on the same day: +200,000đ.',
+    ko: '주말 9홀 1라운드, 모든 시간대 동일. 같은 날 2라운드부터 200,000đ 추가.',
+  },
+  'Golf Night & BBQ — Golf thả ga, nướng mê say': {
+    en: 'Golf Night & BBQ — Golf, BBQ & good times',
+    ko: '골프 나이트 & BBQ — 골프와 바비큐를 마음껏',
+  },
+  'Nướng thả ga, chơi thoải mái dưới ánh đèn sân golf. Đặt trước 799.000đ/người, không đặt trước 899.000đ/người. Khách không chơi golf 449.000đ/người, trẻ em dưới 1,3 m giảm 50%. Nhớ đăng ký trước để bếp lên đồ nóng hổi!':
+    {
+      en: 'All-you-can-grill BBQ and golf under the floodlights. Advance booking 799,000đ per person, walk-ins 899,000đ per person. Non-golfers 449,000đ per person; kids under 1.3 m get 50% off. Please register ahead so the kitchen can have everything hot and ready!',
+      ko: '조명 아래에서 즐기는 골프와 바비큐. 사전 예약 1인 799,000đ, 현장 방문 1인 899,000đ. 골프를 치지 않는 동반자 1인 449,000đ, 키 1.3 m 미만 어린이 50% 할인. 따끈한 음식 준비를 위해 미리 등록해 주세요!',
+    },
+  'Thứ Ba & Thứ Sáu, 18:00 – 22:00': {
+    en: 'Tuesday & Friday, 18:00 – 22:00',
+    ko: '매주 화·금요일, 18:00 – 22:00',
+  },
+  'Golf Night — Sân lên đèn mỗi đêm': {
+    en: 'Golf Night — The course is lit every night',
+    ko: '골프 나이트 — 매일 밤 야간 조명',
+  },
+  'Từ Thứ Hai đến Chủ nhật, sân lên đèn mỗi đêm: chơi tự do, ăn tự lo. Golfer được tặng mã giảm 10% tại Lotus Restaurant.':
+    {
+      en: 'Monday to Sunday, the course is floodlit every night: play as you like, dine as you like. Golfers receive a 10% discount code for Lotus Restaurant.',
+      ko: '월요일부터 일요일까지 매일 밤 조명이 켜집니다. 자유롭게 플레이하고 식사도 자유롭게. 골퍼에게 Lotus Restaurant 10% 할인 코드를 드립니다.',
+    },
+  'Mỗi tối, Thứ 2 – Chủ nhật': {
+    en: 'Every evening, Monday – Sunday',
+    ko: '매일 저녁, 월 – 일',
+  },
   'Thứ 4 hằng tuần, 09:00 – 15:00': {
     en: 'Every Wednesday, 09:00 – 15:00',
     ko: '매주 수요일, 09:00 – 15:00',
@@ -208,10 +315,11 @@ export const CATALOG_PHRASES: PhraseMap = {
     en: 'Golf & Dining Combo — 1,399,000đ for 4 guests',
     ko: '골프 & 다이닝 콤보 — 4인 1,399,000đ',
   },
-  '4 golfer chơi 9 hố sân Lotus và 1 bàn tiệc 4 món theo set menu: gỏi ngó sen tôm thịt, cá lóc nướng trui, chả giò sen, lẩu bắp bò nhúng mẻ.': {
-    en: 'Four golfers play 9 holes at Lotus, then share a 4-course set menu: lotus stem salad with shrimp and pork, whole grilled snakehead fish, lotus spring rolls, and beef shank hotpot with fermented rice.',
-    ko: '골퍼 4명이 Lotus에서 9홀 라운드 후 4코스 세트 메뉴를 즐깁니다: 새우·돼지고기 연근줄기 샐러드, 가물치 통구이, 연근 스프링롤, 발효쌀 소고기 샤브 전골.',
-  },
+  '4 golfer chơi 9 hố sân Lotus và 1 bàn tiệc 4 món theo set menu: gỏi ngó sen tôm thịt, cá lóc nướng trui, chả giò sen, lẩu bắp bò nhúng mẻ.':
+    {
+      en: 'Four golfers play 9 holes at Lotus, then share a 4-course set menu: lotus stem salad with shrimp and pork, whole grilled snakehead fish, lotus spring rolls, and beef shank hotpot with fermented rice.',
+      ko: '골퍼 4명이 Lotus에서 9홀 라운드 후 4코스 세트 메뉴를 즐깁니다: 새우·돼지고기 연근줄기 샐러드, 가물치 통구이, 연근 스프링롤, 발효쌀 소고기 샤브 전골.',
+    },
   'Nhóm 4 khách · Gọi đặt trước': {
     en: 'Groups of 4 · Call to book',
     ko: '4인 그룹 · 전화 예약',
@@ -220,10 +328,11 @@ export const CATALOG_PHRASES: PhraseMap = {
     en: 'Group Parties — Combo 03, Combo 04 and perks',
     ko: '단체 연회 — 콤보 03, 콤보 04와 특별 혜택',
   },
-  'Combo 03 699.000đ, Combo 04 799.000đ. Dưới 10 khách tặng món hoặc thức uống; trên 10 khách tặng món và giảm hóa đơn; trên 20 khách tặng trang trí backdrop; trên 30 khách tặng trang trí và giảm hóa đơn; trên 50 khách tặng trang trí và âm thanh.': {
-    en: 'Combo 03 699,000đ, Combo 04 799,000đ. Under 10 guests: a free dish or drink; over 10: a free dish and a bill discount; over 20: a free backdrop; over 30: free decoration and a bill discount; over 50: free decoration and sound system.',
-    ko: '콤보 03 699,000đ, 콤보 04 799,000đ. 10인 미만: 요리 또는 음료 서비스, 10인 이상: 요리 서비스와 할인, 20인 이상: 백드롭 장식 무료, 30인 이상: 장식 무료와 할인, 50인 이상: 장식과 음향 무료.',
-  },
+  'Combo 03 699.000đ, Combo 04 799.000đ. Dưới 10 khách tặng món hoặc thức uống; trên 10 khách tặng món và giảm hóa đơn; trên 20 khách tặng trang trí backdrop; trên 30 khách tặng trang trí và giảm hóa đơn; trên 50 khách tặng trang trí và âm thanh.':
+    {
+      en: 'Combo 03 699,000đ, Combo 04 799,000đ. Under 10 guests: a free dish or drink; over 10: a free dish and a bill discount; over 20: a free backdrop; over 30: free decoration and a bill discount; over 50: free decoration and sound system.',
+      ko: '콤보 03 699,000đ, 콤보 04 799,000đ. 10인 미만: 요리 또는 음료 서비스, 10인 이상: 요리 서비스와 할인, 20인 이상: 백드롭 장식 무료, 30인 이상: 장식 무료와 할인, 50인 이상: 장식과 음향 무료.',
+    },
   'Đón xuân 2027 · Lotus Restaurant': {
     en: 'Spring 2027 · Lotus Restaurant',
     ko: '2027 봄맞이 · Lotus Restaurant',

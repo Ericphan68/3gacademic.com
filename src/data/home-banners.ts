@@ -59,7 +59,8 @@ export const DEFAULT_HOME_BANNERS: HomeBanners = {
       subtitle: 'Tập bóng, ra sân, học golf — đặt lịch trong một phút, thanh toán tại quầy.',
       buttonText: 'Đặt lịch ngay',
       link: '/dat-lich',
-      visible: true,
+      // Ẩn theo yêu cầu (30/12/2026); bật lại trong Admin → Banner trang chủ nếu cần.
+      visible: false,
     },
     {
       id: 'slide-hoc-golf',

@@ -5,7 +5,6 @@ import {
   Crown,
   Flag,
   Gift,
-  ImageIcon,
   MapPin,
   MessageCircle,
   Phone,
@@ -33,7 +32,7 @@ const T = {
   vi: {
     metaTitle: 'Chơi golf — Gói bóng tập, thuê gậy, ra sân 9 hố',
     metaDescription:
-      'Bảng giá bóng tập, thẻ 1.000 bóng, ra sân 9 hố ngày thường và cuối tuần, Golden Hour và các gói hội viên tại Lotus Golf. Đặt lịch online không cần tài khoản, thanh toán tại quầy.',
+      'Bảng giá bóng tập và ra sân 9 hố theo khung giờ, thẻ 1.000 bóng, giá cuối tuần và các gói hội viên tại Lotus Golf. Đặt lịch online không cần tài khoản, thanh toán tại quầy.',
     keywords: [
       'sân golf 9 hố',
       'gói bóng tập golf',
@@ -49,10 +48,10 @@ const T = {
     bannerAlt:
       'Ba golfer Lotus Golf trên green lúc hoàng hôn, phía xa là đường chân trời thành phố',
     bookNow: 'Đặt lịch ngay',
-    pricesEyebrow: 'Bảng giá · từ 15/11/2026',
+    pricesEyebrow: 'Bảng giá ra sân · theo khung giờ',
     pricesTitle: 'Chọn cách bạn ra sân',
     pricesDescription:
-      'Một vòng 9 hố giữa thành phố, giá tính theo mỗi người. Đặt trước để giữ giờ đẹp, thanh toán tại quầy.',
+      'Một vòng 9 hố giữa thành phố, giá theo khung giờ và tính theo mỗi người. Khung 9h – 15h ngày thường giá tốt nhất; tối sân lên đèn đến 22:00. Đặt trước để giữ giờ đẹp, thanh toán tại quầy.',
     posterLink: 'Xem bảng giá dạng ảnh',
     dayGroup: 'Chọn ngày chơi',
     weekday: 'Thứ 2 – Thứ 6',
@@ -107,7 +106,7 @@ const T = {
   en: {
     metaTitle: 'Play golf — Practice buckets, club rental & 9-hole rounds',
     metaDescription:
-      'Prices for practice balls, the 1,000-ball card, weekday and weekend 9-hole rounds, Golden Hour and membership packages at Lotus Golf. Book online with no account needed and pay at the counter.',
+      'Practice ball and 9-hole round prices by time of day, the 1,000-ball card, weekend prices and membership packages at Lotus Golf. Book online with no account needed and pay at the counter.',
     keywords: [
       '9-hole golf course',
       'golf practice balls',
@@ -123,10 +122,10 @@ const T = {
     bannerAlt:
       'Three Lotus Golf players on the green at sunset, with the city skyline in the distance',
     bookNow: 'Book now',
-    pricesEyebrow: 'Prices · from 15/11/2026',
+    pricesEyebrow: '9-hole prices · by time of day',
     pricesTitle: 'Choose how you play',
     pricesDescription:
-      'A 9-hole round in the heart of the city, priced per person. Book ahead to secure the best tee times and pay at the counter.',
+      'A 9-hole round in the heart of the city, priced per person by time of day. Weekdays 9am – 3pm are the best value, and the course is floodlit until 10pm. Book ahead to secure the best tee times and pay at the counter.',
     posterLink: 'View the price list as an image',
     dayGroup: 'Choose your day',
     weekday: 'Mon – Fri',
@@ -181,7 +180,7 @@ const T = {
   ko: {
     metaTitle: '골프 플레이 — 연습볼 패키지, 클럽 대여, 9홀 라운드',
     metaDescription:
-      'Lotus Golf의 연습볼, 1,000개 카드, 평일·주말 9홀 라운드, 골든 아워, 회원 패키지 요금을 안내해 드립니다. 회원가입 없이 온라인으로 예약하고 현장에서 결제하세요.',
+      'Lotus Golf의 시간대별 연습볼·9홀 라운드 요금, 1,000개 카드, 주말 요금, 회원 패키지를 안내해 드립니다. 회원가입 없이 온라인으로 예약하고 현장에서 결제하세요.',
     keywords: ['9홀 골프장', '골프 연습볼', '골프 클럽 대여', '호치민 골프', 'Lotus Golf'],
     eyebrow: '골프 플레이',
     title: '드라이빙 레인지와 9홀 라운드',
@@ -190,10 +189,10 @@ const T = {
     breadcrumb: '골프 플레이',
     bannerAlt: '해 질 녘 그린 위의 Lotus Golf 골퍼 세 명, 멀리 보이는 도시 스카이라인',
     bookNow: '지금 예약',
-    pricesEyebrow: '요금 안내 · 2026년 11월 15일부터',
+    pricesEyebrow: '9홀 요금 · 시간대별',
     pricesTitle: '라운드 방식을 선택하세요',
     pricesDescription:
-      '도심 속 9홀 라운드, 요금은 1인 기준입니다. 원하는 시간을 미리 예약하시고 결제는 현장 카운터에서 하시면 됩니다.',
+      '도심 속 9홀 라운드, 요금은 시간대별 1인 기준입니다. 평일 9시 – 15시가 가장 저렴하며, 밤 22시까지 조명이 켜집니다. 원하는 시간을 미리 예약하시고 결제는 현장 카운터에서 하시면 됩니다.',
     posterLink: '요금표 이미지로 보기',
     dayGroup: '이용 요일 선택',
     weekday: '월 – 금',
@@ -249,18 +248,13 @@ const T = {
 
 const HIGHLIGHT_ICONS = [Flag, Users, MapPin];
 
-/** Ảnh bảng giá gốc (áp dụng từ 15/11/2026). */
-const PRICE_POSTER = '/images/promos/bang-gia-golf-2026-11.jpg';
-
 /** Ra sân ngày thường và cuối tuần gộp thành một thẻ có nút gạt ngày. */
-const COURSE_WEEKDAY_ID = 'ra-san-ngay-thuong';
-const COURSE_WEEKEND_ID = 'ra-san-cuoi-tuan';
-/** Các gói ra sân khác (hiện trong khối nền xanh). Gói chơi còn lại vào danh sách sân tập. */
-const COURSE_IDS = ['golden-hour', 'ra-san-tee-ngan'];
-/** Gói chỉ áp dụng ngày thường. */
-const WEEKDAY_ONLY_IDS = ['golden-hour'];
-/** Gói được làm nổi bật với nhãn "Đáng giá nhất". */
-const BEST_VALUE_ID = 'golden-hour';
+/** Bốn thẻ ra sân theo bảng giá khung giờ (01/2027): sáng, 9h – 15h, chiều tối, cuối tuần. */
+const COURSE_IDS = ['ra-san-sang', 'ra-san-gio-vang', 'ra-san-ngay-thuong', 'ra-san-cuoi-tuan'];
+/** Gói ra sân cũ đã ngưng (ẩn trong dữ liệu), không bao giờ rơi xuống khối sân tập. */
+const RETIRED_COURSE_IDS = ['golden-hour', 'ra-san-tee-ngan'];
+/** Vòng 9 hố dùng để ghi giá trị quà tặng của thẻ 1.000 bóng. */
+const GIFT_ROUND_REF_ID = 'ra-san-ngay-thuong';
 const GIFT_ROUND_ID = 'the-1000-bong';
 
 /** "Một vòng 9 hố ngày thường. Từ vòng 2…" → từng ý một, bỏ dấu chấm cuối. */
@@ -321,36 +315,27 @@ export async function PlayPage({ lang }: { lang: SiteLang }) {
     href: bookingHref(service.id, lang),
   });
 
-  // --- Khối ra sân (nền xanh)
-  const weekdayRound = play.find((s) => s.id === COURSE_WEEKDAY_ID);
-  const weekendRound = play.find((s) => s.id === COURSE_WEEKEND_ID);
-  const courseCards: CourseCardView[] = [];
-  if (weekdayRound) {
-    courseCards.push({
-      name: weekendRound ? weekdayRound.name.split(' · ')[0] : weekdayRound.name,
-      weekday: dayView(weekdayRound),
-      weekend: weekendRound ? dayView(weekendRound) : undefined,
-    });
-  } else if (weekendRound) {
-    courseCards.push({ name: weekendRound.name, weekday: dayView(weekendRound) });
-  }
-  for (const service of play.filter((s) => COURSE_IDS.includes(s.id))) {
-    const featured = service.id === BEST_VALUE_ID || Boolean(service.featured);
-    const card: CourseCardView = {
-      name: service.name,
-      featured,
-      badge: featured ? t.bestValue : undefined,
-      weekdayOnly: WEEKDAY_ONLY_IDS.includes(service.id),
-      weekday: dayView(service),
-    };
-    // Thẻ nổi bật đứng sau thẻ ra sân thường cho mắt đi từ trái sang phải tới điểm nhấn.
-    courseCards.push(card);
-  }
+  // --- Khối ra sân (nền xanh): mỗi khung giờ một thẻ, thẻ giá tốt nhất viền vàng
+  const weekdayRound = play.find((s) => s.id === GIFT_ROUND_REF_ID);
+  const courseCards: CourseCardView[] = COURSE_IDS.flatMap((id) => {
+    const service = play.find((s) => s.id === id);
+    if (!service) return [];
+    const featured = Boolean(service.featured);
+    return [
+      {
+        // "Ra sân 9 hố · 6h – 9h" → "6h – 9h"
+        name: service.name.split(' · ').slice(1).join(' · ') || service.name,
+        featured,
+        badge: featured ? t.bestValue : undefined,
+        weekday: dayView(service),
+      },
+    ];
+  });
   const compactCourse = courseCards.length <= 2;
 
   // --- Sân tập: các gói chơi còn lại
   const practice = play.filter(
-    (s) => s.id !== COURSE_WEEKDAY_ID && s.id !== COURSE_WEEKEND_ID && !COURSE_IDS.includes(s.id),
+    (s) => !COURSE_IDS.includes(s.id) && !RETIRED_COURSE_IDS.includes(s.id),
   );
 
   // --- Hội viên: thang giá theo buổi + gói VIP
@@ -430,15 +415,6 @@ export async function PlayPage({ lang }: { lang: SiteLang }) {
                   {t.noAccount}
                 </li>
               </ul>
-              <a
-                href={PRICE_POSTER}
-                target="_blank"
-                rel="noopener"
-                className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-[var(--color-champagne-300)] hover:underline"
-              >
-                <ImageIcon className="size-4" aria-hidden />
-                {t.posterLink}
-              </a>
             </div>
             <CoursePriceBoard
               cards={courseCards}
@@ -522,8 +498,8 @@ export async function PlayPage({ lang }: { lang: SiteLang }) {
                     <div>
                       {featured ? (
                         <span className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[var(--color-champagne-300)]/15 px-3 py-0.5 text-xs font-semibold text-[var(--color-champagne-200)]">
-                          <Gift className="size-3.5" aria-hidden />
-                          {t.giftBadge}
+                          {gift ? <Gift className="size-3.5" aria-hidden /> : null}
+                          {gift ? t.giftBadge : t.bestValue}
                         </span>
                       ) : null}
                       <h3

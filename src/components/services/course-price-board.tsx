@@ -79,7 +79,8 @@ export function CoursePriceBoard({
       <div
         className={cn(
           'grid gap-5 sm:grid-cols-2',
-          cards.length >= 3 && 'lg:grid-cols-3',
+          cards.length === 3 && 'lg:grid-cols-3',
+          cards.length >= 4 && 'xl:grid-cols-4',
           cards.length === 1 && 'sm:grid-cols-1',
         )}
       >
