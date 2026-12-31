@@ -377,6 +377,7 @@ export const ADMIN_NAV = [
   { label: 'Thanh thông báo', href: '/admin/content' as Route, icon: 'BookOpen' },
   { label: 'Tin tức', href: '/admin/posts' as Route, icon: 'Newspaper' },
   { label: 'FAQ', href: '/admin/faq' as Route, icon: 'HelpCircle' },
+  { label: 'Xuất dữ liệu', href: '/admin/export' as Route, icon: 'FileDown' },
   { label: 'Cấu hình', href: '/admin/settings' as Route, icon: 'Settings' },
   // Tạm ẩn (bản tối giản): Booking cũ, Gói trải nghiệm, Hội viên, Voucher, Sự kiện,
   // Đăng ký SK, Đơn F&B, Huấn luyện viên, Nạp ví, Khách hàng — trang vẫn còn ở /admin/*.
