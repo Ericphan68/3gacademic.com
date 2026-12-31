@@ -882,38 +882,26 @@ export function AboutPage({ lang }: { lang: SiteLang }) {
         </div>
       </Section>
 
-      {/* CTA */}
-      <section className="relative isolate overflow-hidden bg-[var(--color-golf-900)]">
-        <Image
-          src={MEDIA.lotus.range}
-          alt=""
-          fill
-          sizes="100vw"
-          className="-z-10 object-cover opacity-35"
-          aria-hidden
-        />
-        <div
-          className="absolute inset-0 -z-10 bg-gradient-to-r from-[var(--color-golf-900)] via-[var(--color-golf-900)]/85 to-[var(--color-golf-900)]/60"
-          aria-hidden
-        />
+      {/* CTA — nền xanh nhạt như mục "Hẹn gặp bạn ở sân" trang chủ, tách khỏi chân trang xanh đậm */}
+      <section className="bg-[var(--color-golf-50)]">
         <div className="container-lotus py-16 md:py-24">
           <div className="mx-auto max-w-2xl text-center">
             <span
-              className="mx-auto mb-6 block h-px w-16 bg-[var(--color-champagne-400)]"
+              className="mx-auto mb-6 block h-px w-16 bg-[var(--color-champagne-500)]"
               aria-hidden
             />
-            <h2 className="text-3xl text-[var(--color-ivory)] md:text-4xl lg:text-5xl">
+            <h2 className="text-3xl text-[var(--color-golf-900)] md:text-4xl lg:text-5xl">
               {t.ctaTitle}
             </h2>
-            <p className="mt-4 text-[var(--color-golf-100)]">{t.ctaDescription}</p>
+            <p className="mt-4 text-[var(--color-golf-800)]">{t.ctaDescription}</p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <Button asChild variant="gold" size="lg">
+              <Button asChild variant="accent" size="lg">
                 <Link href={href('/dat-lich')}>
                   {t.ctaBook}
                   <ArrowRight aria-hidden />
                 </Link>
               </Button>
-              <Button asChild variant="inverse-outline" size="lg">
+              <Button asChild variant="outline" size="lg" className="bg-white">
                 <Link href={href('/contact')}>{t.ctaContact}</Link>
               </Button>
             </div>
