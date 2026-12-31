@@ -6,8 +6,14 @@ import { SearchDialog } from './search-dialog';
 import { SkipLink } from './skip-link';
 import { SmartAssistant } from './smart-assistant';
 
+import type { Catalog } from '@/data/catalog';
+import { GolfQuickBook } from '@/features/booking-request/golf-quick-book';
 import { IntroExperience } from '@/features/intro/intro-experience';
+import type { GolfBookingService } from '@/features/restaurant/reservation-form';
+import { localizeCatalog, priceTextFor } from '@/lib/i18n/translate-catalog';
+import { SITE_LANGS, type SiteLang } from '@/lib/i18n/site';
 import { getHomeContent } from '@/server/services/contentService';
+import { getCatalog } from '@/server/services/serviceCatalogService';
 import { getContactSettings } from '@/server/services/settingsService';
 
 /**
@@ -22,9 +28,50 @@ const SHOW_INTRO: boolean = false;
  */
 const SHOW_SEARCH_AND_ASSISTANT: boolean = false;
 
+/** Các gói golf đặt được qua khung đặt nhanh, theo từng ngôn ngữ (tên, giá đã dịch). */
+function golfBookingServices(raw: Catalog): Record<SiteLang, GolfBookingService[]> {
+  return Object.fromEntries(
+    SITE_LANGS.map((lang) => {
+      const catalog = localizeCatalog(raw, lang);
+      const { clubRental } = catalog;
+      const list = catalog.services.flatMap((s): GolfBookingService[] =>
+        s.visible && (s.group === 'play' || s.group === 'lesson')
+          ? [
+              {
+                id: s.id,
+                group: s.group,
+                name: s.name,
+                price: s.price,
+                priceText: s.price
+                  ? `${priceTextFor(lang, s.price)} / ${s.unit}`
+                  : priceTextFor(lang, 0),
+                freeEvery: s.freeEvery,
+                clubRental:
+                  s.group === 'play' && clubRental.visible
+                    ? {
+                        price: clubRental.price,
+                        text: clubRental.price
+                          ? `${priceTextFor(lang, clubRental.price)} / ${clubRental.unit}`
+                          : priceTextFor(lang, 0),
+                        description: clubRental.description,
+                      }
+                    : null,
+              },
+            ]
+          : [],
+      );
+      return [lang, list];
+    }),
+  ) as Record<SiteLang, GolfBookingService[]>;
+}
+
 /** Khung layout dùng cho toàn bộ trang public. */
 export async function SiteShell({ children }: { children: React.ReactNode }) {
-  const [{ announcement }, contact] = await Promise.all([getHomeContent(), getContactSettings()]);
+  const [{ announcement }, contact, catalog] = await Promise.all([
+    getHomeContent(),
+    getContactSettings(),
+    getCatalog(),
+  ]);
   return (
     <>
       <SkipLink />
@@ -42,6 +89,7 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
       <ChatFloat
         contact={{ zalo: contact.zalo, whatsapp: contact.whatsapp, facebook: contact.facebook }}
       />
+      <GolfQuickBook services={golfBookingServices(catalog)} hotline={contact.hotline} />
       {SHOW_SEARCH_AND_ASSISTANT && <SearchDialog />}
       {SHOW_SEARCH_AND_ASSISTANT && <SmartAssistant />}
       {SHOW_INTRO && <IntroExperience />}

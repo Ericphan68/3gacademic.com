@@ -1,6 +1,6 @@
 'use client';
 
-import { CalendarCheck, Phone } from 'lucide-react';
+import { CalendarCheck, Mail, Phone } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { toast } from 'sonner';
@@ -22,12 +22,17 @@ export interface BookingRequestItem {
   total: number | null;
   fullName: string;
   phone: string;
+  email: string;
+  address: string;
   note: string;
   status: Status;
   createdAt: string;
 }
 
-const STATUS_META: Record<Status, { label: string; variant: 'warning' | 'accent' | 'success' | 'danger' }> = {
+const STATUS_META: Record<
+  Status,
+  { label: string; variant: 'warning' | 'accent' | 'success' | 'danger' }
+> = {
   new: { label: 'Mới', variant: 'warning' },
   called: { label: 'Đã gọi', variant: 'accent' },
   confirmed: { label: 'Đã xác nhận', variant: 'success' },
@@ -71,7 +76,11 @@ export function BookingRequestManager({ requests }: { requests: BookingRequestIt
       <TabsList className="self-start">
         {TABS.map((t) => (
           <TabsTrigger key={t.value} value={t.value}>
-            {t.label} ({t.value === 'all' ? requests.length : requests.filter((r) => r.status === t.value).length})
+            {t.label} (
+            {t.value === 'all'
+              ? requests.length
+              : requests.filter((r) => r.status === t.value).length}
+            )
           </TabsTrigger>
         ))}
       </TabsList>
@@ -109,7 +118,12 @@ export function BookingRequestManager({ requests }: { requests: BookingRequestIt
                         <strong>
                           {viDate(r.date)} lúc {r.time || '—'}
                         </strong>
-                        {r.total ? <span className="text-[var(--color-muted)]"> · Tạm tính {money(r.total)}</span> : null}
+                        {r.total ? (
+                          <span className="text-[var(--color-muted)]">
+                            {' '}
+                            · Tạm tính {money(r.total)}
+                          </span>
+                        ) : null}
                       </p>
                       <p className="mt-1 text-sm">
                         {r.fullName} ·{' '}
@@ -120,8 +134,27 @@ export function BookingRequestManager({ requests }: { requests: BookingRequestIt
                           <Phone className="size-3.5" aria-hidden />
                           {r.phone}
                         </a>
+                        {r.email ? (
+                          <>
+                            {' · '}
+                            <a
+                              href={`mailto:${r.email}`}
+                              className="inline-flex items-center gap-1 font-medium text-[var(--color-accent)] hover:underline"
+                            >
+                              <Mail className="size-3.5" aria-hidden />
+                              {r.email}
+                            </a>
+                          </>
+                        ) : null}
                       </p>
-                      {r.note ? <p className="mt-1 text-sm text-[var(--color-muted)]">Ghi chú: {r.note}</p> : null}
+                      {r.address ? (
+                        <p className="mt-1 text-sm text-[var(--color-muted)]">
+                          Địa chỉ: {r.address}
+                        </p>
+                      ) : null}
+                      {r.note ? (
+                        <p className="mt-1 text-sm text-[var(--color-muted)]">Ghi chú: {r.note}</p>
+                      ) : null}
                     </div>
                     <div className="w-full md:w-44">
                       <Select

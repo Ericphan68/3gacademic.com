@@ -26,6 +26,7 @@ import {
   type ServiceItem,
 } from '@/data/catalog';
 import { localePath, type SiteLang } from '@/lib/i18n/site';
+import { isValidEmail } from '@/lib/email';
 import { isValidPhone } from '@/lib/phone';
 import { availableSlots, nextDays, slotPeriod } from '@/lib/vn-date';
 import { cn } from '@/lib/utils';
@@ -43,6 +44,7 @@ const T = {
     errTime: 'Vui lòng chọn giờ.',
     errName: 'Vui lòng nhập họ tên.',
     errPhone: 'Số điện thoại chưa đúng. Số nước ngoài vui lòng ghi kèm mã quốc gia, ví dụ +82…',
+    errEmail: 'Vui lòng nhập email đúng định dạng, ví dụ ten@gmail.com.',
     errSend: 'Chưa gửi được yêu cầu. Vui lòng thử lại.',
     errNetwork: 'Mất kết nối. Vui lòng thử lại hoặc gọi hotline.',
     doneTitle: 'Đã nhận yêu cầu của bạn',
@@ -74,7 +76,9 @@ const T = {
     name: 'Họ và tên',
     phone: 'Số điện thoại',
     phoneHelper: 'Lotus gọi số này để xác nhận. Số nước ngoài ghi kèm mã quốc gia (+82…).',
-    addNote: '+ Thêm ghi chú',
+    email: 'Email',
+    address: 'Địa chỉ',
+    optional: '(không bắt buộc)',
     note: 'Ghi chú',
     notePlaceholderRestaurant: 'Ví dụ: tiệc sinh nhật 10 người, cần bàn ngoài trời…',
     notePlaceholder: 'Ví dụ: lần đầu chơi golf, thuận tay trái…',
@@ -95,6 +99,7 @@ const T = {
     errName: 'Please enter your full name.',
     errPhone:
       'Please check your phone number. For non-Vietnamese numbers add the country code, e.g. +82…',
+    errEmail: 'Please enter a valid email address, e.g. name@gmail.com.',
     errSend: "We couldn't send your request. Please try again.",
     errNetwork: 'Connection lost. Please try again or call our hotline.',
     doneTitle: "We've received your request",
@@ -127,7 +132,9 @@ const T = {
     phone: 'Phone number',
     phoneHelper:
       "We'll call this number to confirm. Include the country code for non-Vietnamese numbers (+82…).",
-    addNote: '+ Add a note',
+    email: 'Email',
+    address: 'Address',
+    optional: '(optional)',
     note: 'Notes',
     notePlaceholderRestaurant: 'e.g. birthday party for 10, outdoor table please…',
     notePlaceholder: 'e.g. first time playing golf, left-handed…',
@@ -148,6 +155,7 @@ const T = {
     errName: '성함을 입력해 주세요.',
     errPhone:
       '전화번호를 확인해 주세요. 베트남 외 번호는 국가번호를 함께 입력해 주세요 (예: +82…).',
+    errEmail: '올바른 이메일 주소를 입력해 주세요 (예: name@gmail.com).',
     errSend: '요청을 보내지 못했습니다. 다시 시도해 주세요.',
     errNetwork: '연결이 끊어졌습니다. 다시 시도하시거나 핫라인으로 전화해 주세요.',
     doneTitle: '예약 요청이 접수되었습니다',
@@ -180,7 +188,9 @@ const T = {
     phone: '전화번호',
     phoneHelper:
       '이 번호로 예약 확인 전화를 드립니다. 베트남 외 번호는 국가번호를 포함해 주세요 (+82…).',
-    addNote: '+ 요청 사항 추가',
+    email: '이메일',
+    address: '주소',
+    optional: '(선택)',
     note: '요청 사항',
     notePlaceholderRestaurant: '예: 10명 생일 파티, 야외 테이블 희망…',
     notePlaceholder: '예: 골프는 처음이에요, 왼손잡이…',
@@ -263,8 +273,9 @@ export function BookingRequestForm({
   const [clubRental, setClubRental] = useState(false);
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
+  const [address, setAddress] = useState('');
   const [note, setNote] = useState('');
-  const [showNote, setShowNote] = useState(false);
   const [website, setWebsite] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
@@ -291,7 +302,7 @@ export function BookingRequestForm({
   const stepDone = [
     Boolean(serviceId),
     Boolean(date && time),
-    fullName.trim().length >= 2 && isValidPhone(phone),
+    fullName.trim().length >= 2 && isValidPhone(phone) && isValidEmail(email),
   ];
 
   const chooseGroup = (g: Group) => {
@@ -319,6 +330,7 @@ export function BookingRequestForm({
     if (!time) return fail(t.errTime, 1);
     if (fullName.trim().length < 2) return fail(t.errName, 2);
     if (!isValidPhone(phone)) return fail(t.errPhone, 2);
+    if (!isValidEmail(email)) return fail(t.errEmail, 2);
 
     setSending(true);
     try {
@@ -333,6 +345,8 @@ export function BookingRequestForm({
           clubRental: canRentClubs && clubRental,
           fullName,
           phone,
+          email: email.trim(),
+          address,
           note,
           website,
         }),
@@ -642,26 +656,33 @@ export function BookingRequestForm({
                 onChange={(e) => setPhone(e.target.value)}
               />
             </Field>
-            {showNote || note ? (
-              <Field label={t.note} htmlFor="bk-note" className="sm:col-span-2">
-                <Textarea
-                  id="bk-note"
-                  rows={3}
-                  autoFocus={showNote && !note}
-                  placeholder={isRestaurant ? t.notePlaceholderRestaurant : t.notePlaceholder}
-                  value={note}
-                  onChange={(e) => setNote(e.target.value)}
-                />
-              </Field>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setShowNote(true)}
-                className="cursor-pointer justify-self-start text-sm font-medium text-[var(--color-accent)] hover:underline sm:col-span-2"
-              >
-                {t.addNote}
-              </button>
-            )}
+            <Field label={t.email} htmlFor="bk-email" required>
+              <Input
+                id="bk-email"
+                type="email"
+                inputMode="email"
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+            </Field>
+            <Field label={`${t.address} ${t.optional}`} htmlFor="bk-address">
+              <Input
+                id="bk-address"
+                autoComplete="street-address"
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
+              />
+            </Field>
+            <Field label={`${t.note} ${t.optional}`} htmlFor="bk-note" className="sm:col-span-2">
+              <Textarea
+                id="bk-note"
+                rows={3}
+                placeholder={isRestaurant ? t.notePlaceholderRestaurant : t.notePlaceholder}
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+              />
+            </Field>
             {/* Bẫy bot — ẩn với người dùng */}
             <input
               type="text"

@@ -23,6 +23,13 @@ const schema = z.object({
   clubRental: z.boolean(),
   fullName: z.string().trim().min(2, 'Vui lòng nhập họ tên').max(80),
   phone: z.string().refine(isValidPhone, 'Số điện thoại không hợp lệ').transform(normalizePhone),
+  email: z
+    .string()
+    .trim()
+    .min(1, 'Vui lòng nhập email')
+    .email('Email chưa đúng định dạng')
+    .max(160),
+  address: z.string().trim().max(200).default(''),
   note: z.string().trim().max(500).default(''),
   /** Bẫy bot: ô ẩn, người thật luôn để trống. */
   website: z.string().max(0).optional(),

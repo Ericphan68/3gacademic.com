@@ -1,12 +1,30 @@
 'use client';
 
-import { CheckCircle2, Moon, Phone, Send, Sun, Sunrise, UtensilsCrossed } from 'lucide-react';
+import {
+  CheckCircle2,
+  Flag,
+  GraduationCap,
+  Moon,
+  Phone,
+  Send,
+  Sun,
+  Sunrise,
+  UtensilsCrossed,
+} from 'lucide-react';
 import { useMemo, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
-import { Field, Input, QuantityStepper, Select, Textarea } from '@/components/ui/form-fields';
+import {
+  Field,
+  Input,
+  QuantityStepper,
+  Select,
+  Switch,
+  Textarea,
+} from '@/components/ui/form-fields';
 import { RESTAURANT_SERVICE_ID, TIME_SLOTS } from '@/data/catalog';
 import type { SiteLang } from '@/lib/i18n/site';
+import { isValidEmail } from '@/lib/email';
 import { isValidPhone } from '@/lib/phone';
 import { cn } from '@/lib/utils';
 import {
@@ -36,6 +54,7 @@ const T = {
     errTime: 'Vui lòng chọn giờ.',
     errName: 'Vui lòng nhập họ tên.',
     errPhone: 'Số điện thoại không hợp lệ.',
+    errEmail: 'Vui lòng nhập email đúng định dạng, ví dụ ten@gmail.com.',
     errSend: 'Chưa gửi được. Vui lòng thử lại hoặc gọi hotline.',
     errNetwork: 'Mất kết nối. Vui lòng thử lại hoặc gọi hotline.',
     doneTitle: 'Đã nhận yêu cầu đặt bàn',
@@ -57,8 +76,9 @@ const T = {
     occasion: 'Dịp',
     fullName: 'Họ và tên',
     phone: 'Số điện thoại',
-    addNote: '+ Thêm yêu cầu (bánh, trang trí, trẻ nhỏ…)',
-    note: 'Yêu cầu thêm',
+    email: 'Email',
+    address: 'Địa chỉ (không bắt buộc)',
+    note: 'Yêu cầu thêm (không bắt buộc)',
     notePlaceholder: 'Ví dụ: bàn gần hồ, cần bánh sinh nhật, có trẻ nhỏ…',
     submit: 'Gửi yêu cầu đặt bàn',
     orCall: (hotline: string) => `Hoặc gọi ${hotline}`,
@@ -72,6 +92,7 @@ const T = {
     errName: 'Please enter your full name.',
     errPhone:
       'Please enter a valid phone number (Vietnamese, or international with country code, e.g. +82…).',
+    errEmail: 'Please enter a valid email address, e.g. name@gmail.com.',
     errSend: "We couldn't send your request. Please try again or call our hotline.",
     errNetwork: 'Connection lost. Please try again or call our hotline.',
     doneTitle: 'Reservation request received',
@@ -94,8 +115,9 @@ const T = {
     occasion: 'Occasion',
     fullName: 'Full name',
     phone: 'Phone number',
-    addNote: '+ Add a request (cake, decorations, children…)',
-    note: 'Special requests',
+    email: 'Email',
+    address: 'Address (optional)',
+    note: 'Special requests (optional)',
     notePlaceholder: 'E.g. a table by the lake, a birthday cake, coming with young children…',
     submit: 'Send reservation request',
     orCall: (hotline: string) => `Or call ${hotline}`,
@@ -108,6 +130,7 @@ const T = {
     errTime: '시간을 선택해 주세요.',
     errName: '성함을 입력해 주세요.',
     errPhone: '올바른 전화번호를 입력해 주세요 (베트남 번호 또는 국가번호 포함, 예: +82…).',
+    errEmail: '올바른 이메일 주소를 입력해 주세요 (예: name@gmail.com).',
     errSend: '요청을 보내지 못했습니다. 다시 시도하시거나 핫라인으로 전화해 주세요.',
     errNetwork: '연결이 끊어졌습니다. 다시 시도하시거나 핫라인으로 전화해 주세요.',
     doneTitle: '테이블 예약 요청이 접수되었습니다',
@@ -129,8 +152,9 @@ const T = {
     occasion: '방문 목적',
     fullName: '성함',
     phone: '전화번호',
-    addNote: '+ 요청사항 추가 (케이크, 장식, 어린이 동반…)',
-    note: '추가 요청사항',
+    email: '이메일',
+    address: '주소 (선택)',
+    note: '추가 요청사항 (선택)',
     notePlaceholder: '예: 호숫가 자리, 생일 케이크 준비, 어린이 동반…',
     submit: '테이블 예약 요청 보내기',
     orCall: (hotline: string) => `또는 전화 문의 ${hotline}`,
@@ -138,6 +162,78 @@ const T = {
       '자리를 미리 잡아 두는 예약 요청이며 지금 결제하실 필요는 없습니다. 예약 시간 전에 직원이 전화로 확정해 드립니다.',
   },
 } satisfies Record<SiteLang, unknown>;
+
+/** Chữ riêng khi khung dùng để đặt gói golf (ra sân, sân tập, học) thay cho đặt bàn. */
+const G = {
+  vi: {
+    doneTitle: 'Đã nhận yêu cầu đặt lịch',
+    doneBefore: 'Lotus Golf sẽ gọi số ',
+    doneAfter: (people: number) =>
+      ` để xác nhận lịch cho ${people} người. Bạn thanh toán tại quầy khi đến.`,
+    bookAnother: 'Đặt thêm lịch khác',
+    guests: 'Số người',
+    guestsAria: 'số người',
+    clubRental: 'Thuê gậy',
+    total: 'Tạm tính',
+    note: 'Ghi chú (không bắt buộc)',
+    notePlaceholder: 'Ví dụ: lần đầu chơi golf, thuận tay trái…',
+    submit: 'Gửi yêu cầu đặt lịch',
+    disclaimer: 'Không cần tài khoản, không thanh toán online. Nhân viên sẽ gọi xác nhận lịch.',
+  },
+  en: {
+    doneTitle: "We've received your request",
+    doneBefore: 'Lotus Golf will call ',
+    doneAfter: (people: number) =>
+      ` to confirm your booking for ${people} ${people === 1 ? 'person' : 'people'}. You pay at the counter when you arrive.`,
+    bookAnother: 'Make another booking',
+    guests: 'People',
+    guestsAria: 'number of people',
+    clubRental: 'Club rental',
+    total: 'Estimate',
+    note: 'Notes (optional)',
+    notePlaceholder: 'e.g. first time playing golf, left-handed…',
+    submit: 'Send booking request',
+    disclaimer: 'No account and no online payment needed. Our staff will call to confirm.',
+  },
+  ko: {
+    doneTitle: '예약 요청이 접수되었습니다',
+    doneBefore: 'Lotus Golf에서 ',
+    doneAfter: (people: number) =>
+      ` 번호로 전화드려 ${people}인 예약을 확인해 드립니다. 결제는 방문 시 카운터에서 하시면 됩니다.`,
+    bookAnother: '다른 예약 하기',
+    guests: '인원',
+    guestsAria: '인원',
+    clubRental: '클럽 대여',
+    total: '예상 금액',
+    note: '요청 사항 (선택)',
+    notePlaceholder: '예: 골프는 처음이에요, 왼손잡이…',
+    submit: '예약 요청 보내기',
+    disclaimer: '회원가입도, 온라인 결제도 필요 없습니다. 직원이 전화로 예약을 확정해 드립니다.',
+  },
+} satisfies Record<SiteLang, unknown>;
+
+/** Gói golf khách bấm đặt — tên, giá đã theo ngôn ngữ trang. */
+export interface GolfBookingService {
+  id: string;
+  group: 'play' | 'lesson';
+  name: string;
+  price: number;
+  /** Giá hiển thị, ví dụ "200.000đ / người". */
+  priceText: string;
+  /** Đi đủ N người thì 1 người không tính tiền. */
+  freeEvery?: number;
+  /** Thuê gậy (chỉ gói chơi golf, khi đang bật trong Admin). */
+  clubRental?: { price: number; text: string; description: string } | null;
+}
+
+/** Tạm tính như máy chủ (máy chủ vẫn tính lại khi nhận yêu cầu). */
+function golfEstimate(service: GolfBookingService, people: number, clubRental: boolean) {
+  if (!service.price) return null;
+  const every = service.freeEvery ?? 0;
+  const free = every > 1 ? Math.floor(people / every) : 0;
+  const clubs = clubRental && service.clubRental ? service.clubRental.price * people : 0;
+  return service.price * (people - free) + clubs;
+}
 
 const PERIODS: [SlotPeriod, typeof Sun][] = [
   ['morning', Sunrise],
@@ -176,26 +272,31 @@ export function ReservationForm({
   defaultGuests = 2,
   bare = false,
   idPrefix = 'rs',
+  golf,
 }: {
   hotline: string;
   lang?: SiteLang;
   item?: ReserveItem;
   defaultGuests?: number;
   bare?: boolean;
+  /** Có gói golf → khung đặt lịch golf (không có "Dịp", có thuê gậy, tạm tính). */
+  golf?: GolfBookingService;
   /** Tiền tố id các ô nhập — khác nhau khi có hai form trên một trang. */
   idPrefix?: string;
 }) {
-  const t = T[lang];
+  const t = golf ? { ...T[lang], ...G[lang] } : { ...G[lang], ...T[lang] };
   const days = useMemo(() => nextDays(7), []);
   const [date, setDate] = useState('');
   const [otherDay, setOtherDay] = useState(false);
   const [time, setTime] = useState('');
-  const [period, setPeriod] = useState<SlotPeriod>('evening');
+  const [period, setPeriod] = useState<SlotPeriod>(golf ? 'morning' : 'evening');
+  const [clubRental, setClubRental] = useState(false);
   const [guests, setGuests] = useState(defaultGuests);
   const [occasion, setOccasion] = useState(OCCASIONS[0]!);
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
-  const [showNote, setShowNote] = useState(false);
+  const [email, setEmail] = useState('');
+  const [address, setAddress] = useState('');
   const [note, setNote] = useState('');
   const [website, setWebsite] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -203,6 +304,9 @@ export function ReservationForm({
   const [done, setDone] = useState(false);
 
   const id = (name: string) => `${idPrefix}-${name}`;
+  const chosen = golf ?? item;
+  const ChosenIcon = golf ? (golf.group === 'lesson' ? GraduationCap : Flag) : UtensilsCrossed;
+  const estimate = golf ? golfEstimate(golf, guests, clubRental) : null;
   const slots = date ? availableSlots(date, TIME_SLOTS) : TIME_SLOTS;
   const periodsWithSlots = PERIODS.filter(([p]) => slots.some((s) => slotPeriod(s) === p));
   // Buổi đang chọn hết giờ (ví dụ hôm nay đã qua buổi sáng) → chuyển sang buổi còn giờ.
@@ -228,6 +332,7 @@ export function ReservationForm({
     if (!time) return setError(t.errTime);
     if (fullName.trim().length < 2) return setError(t.errName);
     if (!isValidPhone(phone)) return setError(t.errPhone);
+    if (!isValidEmail(email)) return setError(t.errEmail);
 
     setSending(true);
     try {
@@ -235,17 +340,21 @@ export function ReservationForm({
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          serviceId: RESTAURANT_SERVICE_ID,
+          serviceId: golf ? golf.id : RESTAURANT_SERVICE_ID,
           date,
           time,
           people: guests,
-          clubRental: false,
+          clubRental: Boolean(golf?.clubRental && clubRental),
           fullName,
           phone,
-          note: [item ? `Đặt: ${item.staffName}` : '', `Dịp: ${occasion}`, note.trim()]
-            .filter(Boolean)
-            .join('. ')
-            .slice(0, 500),
+          email: email.trim(),
+          address,
+          note: golf
+            ? note.trim().slice(0, 500)
+            : [item ? `Đặt: ${item.staffName}` : '', `Dịp: ${occasion}`, note.trim()]
+                .filter(Boolean)
+                .join('. ')
+                .slice(0, 500),
           website,
         }),
       });
@@ -285,15 +394,15 @@ export function ReservationForm({
 
   return (
     <form onSubmit={submit} noValidate className={cn('grid min-w-0 gap-5', shell)}>
-      {item ? (
+      {chosen ? (
         <div className="flex items-center gap-3 rounded-[var(--radius-lg)] border border-[var(--color-champagne-300)] bg-[var(--color-champagne-50)] p-3">
-          <UtensilsCrossed className="size-5 shrink-0 text-[var(--color-accent)]" aria-hidden />
+          <ChosenIcon className="size-5 shrink-0 text-[var(--color-accent)]" aria-hidden />
           <div className="min-w-0">
             <p className="text-xs text-[var(--color-muted)]">{t.chosen}</p>
-            <p className="font-medium">{item.name}</p>
-            {item.priceText ? (
+            <p className="font-medium">{chosen.name}</p>
+            {chosen.priceText ? (
               <p className="text-sm font-semibold text-[var(--color-accent)] tabular-nums">
-                {item.priceText}
+                {chosen.priceText}
               </p>
             ) : null}
           </div>
@@ -427,19 +536,43 @@ export function ReservationForm({
             increaseLabel={{ vi: 'Tăng', en: 'Increase', ko: '늘리기' }[lang]}
           />
         </div>
-        <Field label={t.occasion} htmlFor={id('occasion')}>
-          <Select
-            id={id('occasion')}
-            value={occasion}
-            onChange={(e) => setOccasion(e.target.value)}
-          >
-            {OCCASIONS.map((o, i) => (
-              <option key={o} value={o}>
-                {t.occasions[i]}
-              </option>
-            ))}
-          </Select>
-        </Field>
+        {golf ? (
+          golf.clubRental ? (
+            <label className="flex cursor-pointer items-center gap-3 self-end rounded-[var(--radius-md)] border border-[var(--color-border)] p-3">
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-medium">
+                  {t.clubRental} · {golf.clubRental.text}
+                </span>
+                {golf.clubRental.description ? (
+                  <span className="mt-0.5 block text-xs text-[var(--color-muted)]">
+                    {golf.clubRental.description}
+                  </span>
+                ) : null}
+              </span>
+              <Switch
+                checked={clubRental}
+                onCheckedChange={setClubRental}
+                aria-label={t.clubRental}
+              />
+            </label>
+          ) : (
+            <div aria-hidden className="max-sm:hidden" />
+          )
+        ) : (
+          <Field label={t.occasion} htmlFor={id('occasion')}>
+            <Select
+              id={id('occasion')}
+              value={occasion}
+              onChange={(e) => setOccasion(e.target.value)}
+            >
+              {OCCASIONS.map((o, i) => (
+                <option key={o} value={o}>
+                  {t.occasions[i]}
+                </option>
+              ))}
+            </Select>
+          </Field>
+        )}
         <Field label={t.fullName} htmlFor={id('name')} required>
           <Input
             id={id('name')}
@@ -458,28 +591,35 @@ export function ReservationForm({
             onChange={(e) => setPhone(e.target.value)}
           />
         </Field>
-      </div>
-
-      {showNote ? (
-        <Field label={t.note} htmlFor={id('note')}>
-          <Textarea
-            id={id('note')}
-            rows={3}
-            autoFocus
-            placeholder={t.notePlaceholder}
-            value={note}
-            onChange={(e) => setNote(e.target.value)}
+        <Field label={t.email} htmlFor={id('email')} required>
+          <Input
+            id={id('email')}
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
           />
         </Field>
-      ) : (
-        <button
-          type="button"
-          onClick={() => setShowNote(true)}
-          className="cursor-pointer justify-self-start text-sm font-medium text-[var(--color-accent)] hover:underline"
-        >
-          {t.addNote}
-        </button>
-      )}
+        <Field label={t.address} htmlFor={id('address')}>
+          <Input
+            id={id('address')}
+            autoComplete="street-address"
+            value={address}
+            onChange={(e) => setAddress(e.target.value)}
+          />
+        </Field>
+      </div>
+
+      <Field label={t.note} htmlFor={id('note')}>
+        <Textarea
+          id={id('note')}
+          rows={3}
+          placeholder={t.notePlaceholder}
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+        />
+      </Field>
       <input
         type="text"
         name="website"
@@ -497,6 +637,15 @@ export function ReservationForm({
           className="rounded-[var(--radius-md)] bg-[var(--color-danger)]/10 p-3 text-sm text-[var(--color-danger)]"
         >
           {error}
+        </p>
+      ) : null}
+
+      {estimate ? (
+        <p className="flex items-baseline justify-between gap-3 border-t border-[var(--color-border)] pt-4">
+          <span className="text-sm text-[var(--color-muted)]">{t.total}</span>
+          <span className="text-2xl font-semibold text-[var(--color-accent)] tabular-nums">
+            {new Intl.NumberFormat('vi-VN').format(estimate)}đ
+          </span>
         </p>
       ) : null}
 

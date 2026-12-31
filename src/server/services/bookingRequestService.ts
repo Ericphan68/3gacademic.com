@@ -28,6 +28,8 @@ export interface BookingRequestInput {
   clubRental: boolean;
   fullName: string;
   phone: string;
+  email: string;
+  address: string;
   note: string;
 }
 
@@ -41,6 +43,8 @@ export interface BookingRequestRow {
   total: number | null;
   fullName: string;
   phone: string;
+  email: string;
+  address: string;
   note: string;
   status: BookingRequestStatus;
   createdAt: string;
@@ -56,6 +60,8 @@ interface Payload {
   total: number | null;
   fullName: string;
   phone: string;
+  email: string;
+  address: string;
   note: string;
   status: BookingRequestStatus;
 }
@@ -109,6 +115,8 @@ export async function createBookingRequest(
     total,
     fullName: input.fullName,
     phone: input.phone,
+    email: input.email,
+    address: input.address,
     note: input.note,
     status: 'new',
   };
@@ -124,6 +132,7 @@ export async function createBookingRequest(
         ),
       name: input.fullName,
       phone: input.phone,
+      email: input.email || null,
       payload: payload as unknown as Prisma.InputJsonObject,
     },
     select: { id: true },
@@ -164,6 +173,8 @@ export async function listBookingRequests(
         total: typeof p.total === 'number' ? p.total : null,
         fullName: p.fullName ?? r.name ?? '',
         phone: p.phone ?? r.phone ?? '',
+        email: p.email ?? r.email ?? '',
+        address: p.address ?? '',
         note: p.note ?? '',
         status: asStatus(p.status),
         createdAt: r.createdAt.toISOString(),
@@ -217,6 +228,8 @@ export async function notifyStaffOfBookingRequest(
         : []),
       ['Khách', input.fullName],
       ['Điện thoại', input.phone],
+      ...(input.email ? ([['Email', input.email]] as [string, string][]) : []),
+      ...(input.address ? ([['Địa chỉ', input.address]] as [string, string][]) : []),
       ...(input.note ? ([['Ghi chú', input.note]] as [string, string][]) : []),
     ];
     const { connected } = await getTelegramStatus();

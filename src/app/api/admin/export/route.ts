@@ -62,6 +62,8 @@ function golfSheet(rows: BookingRequestRow[]): [SheetColumn[], Cell[][]] {
       { header: 'Tạm tính (đ)', width: 13 },
       { header: 'Khách', width: 24 },
       { header: 'Điện thoại', width: 14 },
+      { header: 'Email', width: 28 },
+      { header: 'Địa chỉ', width: 30 },
       { header: 'Ghi chú', width: 40 },
     ],
     rows.map((r) => [
@@ -75,6 +77,8 @@ function golfSheet(rows: BookingRequestRow[]): [SheetColumn[], Cell[][]] {
       r.total,
       r.fullName,
       r.phone,
+      r.email,
+      r.address,
       r.note,
     ]),
   ];
@@ -90,6 +94,8 @@ function restaurantSheet(rows: BookingRequestRow[]): [SheetColumn[], Cell[][]] {
       { header: 'Số khách', width: 9 },
       { header: 'Khách', width: 24 },
       { header: 'Điện thoại', width: 14 },
+      { header: 'Email', width: 28 },
+      { header: 'Địa chỉ', width: 30 },
       { header: 'Ghi chú', width: 45 },
     ],
     rows.map((r) => [
@@ -100,6 +106,8 @@ function restaurantSheet(rows: BookingRequestRow[]): [SheetColumn[], Cell[][]] {
       r.people,
       r.fullName,
       r.phone,
+      r.email,
+      r.address,
       r.note,
     ]),
   ];
