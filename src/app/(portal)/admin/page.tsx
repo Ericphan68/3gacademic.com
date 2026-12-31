@@ -1,4 +1,12 @@
-import { BellRing, CalendarCheck, CalendarDays, Inbox, MessageCircle, Phone } from 'lucide-react';
+import {
+  BellRing,
+  CalendarCheck,
+  CalendarDays,
+  Inbox,
+  MessageCircle,
+  Phone,
+  Utensils,
+} from 'lucide-react';
 import Link from 'next/link';
 
 import { StatTile } from '@/components/common/stat-tile';
@@ -47,14 +55,23 @@ export default async function AdminOverviewPage() {
         />
       ) : (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
             <Link href="/admin/booking-requests">
               <StatTile
-                value={overview.bookings}
-                label="Yêu cầu đặt lịch mới"
+                value={overview.golfBookings}
+                label="Đơn Golf mới"
                 hint="Cần gọi xác nhận"
-                tone={overview.bookings ? 'gold' : 'default'}
+                tone={overview.golfBookings ? 'gold' : 'default'}
                 icon={<CalendarCheck className="size-5" aria-hidden />}
+              />
+            </Link>
+            <Link href="/admin/restaurant-bookings">
+              <StatTile
+                value={overview.restaurantBookings}
+                label="Đơn Nhà Hàng mới"
+                hint="Cần gọi xác nhận"
+                tone={overview.restaurantBookings ? 'gold' : 'default'}
+                icon={<Utensils className="size-5" aria-hidden />}
               />
             </Link>
             <Link href="/admin/registrations">
@@ -97,10 +114,12 @@ export default async function AdminOverviewPage() {
                 >
                   <div className="min-w-0">
                     <div className="mb-1 flex items-center gap-2">
-                      <Badge variant={item.kind === 'booking' ? 'accent' : 'neutral'} size="sm">
-                        {item.kind === 'booking'
-                          ? 'Đặt lịch'
-                          : (LEAD_TYPE_LABEL[item.type] ?? item.type)}
+                      <Badge variant={item.kind === 'message' ? 'neutral' : 'accent'} size="sm">
+                        {item.kind === 'golf'
+                          ? 'Đơn Golf'
+                          : item.kind === 'restaurant'
+                            ? 'Đơn Nhà Hàng'
+                            : (LEAD_TYPE_LABEL[item.type] ?? item.type)}
                       </Badge>
                       <span className="text-xs text-[var(--color-muted)]">
                         {fmtTime(item.createdAt)}
@@ -108,7 +127,7 @@ export default async function AdminOverviewPage() {
                     </div>
                     <p className="text-sm font-medium break-words">{item.summary}</p>
                     <p className="mt-1 flex flex-wrap items-center gap-x-3 text-xs text-[var(--color-muted)]">
-                      {item.kind === 'booking' && item.name ? <span>{item.name}</span> : null}
+                      {item.kind !== 'message' && item.name ? <span>{item.name}</span> : null}
                       {item.phone ? (
                         <a
                           href={`tel:${item.phone}`}
@@ -124,7 +143,11 @@ export default async function AdminOverviewPage() {
                   <Button asChild variant="outline" size="sm">
                     <Link
                       href={
-                        item.kind === 'booking' ? '/admin/booking-requests' : '/admin/registrations'
+                        item.kind === 'golf'
+                          ? '/admin/booking-requests'
+                          : item.kind === 'restaurant'
+                            ? '/admin/restaurant-bookings'
+                            : '/admin/registrations'
                       }
                     >
                       Mở

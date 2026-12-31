@@ -50,7 +50,8 @@ export function AdminShell({
   const [loggingOut, setLoggingOut] = useState(false);
   const counts = usePending(pending);
   const badges: Record<string, number> = {
-    '/admin/booking-requests': counts.bookings,
+    '/admin/booking-requests': counts.golfBookings,
+    '/admin/restaurant-bookings': counts.restaurantBookings,
     '/admin/registrations': counts.messages,
   };
 
@@ -88,8 +89,14 @@ export function AdminShell({
               {ADMIN_NAV.map((item) => {
                 const Icon = getIcon(item.icon);
                 const active = pathname === item.href;
+                const divider = 'dividerAfter' in item && item.dividerAfter;
                 return (
-                  <li key={item.href}>
+                  <li
+                    key={item.href}
+                    className={
+                      divider ? 'mb-3 border-b border-[var(--color-border)] pb-3' : undefined
+                    }
+                  >
                     <Link
                       href={item.href}
                       aria-current={active ? 'page' : undefined}
@@ -157,7 +164,7 @@ export function AdminShell({
         aria-label="Khu quản trị — điều hướng"
         className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--color-border)] bg-[var(--color-background)]/97 backdrop-blur-md lg:hidden"
       >
-        <ul className="scrollbar-none flex overflow-x-auto">
+        <ul className="flex scrollbar-none overflow-x-auto">
           {ADMIN_NAV.map((item) => {
             const Icon = getIcon(item.icon);
             const active = pathname === item.href;

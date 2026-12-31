@@ -4,6 +4,8 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 
+import type { Route } from 'next';
+
 import type { PendingCounts } from '@/server/services/pendingService';
 
 const POLL_MS = 60_000;
@@ -37,24 +39,34 @@ export function usePending(initial: PendingCounts | null): PendingCounts {
       if (!before) return;
       const alerts = [
         {
-          isNew: next.bookings > before.bookings,
-          title: 'Có yêu cầu đặt lịch mới',
-          href: '/admin/booking-requests' as const,
+          isNew: next.golfBookings > before.golfBookings,
+          title: 'Có Đơn Golf mới',
+          href: '/admin/booking-requests',
+        },
+        {
+          isNew: next.restaurantBookings > before.restaurantBookings,
+          title: 'Có Đơn Nhà Hàng mới',
+          href: '/admin/restaurant-bookings',
         },
         {
           isNew: next.messages > before.messages,
           title: 'Có khách nhắn tin mới',
-          href: '/admin/registrations' as const,
+          href: '/admin/registrations',
         },
       ].filter((a) => a.isNew);
       for (const alert of alerts) {
         toast.info(alert.title, {
           duration: 30_000,
-          action: { label: 'Xem', onClick: () => router.push(alert.href) },
+          action: { label: 'Xem', onClick: () => router.push(alert.href as Route) },
         });
       }
       // Chỉ làm mới các trang danh sách — không đụng trang đang soạn thảo.
-      const listPages = ['/admin', '/admin/booking-requests', '/admin/registrations'];
+      const listPages = [
+        '/admin',
+        '/admin/booking-requests',
+        '/admin/restaurant-bookings',
+        '/admin/registrations',
+      ];
       if (alerts.length && listPages.includes(window.location.pathname)) router.refresh();
     };
     const timer = setInterval(check, POLL_MS);
@@ -75,5 +87,5 @@ export function usePending(initial: PendingCounts | null): PendingCounts {
     return () => observer.disconnect();
   }, [total]);
 
-  return counts ?? { bookings: 0, messages: 0 };
+  return counts ?? { bookings: 0, golfBookings: 0, restaurantBookings: 0, messages: 0 };
 }

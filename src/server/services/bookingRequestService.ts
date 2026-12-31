@@ -62,6 +62,18 @@ interface Payload {
 
 const viDate = (iso: string) => iso.split('-').reverse().join('/');
 
+/** Admin chia yêu cầu làm hai mục: đặt sân golf (sân tập, ra sân…) và đặt bàn nhà hàng. */
+export type BookingKind = 'golf' | 'restaurant';
+
+export const bookingKindOf = (serviceId: string | undefined): BookingKind =>
+  serviceId === RESTAURANT_SERVICE_ID ? 'restaurant' : 'golf';
+
+/** Trang Admin của từng loại. Đặt sân giữ đường dẫn cũ để link đã gửi trước đây vẫn đúng. */
+export const BOOKING_ADMIN_PAGE = {
+  golf: '/admin/booking-requests',
+  restaurant: '/admin/restaurant-bookings',
+} as const satisfies Record<BookingKind, string>;
+
 export function serviceNameOf(catalog: Catalog, serviceId: string): string | null {
   if (serviceId === RESTAURANT_SERVICE_ID) return 'Đặt bàn nhà hàng';
   // Gói hội viên mua tại quầy — không nhận qua form đặt lịch.
@@ -124,14 +136,23 @@ const asStatus = (v: unknown): BookingRequestStatus =>
     ? (v as BookingRequestStatus)
     : 'new';
 
-export async function listBookingRequests(limit = 500): Promise<BookingRequestRow[]> {
+export async function listBookingRequests(
+  kind?: BookingKind,
+  limit = 500,
+): Promise<BookingRequestRow[]> {
   try {
     const rows = await prisma.lead.findMany({
       where: { type: BOOKING_REQUEST_TYPE },
       orderBy: { createdAt: 'desc' },
       take: limit,
     });
-    return rows.map((r) => {
+    // Lọc theo loại ở đây (ít bản ghi): yêu cầu cũ thiếu serviceId được tính là đặt sân.
+    const ofKind = kind
+      ? rows.filter(
+          (r) => bookingKindOf((r.payload as Partial<Payload> | null)?.serviceId) === kind,
+        )
+      : rows;
+    return ofKind.map((r) => {
       const p = (r.payload ?? {}) as Partial<Payload>;
       return {
         id: r.id,
@@ -202,11 +223,13 @@ export async function notifyStaffOfBookingRequest(
     if (connected) {
       await notifyTelegram(
         [
-          '📅 Đặt lịch — khách mới trên website',
+          bookingKindOf(input.serviceId) === 'restaurant'
+            ? '🍽️ Đặt bàn nhà hàng — khách mới trên website'
+            : '⛳ Đặt sân golf — khách mới trên website',
           '',
           ...rows.map(([k, v]) => `${k}: ${v}`),
           '',
-          `Gọi khách xong, cập nhật tại: ${SITE.url}/admin/booking-requests`,
+          `Gọi khách xong, cập nhật tại: ${SITE.url}${BOOKING_ADMIN_PAGE[bookingKindOf(input.serviceId)]}`,
         ].join('\n'),
       );
       return;

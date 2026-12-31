@@ -1,12 +1,20 @@
 import 'server-only';
 
 import { prisma } from '@/server/db';
-import { BOOKING_REQUEST_TYPE } from '@/server/services/bookingRequestService';
+import {
+  BOOKING_REQUEST_TYPE,
+  bookingKindOf,
+  type BookingKind,
+} from '@/server/services/bookingRequestService';
 
 /** Số việc đang chờ nhân viên — hiện trên menu Admin và trang Tổng quan. */
 export interface PendingCounts {
-  /** Yêu cầu đặt lịch còn ở trạng thái "Mới". */
+  /** Yêu cầu đặt lịch còn ở trạng thái "Mới" (cả hai loại). */
   bookings: number;
+  /** Trong đó: đặt sân golf. */
+  golfBookings: number;
+  /** Trong đó: đặt bàn nhà hàng. */
+  restaurantBookings: number;
   /** Liên hệ chưa đánh dấu xử lý. */
   messages: number;
 }
@@ -17,14 +25,29 @@ const NEW_BOOKING = {
 };
 const OPEN_MESSAGE = { type: { not: BOOKING_REQUEST_TYPE }, handled: false };
 
+const serviceIdOf = (payload: unknown) => (payload as { serviceId?: string } | null)?.serviceId;
+
+/** Đếm yêu cầu "Mới" theo loại (số ít, lọc trong bộ nhớ). */
+async function countNewBookings() {
+  const rows = await prisma.lead.findMany({ where: NEW_BOOKING, select: { payload: true } });
+  const restaurantBookings = rows.filter(
+    (r) => bookingKindOf(serviceIdOf(r.payload)) === 'restaurant',
+  ).length;
+  return {
+    bookings: rows.length,
+    golfBookings: rows.length - restaurantBookings,
+    restaurantBookings,
+  };
+}
+
 /** null = không đọc được dữ liệu (khác với 0 việc). */
 export async function getPendingCounts(): Promise<PendingCounts | null> {
   try {
     const [bookings, messages] = await Promise.all([
-      prisma.lead.count({ where: NEW_BOOKING }),
+      countNewBookings(),
       prisma.lead.count({ where: OPEN_MESSAGE }),
     ]);
-    return { bookings, messages };
+    return { ...bookings, messages };
   } catch {
     return null;
   }
@@ -32,7 +55,7 @@ export async function getPendingCounts(): Promise<PendingCounts | null> {
 
 export interface PendingItem {
   id: string;
-  kind: 'booking' | 'message';
+  kind: BookingKind | 'message';
   type: string;
   summary: string;
   name: string | null;
@@ -56,7 +79,7 @@ export async function getAdminOverview(): Promise<AdminOverview | null> {
   const todayVN = new Date(Date.now() + 7 * 3600_000).toISOString().slice(0, 10);
   try {
     const [bookings, messages, today, last30Days, oldBookings, items] = await Promise.all([
-      prisma.lead.count({ where: NEW_BOOKING }),
+      countNewBookings(),
       prisma.lead.count({ where: OPEN_MESSAGE }),
       prisma.lead.count({
         where: {
@@ -81,18 +104,19 @@ export async function getAdminOverview(): Promise<AdminOverview | null> {
           phone: true,
           email: true,
           createdAt: true,
+          payload: true,
         },
       }),
     ]);
     return {
-      bookings,
+      ...bookings,
       messages,
       today,
       last30Days,
       oldBookings,
-      items: items.map((r) => ({
+      items: items.map(({ payload, ...r }) => ({
         ...r,
-        kind: r.type === BOOKING_REQUEST_TYPE ? 'booking' : 'message',
+        kind: r.type === BOOKING_REQUEST_TYPE ? bookingKindOf(serviceIdOf(payload)) : 'message',
         createdAt: r.createdAt.toISOString(),
       })),
     };

@@ -5,12 +5,12 @@ import { listBookingRequests } from '@/server/services/bookingRequestService';
 export const dynamic = 'force-dynamic';
 
 export default async function AdminBookingRequestsPage() {
-  const requests = await listBookingRequests();
+  const requests = await listBookingRequests('golf');
   return (
     <div>
       <PortalHeader
-        title="Yêu cầu đặt lịch"
-        description="Khách gửi từ trang Đặt lịch (không cần tài khoản). Gọi lại để xác nhận rồi cập nhật trạng thái. Khách thanh toán tại quầy."
+        title="Đơn Golf"
+        description="Khách đặt sân tập, ra sân 9 hố, Golf Night… từ trang Đặt lịch (không cần tài khoản). Gọi lại để xác nhận rồi cập nhật trạng thái. Khách thanh toán tại quầy."
       />
       <BookingRequestManager requests={requests} />
     </div>

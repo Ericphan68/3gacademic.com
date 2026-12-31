@@ -362,10 +362,18 @@ export const DASHBOARD_NAV = [
 /** Sidebar khu quản trị. */
 export const ADMIN_NAV = [
   { label: 'Tổng quan', href: '/admin' as Route, icon: 'LayoutDashboard' },
-  { label: 'Yêu cầu đặt lịch', href: '/admin/booking-requests' as Route, icon: 'CalendarCheck' },
+  // Ba mục khách gửi đứng liền nhau, ngăn với phần quản lý nội dung bằng đường kẻ.
+  // Đơn Golf và Đơn Nhà Hàng đều báo về cùng nhóm Telegram.
+  { label: 'Đơn Golf', href: '/admin/booking-requests' as Route, icon: 'CalendarCheck' },
+  { label: 'Đơn Nhà Hàng', href: '/admin/restaurant-bookings' as Route, icon: 'Utensils' },
+  {
+    label: 'Liên hệ',
+    href: '/admin/registrations' as Route,
+    icon: 'MessageCircle',
+    dividerAfter: true,
+  },
   { label: 'Banner trang chủ', href: '/admin/banners' as Route, icon: 'Sparkles' },
   { label: 'Dịch vụ & giá', href: '/admin/catalog' as Route, icon: 'ReceiptText' },
-  { label: 'Liên hệ', href: '/admin/registrations' as Route, icon: 'MessageCircle' },
   { label: 'Thanh thông báo', href: '/admin/content' as Route, icon: 'BookOpen' },
   { label: 'Tin tức', href: '/admin/posts' as Route, icon: 'Newspaper' },
   { label: 'FAQ', href: '/admin/faq' as Route, icon: 'HelpCircle' },
