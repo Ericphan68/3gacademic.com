@@ -4,6 +4,7 @@ import { CalendarCheck, Moon, Sun } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
+import { CurrencySwitcher } from './currency-switcher';
 import { DesktopNav } from './desktop-nav';
 import { LanguageSwitcher } from './language-switcher';
 import { Logo } from './logo';
@@ -20,7 +21,7 @@ import { useUiStore } from '@/store/useUiStore';
 /** Các trang có hero tối toàn màn hình — header khởi đầu ở dạng trong suốt. */
 const TRANSPARENT_ROUTES: string[] = []; // trang chủ giờ là banner trượt, header luôn nền đặc
 
-export function Header() {
+export function Header({ usdRate }: { usdRate: number }) {
   const pathname = usePathname();
   const scrolled = useScrolled(24);
   const hydrated = useHydrated();
@@ -48,6 +49,7 @@ export function Header() {
 
         <div className="ml-auto flex shrink-0 items-center gap-1 xl:gap-1.5">
           <LanguageSwitcher inverse={inverse} />
+          <CurrencySwitcher rate={usdRate} inverse={inverse} />
 
           <Button
             variant="ghost"

@@ -116,6 +116,20 @@ export async function getBankSettings(): Promise<BankSettings> {
   }
 }
 
+/** Tỷ giá mặc định khi chưa nhập trong Admin: 1 USD = 26.000đ. */
+export const DEFAULT_USD_RATE = 26_000;
+
+/** Tỷ giá quy đổi giá sang USD trên website (Admin → Cấu hình). */
+export async function getUsdRate(): Promise<number> {
+  try {
+    const row = await prisma.siteSetting.findUnique({ where: { key: 'currency.usdRate' } });
+    const rate = Number(String(row?.value ?? '').replace(/[^\d]/g, ''));
+    return rate >= 1_000 && rate <= 100_000 ? rate : DEFAULT_USD_RATE;
+  } catch {
+    return DEFAULT_USD_RATE;
+  }
+}
+
 /** Cập nhật nhiều cấu hình (upsert theo key). */
 export async function updateSettings(entries: { key: string; group: string; value: string }[]) {
   await prisma.$transaction(

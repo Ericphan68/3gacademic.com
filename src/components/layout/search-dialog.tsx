@@ -1,11 +1,25 @@
 'use client';
 
-import { ArrowRight, CalendarCheck, GraduationCap, Search, Ticket, Trophy, Utensils } from 'lucide-react';
+import {
+  ArrowRight,
+  CalendarCheck,
+  GraduationCap,
+  Search,
+  Ticket,
+  Trophy,
+  Utensils,
+} from 'lucide-react';
 import type { Route } from 'next';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/overlays';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/overlays';
 import { COACHES } from '@/data/coaches';
 import { EVENTS } from '@/data/events';
 import { EXPERIENCES } from '@/data/experiences';
@@ -24,10 +38,38 @@ interface Result {
 }
 
 const QUICK_LINKS: Result[] = [
-  { id: 'q1', label: 'Đặt lịch trải nghiệm', detail: 'Chọn giờ, khu vực và huấn luyện viên', href: '/booking', group: 'Truy cập nhanh', icon: CalendarCheck },
-  { id: 'q2', label: 'Tìm huấn luyện viên', detail: '12 HLV theo chuyên môn và ngôn ngữ', href: '/coaches', group: 'Truy cập nhanh', icon: GraduationCap },
-  { id: 'q3', label: 'Voucher và ưu đãi', detail: 'Flash Sale, giờ thấp điểm, quà tặng', href: '/vouchers', group: 'Truy cập nhanh', icon: Ticket },
-  { id: 'q4', label: 'Sự kiện sắp tới', detail: 'Giải đấu, workshop và networking', href: '/events', group: 'Truy cập nhanh', icon: Trophy },
+  {
+    id: 'q1',
+    label: 'Đặt lịch trải nghiệm',
+    detail: 'Chọn giờ, khu vực và huấn luyện viên',
+    href: '/booking',
+    group: 'Truy cập nhanh',
+    icon: CalendarCheck,
+  },
+  {
+    id: 'q2',
+    label: 'Tìm huấn luyện viên',
+    detail: '12 HLV theo chuyên môn và ngôn ngữ',
+    href: '/coaches',
+    group: 'Truy cập nhanh',
+    icon: GraduationCap,
+  },
+  {
+    id: 'q3',
+    label: 'Voucher và ưu đãi',
+    detail: 'Flash Sale, giờ thấp điểm, quà tặng',
+    href: '/vouchers',
+    group: 'Truy cập nhanh',
+    icon: Ticket,
+  },
+  {
+    id: 'q4',
+    label: 'Sự kiện sắp tới',
+    detail: 'Giải đấu, workshop và networking',
+    href: '/events',
+    group: 'Truy cập nhanh',
+    icon: Trophy,
+  },
 ];
 
 export function SearchDialog() {
@@ -63,22 +105,26 @@ export function SearchDialog() {
         group: 'Sự kiện',
         icon: Trophy,
       })),
-      ...VOUCHERS.filter((voucher) => matchesQuery(query, voucher.name, voucher.code)).map((voucher) => ({
-        id: `vo-${voucher.id}`,
-        label: voucher.name,
-        detail: `Mã ${voucher.code}`,
-        href: '/vouchers' as Route,
-        group: 'Voucher',
-        icon: Ticket,
-      })),
-      ...FNB_ITEMS.filter((item) => matchesQuery(query, item.name, item.description)).map((item) => ({
-        id: `fb-${item.id}`,
-        label: item.name,
-        detail: item.description,
-        href: '/food-and-lounge' as Route,
-        group: 'F&B',
-        icon: Utensils,
-      })),
+      ...VOUCHERS.filter((voucher) => matchesQuery(query, voucher.name, voucher.code)).map(
+        (voucher) => ({
+          id: `vo-${voucher.id}`,
+          label: voucher.name,
+          detail: `Mã ${voucher.code}`,
+          href: '/vouchers' as Route,
+          group: 'Voucher',
+          icon: Ticket,
+        }),
+      ),
+      ...FNB_ITEMS.filter((item) => matchesQuery(query, item.name, item.description)).map(
+        (item) => ({
+          id: `fb-${item.id}`,
+          label: item.name,
+          detail: item.description,
+          href: '/food-and-lounge' as Route,
+          group: 'F&B',
+          icon: Utensils,
+        }),
+      ),
     ];
 
     return items.slice(0, 12);
@@ -121,7 +167,8 @@ export function SearchDialog() {
         <div className="max-h-[60vh] overflow-y-auto p-3">
           {results.length === 0 ? (
             <p className="px-3 py-10 text-center text-sm text-[var(--color-muted)]">
-              Không tìm thấy kết quả cho “{query}”. Thử từ khoá khác như “người mới”, “putting” hoặc “doanh nghiệp”.
+              Không tìm thấy kết quả cho “{query}”. Thử từ khoá khác như “người mới”, “putting” hoặc
+              “doanh nghiệp”.
             </p>
           ) : (
             Object.entries(grouped).map(([group, items]) => (
@@ -142,7 +189,9 @@ export function SearchDialog() {
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-sm font-medium">{item.label}</span>
-                          <span className="block truncate text-xs text-[var(--color-muted)]">{item.detail}</span>
+                          <span className="block truncate text-xs text-[var(--color-muted)]">
+                            {item.detail}
+                          </span>
                         </span>
                         <ArrowRight
                           className="size-4 shrink-0 text-[var(--color-stone-400)] transition-transform group-hover:translate-x-0.5"

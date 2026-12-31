@@ -130,7 +130,12 @@ export function SmartAssistant() {
       ...prev,
       { id: `u-${prev.length}`, role: 'user', content: text },
       matched
-        ? { id: `a-${prev.length}`, role: 'assistant', content: matched.answer, links: matched.links }
+        ? {
+            id: `a-${prev.length}`,
+            role: 'assistant',
+            content: matched.answer,
+            links: matched.links,
+          }
         : {
             id: `a-${prev.length}`,
             role: 'assistant',
@@ -154,7 +159,11 @@ export function SmartAssistant() {
             : 'bg-[var(--color-accent)] text-white hover:scale-105',
         )}
       >
-        {open ? <X className="size-6" aria-hidden /> : <MessageSquare className="size-6" aria-hidden />}
+        {open ? (
+          <X className="size-6" aria-hidden />
+        ) : (
+          <MessageSquare className="size-6" aria-hidden />
+        )}
       </button>
 
       {open ? (
@@ -179,8 +188,8 @@ export function SmartAssistant() {
           <div className="flex items-start gap-2 border-b border-[var(--color-border)] bg-[var(--color-champagne-50)] px-4 py-2.5 text-[11px] leading-relaxed text-[var(--color-champagne-800)]">
             <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden />
             <p>
-              Trợ lý này trả lời bằng bộ thông tin cố định của trung tâm, không phải hệ thống AI đang
-              hoạt động.
+              Trợ lý này trả lời bằng bộ thông tin cố định của trung tâm, không phải hệ thống AI
+              đang hoạt động.
             </p>
           </div>
 
@@ -219,7 +228,7 @@ export function SmartAssistant() {
           </div>
 
           <div className="border-t border-[var(--color-border)] p-3">
-            <div className="scrollbar-none mb-3 flex gap-2 overflow-x-auto pb-1">
+            <div className="mb-3 flex scrollbar-none gap-2 overflow-x-auto pb-1">
               {TOPICS.map((topic) => (
                 <button
                   key={topic.id}
@@ -251,7 +260,13 @@ export function SmartAssistant() {
                 placeholder="Nhập câu hỏi của bạn…"
                 className="h-10 min-w-0 flex-1 rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-background)] px-3 text-sm outline-none focus:border-[var(--color-accent)]"
               />
-              <Button type="submit" size="icon-sm" variant="accent" aria-label="Gửi câu hỏi" className="size-10">
+              <Button
+                type="submit"
+                size="icon-sm"
+                variant="accent"
+                aria-label="Gửi câu hỏi"
+                className="size-10"
+              >
                 <Send aria-hidden />
               </Button>
             </form>

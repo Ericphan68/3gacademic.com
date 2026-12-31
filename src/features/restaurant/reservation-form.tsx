@@ -644,7 +644,7 @@ export function ReservationForm({
         <p className="flex items-baseline justify-between gap-3 border-t border-[var(--color-border)] pt-4">
           <span className="text-sm text-[var(--color-muted)]">{t.total}</span>
           <span className="text-2xl font-semibold text-[var(--color-accent)] tabular-nums">
-            {new Intl.NumberFormat('vi-VN').format(estimate)}đ
+            {`${new Intl.NumberFormat('vi-VN').format(estimate)}đ`}
           </span>
         </p>
       ) : null}

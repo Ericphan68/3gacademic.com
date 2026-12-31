@@ -28,6 +28,15 @@ const schema = z.object({
   accountNumber: z.string().trim().max(60).optional(),
   accountHolder: z.string().trim().max(120).optional(),
   branch: z.string().trim().max(160).optional(),
+  usdRate: z
+    .string()
+    .trim()
+    .transform((v) => v.replace(/[^\d]/g, ''))
+    .refine(
+      (v) => Number(v) >= 1_000 && Number(v) <= 100_000,
+      'Tỷ giá USD phải từ 1.000 đến 100.000',
+    )
+    .optional(),
 });
 
 const KEY_MAP: Record<string, { key: string; group: string }> = {
@@ -47,6 +56,7 @@ const KEY_MAP: Record<string, { key: string; group: string }> = {
   accountNumber: { key: 'bank.account', group: 'bank' },
   accountHolder: { key: 'bank.holder', group: 'bank' },
   branch: { key: 'bank.branch', group: 'bank' },
+  usdRate: { key: 'currency.usdRate', group: 'general' },
 };
 
 export async function PUT(req: Request) {
@@ -58,7 +68,10 @@ export async function PUT(req: Request) {
 
   const parsed = schema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) {
-    return NextResponse.json({ error: 'Dữ liệu không hợp lệ.' }, { status: 400 });
+    return NextResponse.json(
+      { error: parsed.error.issues[0]?.message ?? 'Dữ liệu không hợp lệ.' },
+      { status: 400 },
+    );
   }
 
   const entries = Object.entries(parsed.data)

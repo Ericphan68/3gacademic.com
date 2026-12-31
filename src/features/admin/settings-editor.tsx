@@ -24,6 +24,8 @@ export interface ContactForm {
   accountNumber: string;
   accountHolder: string;
   branch: string;
+  /** Số đồng cho 1 USD, ví dụ "26000". */
+  usdRate: string;
 }
 
 export function SettingsEditor({ initial }: { initial: ContactForm }) {
@@ -146,6 +148,24 @@ export function SettingsEditor({ initial }: { initial: ContactForm }) {
             </Field>
           </div>
         </div>
+      </section>
+
+      <section>
+        <h2 className="mb-1 text-lg">Tỷ giá USD</h2>
+        <p className="mb-4 text-sm text-[var(--color-muted)]">
+          Khách chọn USD ở nút tiền tệ (bản tiếng Anh mặc định USD) thì giá trên web được quy đổi
+          theo tỷ giá này. Chỉ để tham khảo, khách vẫn thanh toán bằng VND.
+        </p>
+        <Field label="1 USD bằng bao nhiêu đồng" htmlFor="s-usd">
+          <Input
+            id="s-usd"
+            inputMode="numeric"
+            value={form.usdRate}
+            onChange={set('usdRate')}
+            placeholder="26000"
+            className="max-w-xs"
+          />
+        </Field>
       </section>
 
       <section>

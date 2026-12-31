@@ -45,9 +45,13 @@ export function SocialLinks({
   className?: string;
 }) {
   const items: (SocialItem | null)[] = [
-    facebook ? { href: facebook, label: 'Facebook', color: '#1877F2', icon: <FacebookIcon /> } : null,
+    facebook
+      ? { href: facebook, label: 'Facebook', color: '#1877F2', icon: <FacebookIcon /> }
+      : null,
     zalo ? { href: zalo, label: 'Zalo', color: '#0068FF', icon: <ZaloIcon /> } : null,
-    whatsapp ? { href: whatsapp, label: 'WhatsApp', color: '#25D366', icon: <WhatsAppIcon /> } : null,
+    whatsapp
+      ? { href: whatsapp, label: 'WhatsApp', color: '#25D366', icon: <WhatsAppIcon /> }
+      : null,
   ];
   const shown = items.filter((x): x is SocialItem => x !== null);
 
