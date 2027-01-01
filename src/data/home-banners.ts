@@ -36,7 +36,7 @@ export interface HomeBanners {
   tiles: PromoTile[];
 }
 
-export const MAX_SLIDES = 6;
+export const MAX_SLIDES = 10;
 export const TILE_COUNT = 4;
 
 export const DEFAULT_HOME_BANNERS: HomeBanners = {
@@ -47,6 +47,17 @@ export const DEFAULT_HOME_BANNERS: HomeBanners = {
       image: MEDIA.lotus.newYear2027Banner,
       title: '',
       subtitle: 'Lotus Golf — Chào mừng 2027. Xem ưu đãi',
+      buttonText: '',
+      link: '/khuyen-mai',
+      visible: true,
+    },
+    {
+      // Banner "Golf Night & BBQ" (đã có chữ) — thêm theo yêu cầu 01/01/2027.
+      id: 'slide-golf-night-bbq',
+      image: MEDIA.lotus.golfNightBbqBanner,
+      title: '',
+      subtitle:
+        'Golf Night & BBQ — Thứ Ba & Thứ Sáu, 18:00–22:00. Đăng ký trước. Nướng thả ga, chơi thoải mái. Hotline 0917 999 148',
       buttonText: '',
       link: '/khuyen-mai',
       visible: true,
@@ -94,12 +105,12 @@ export const DEFAULT_HOME_BANNERS: HomeBanners = {
       visible: false,
     },
     {
-      // Banner đã có sẵn chữ (logo, "Hương vị Việt bên hồ sen", địa chỉ, số đặt bàn) → để trống tiêu đề.
+      // Banner nhà hàng (logo Lotus Restaurant, đầm sen) → để trống tiêu đề: hiện trọn ảnh, cả banner bấm được.
       id: 'slide-nha-hang',
       image: MEDIA.restaurant.banner,
       title: '',
       subtitle:
-        'Lotus Restaurant — Hương vị Việt bên hồ sen. Số 9 Liên Phường, Bình Trưng, TP.HCM. Đặt bàn: 0918 898 481',
+        'Lotus Restaurant — Nhà hàng chòi lá trên đầm sen, ngay cạnh sân golf. Xem thực đơn',
       buttonText: '',
       link: '/nha-hang',
       visible: true,

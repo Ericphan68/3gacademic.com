@@ -27,6 +27,8 @@ const LOTUS = {
   addressBanner: '/images/lotus/banner-dia-chi.jpg',
   /** Banner chúc mừng năm mới "Chào mừng 2027", khổ 3:1, đã có chữ, không logo (thay 30/12/2026). */
   newYear2027Banner: '/images/lotus/banner-chao-mung-2027-v2.jpg',
+  /** Banner "Golf Night & BBQ" (đã có chữ, 2000×762) — slide trang chủ. */
+  golfNightBbqBanner: '/images/lotus/banner-golf-night-bbq-v2.jpg',
   /** Banner trang Cà phê: sảnh café tầng trên, bảng hiệu Lotus Golf, khổ 3:1 (ảnh 30/12/2026). */
   cafeBanner: '/images/lotus/banner-cafe.jpg',
   /** Banner trang Chơi golf: ba golfer trên green lúc hoàng hôn, khổ 3:1 (ảnh 30/12/2026). */
@@ -65,7 +67,8 @@ export const MEDIA = {
     /** Sân hiên bên đầm sen lúc chiều tối (ảnh 30/12/2026). */
     terraceEvening: '/images/restaurant/san-hien-buoi-toi.jpg',
     /** Banner trang chủ "Hương vị Việt bên hồ sen" — đã có chữ sẵn (ảnh 30/12/2026, 2000×817). */
-    banner: '/images/restaurant/banner-huong-vi-viet.jpg',
+    /** Banner nhà hàng 2000×667: logo Lotus Restaurant, chòi lá trên đầm sen (thay 01/01/2027). */
+    banner: '/images/restaurant/banner-nha-hang-ho-sen-2027.jpg',
     /** Nhóm nữ golfer nâng ly bên bàn tiệc (ảnh 30/12/2026). */
     golfersToast: '/images/restaurant/golfer-nang-ly.jpg',
   },

@@ -157,7 +157,7 @@ export function localBusinessJsonLd(contact: BusinessContact) {
         image: [`${SITE.url}${MEDIA.restaurant.pond}`],
         servesCuisine: ['Vietnamese', 'Seafood'],
         acceptsReservations: true,
-        telephone: intlPhone(CONTACT.restaurantHotline),
+        telephone: intlPhone(CONTACT.hotline),
         priceRange: '$$',
         address,
         geo,

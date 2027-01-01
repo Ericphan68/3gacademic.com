@@ -3,7 +3,7 @@
  *
  * Mỗi bài trong Admin → Tin tức có một "Danh mục" — đúng bằng một `label` dưới đây.
  * Bài thuộc chủ đề kiến thức hiện ở phần "Kiến thức golf"; bài "Tin tức" / "Sự kiện"
- * hiện ở phần "Tin tức & sự kiện".
+ * hiện ở phần "Tin tức & sự kiện". "Golf trong nước & quốc tế" là tin tổng hợp giải bên ngoài.
  */
 
 export interface BlogTopic {
@@ -45,6 +45,11 @@ export const KNOWLEDGE_TOPICS: BlogTopic[] = [
 export const NEWS_TOPICS: BlogTopic[] = [
   { slug: 'tin-tuc', label: 'Tin tức', description: 'Thông báo và tin mới từ Lotus Golf.' },
   { slug: 'su-kien', label: 'Sự kiện', description: 'Giải đấu, ngày hội và hoạt động sắp tới.' },
+  {
+    slug: 'golf-trong-nuoc-quoc-te',
+    label: 'Golf trong nước & quốc tế',
+    description: 'Tin giải đấu golf Việt Nam và thế giới — không phải sự kiện do Lotus tổ chức.',
+  },
 ];
 
 export const ALL_TOPICS = [...KNOWLEDGE_TOPICS, ...NEWS_TOPICS];

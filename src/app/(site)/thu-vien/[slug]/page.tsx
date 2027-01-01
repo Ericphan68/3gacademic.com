@@ -12,6 +12,9 @@ import { getPublishedPost } from '@/server/services/postService';
 
 export const dynamic = 'force-dynamic';
 
+/** Ảnh stock (Pexels/Unsplash) để trong /images/minh-hoa/ → ghi "Ảnh minh họa", không để khách hiểu là ảnh chụp tại Lotus. */
+const isIllustration = (src: string | null | undefined) => !!src?.startsWith('/images/minh-hoa/');
+
 const fmtDate = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString('vi-VN') : '');
 
 const IMG_MD = /^!\[[^\]]*\]\((\S+?)\)$/; // ![alt](url)
@@ -57,11 +60,64 @@ function Inline({ text }: { text: string }) {
 }
 
 /** Render nội dung bài: dòng là ảnh -> hiển thị ảnh; còn lại -> đoạn văn. */
+/** Bảng markdown: "| a | b |", dòng "|---|" ngăn hàng tiêu đề. */
+function ArticleTable({ rows }: { rows: string[] }) {
+  const cells = (row: string) =>
+    row
+      .trim()
+      .replace(/^\||\|$/g, '')
+      .split('|')
+      .map((c) => c.trim());
+  const isRule = (row: string) => /^\|?[\s:|-]+\|?$/.test(row.trim()) && row.includes('-');
+  const ruleAt = rows.findIndex(isRule);
+  const head = ruleAt > 0 ? rows.slice(0, ruleAt) : [];
+  const body = rows.filter((row, i) => !isRule(row) && (ruleAt <= 0 || i > ruleAt));
+  return (
+    <div className="overflow-x-auto rounded-[var(--radius-lg)] border border-[var(--color-border)]">
+      <table className="w-full border-collapse text-left text-[15px] leading-snug">
+        {head.length ? (
+          <thead className="bg-[var(--color-muted-surface)]">
+            {head.map((row, r) => (
+              <tr key={r}>
+                {cells(row).map((c, k) => (
+                  <th key={k} scope="col" className="px-4 py-3 font-semibold">
+                    <Inline text={c} />
+                  </th>
+                ))}
+              </tr>
+            ))}
+          </thead>
+        ) : null}
+        <tbody>
+          {body.map((row, r) => (
+            <tr key={r} className="border-t border-[var(--color-border)]">
+              {cells(row).map((c, k) => (
+                <td key={k} className="px-4 py-2.5">
+                  <Inline text={c} />
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 function ArticleBody({ content }: { content: string }) {
-  const lines = content.split('\n');
+  // Gom các dòng bảng liền nhau ("| ... |") thành một khối.
+  const lines: (string | string[])[] = [];
+  for (const raw of content.split('\n')) {
+    const last = lines[lines.length - 1];
+    if (raw.trim().startsWith('|')) {
+      if (Array.isArray(last)) last.push(raw);
+      else lines.push([raw]);
+    } else lines.push(raw);
+  }
   return (
     <div className="space-y-5 text-[17px] leading-[1.8] text-[var(--color-foreground)]">
       {lines.map((raw, i) => {
+        if (Array.isArray(raw)) return <ArticleTable key={i} rows={raw} />;
         const line = raw.trim();
         if (!line) return null;
         const md = IMG_MD.exec(line);
@@ -83,6 +139,13 @@ function ArticleBody({ content }: { content: string }) {
             <h2 key={i} className="pt-4 text-2xl leading-snug">
               <Inline text={line.slice(3)} />
             </h2>
+          );
+        }
+        if (line.startsWith('### ')) {
+          return (
+            <h3 key={i} className="pt-2 text-xl leading-snug">
+              <Inline text={line.slice(4)} />
+            </h3>
           );
         }
         if (line.startsWith('- ')) {
@@ -153,6 +216,11 @@ export default async function PostDetailPage({ params }: { params: Promise<{ slu
           className="relative flex min-h-[18rem] items-end bg-cover bg-center md:min-h-[24rem]"
           style={{ backgroundImage: `url(${post.coverImage || MEDIA.hero.about})` }}
         >
+          {isIllustration(post.coverImage) ? (
+            <span className="absolute right-3 bottom-2 rounded bg-black/45 px-2 py-0.5 text-[11px] text-white/90">
+              Ảnh minh họa
+            </span>
+          ) : null}
           <div className="container-lotus relative py-10 md:py-14">
             {post.category ? (
               <Badge variant="gold" size="sm" className="mb-3">

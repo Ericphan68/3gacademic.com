@@ -402,7 +402,7 @@ export const DEFAULT_CATALOG: Catalog = {
         'Combo 03 699.000đ, Combo 04 799.000đ. Dưới 10 khách tặng món hoặc thức uống; trên 10 khách tặng món và giảm hóa đơn; trên 20 khách tặng trang trí backdrop; trên 30 khách tặng trang trí và giảm hóa đơn; trên 50 khách tặng trang trí và âm thanh.',
       period: 'Đón xuân 2027 · Lotus Restaurant',
       image: '/images/promos/dai-tiec-cuoi-nam-2027-2.jpg',
-      link: 'tel:0918898481',
+      link: 'tel:0917999148',
       visible: true,
     },
     {

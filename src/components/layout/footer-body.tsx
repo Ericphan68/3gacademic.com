@@ -10,7 +10,6 @@ import {
   MessageCircle,
   Phone,
   Star,
-  Utensils,
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -38,7 +37,6 @@ const TEXT = {
     contactTitle: 'Liên hệ',
     directions: 'Chỉ đường',
     golfLine: 'Sân golf',
-    restaurantLine: 'Đặt bàn, đặt tiệc',
     zalo: 'Nhắn tin qua Zalo',
     parking: 'Bãi xe riêng trong khuôn viên',
     hoursTitle: 'Giờ mở cửa',
@@ -72,7 +70,6 @@ const TEXT = {
     contactTitle: 'Contact',
     directions: 'Get directions',
     golfLine: 'Golf course',
-    restaurantLine: 'Tables & parties',
     zalo: 'Message us on Zalo',
     parking: 'Private parking on site',
     hoursTitle: 'Opening hours',
@@ -105,7 +102,6 @@ const TEXT = {
     contactTitle: '연락처',
     directions: '길찾기',
     golfLine: '골프 코스',
-    restaurantLine: '테이블·연회 예약',
     zalo: 'Zalo로 문의하기',
     parking: '단지 내 전용 주차장',
     hoursTitle: '영업시간',
@@ -137,8 +133,7 @@ const heading =
   'mb-5 text-[11px] font-semibold tracking-[0.18em] text-[var(--color-champagne-300)] uppercase';
 const iconCls = 'mt-0.5 size-4 shrink-0 text-[var(--color-champagne-300)]';
 
-export function FooterBody({ contact }: { contact: ContactSettings }) {
-  const year = 2026;
+export function FooterBody({ contact, year }: { contact: ContactSettings; year: number }) {
   const { lang, path } = useSiteLang();
   const showCta = !PAGES_WITH_OWN_CTA.has(path);
   const t = TEXT[lang];
@@ -251,20 +246,6 @@ export function FooterBody({ contact }: { contact: ContactSettings }) {
                     className="font-medium transition-colors hover:text-white"
                   >
                     {contact.hotline}
-                  </a>
-                </span>
-              </li>
-              <li className="flex gap-3">
-                <Utensils className={iconCls} aria-hidden />
-                <span>
-                  <span className="block text-xs text-[var(--color-golf-300)]">
-                    {t.restaurantLine}
-                  </span>
-                  <a
-                    href={tel(CONTACT.restaurantHotline)}
-                    className="font-medium transition-colors hover:text-white"
-                  >
-                    {CONTACT.restaurantHotline}
                   </a>
                 </span>
               </li>

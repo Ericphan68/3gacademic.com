@@ -191,8 +191,8 @@ export default async function ThuVienPage({
       <Section tone="surface" id="tin-tuc" className="scroll-mt-20">
         <SectionHeader
           eyebrow="Tin tức & sự kiện"
-          title="Có gì mới ở Lotus Golf"
-          description="Thông báo, ưu đãi, giải đấu và ngày hội — cập nhật thường xuyên."
+          title="Có gì mới ở Lotus Golf & làng golf"
+          description="Cập nhật hoạt động tại Lotus Golf cùng những tin tức, giải đấu đáng chú ý trong làng golf."
         />
         <div className="mb-6 flex flex-wrap gap-2">
           <Chip href="/thu-vien#tin-tuc" active={!kind}>

@@ -34,8 +34,6 @@ export const CONTACT = {
   email: 'info@lotusgolfcenter.com',
   zalo: 'https://zalo.me/0917999148',
   whatsapp: 'https://wa.me/84917999148',
-  /** Đường dây đặt tiệc của Lotus Restaurant (theo poster nhà hàng). */
-  restaurantHotline: '0918 898 481',
   addressLine: 'Số 9 Liên Phường, Bình Trưng, TP. Hồ Chí Minh',
   addressShort: '9 Liên Phường, TP. Hồ Chí Minh',
   district: 'TP. Hồ Chí Minh',

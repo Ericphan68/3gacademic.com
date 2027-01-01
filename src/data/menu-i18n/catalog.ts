@@ -425,11 +425,10 @@ export const CATALOG_PHRASES: PhraseMap = {
     en: 'Lotus Golf — 9 Lien Phuong, Binh Trung, Ho Chi Minh City. Get directions',
     ko: 'Lotus Golf — 호치민시 빈쯩 리엔프엉 9번지. 오시는 길 보기',
   },
-  'Lotus Restaurant — Hương vị Việt bên hồ sen. Số 9 Liên Phường, Bình Trưng, TP.HCM. Đặt bàn: 0918 898 481':
-    {
-      en: 'Lotus Restaurant — Vietnamese flavours by the lotus pond. 9 Lien Phuong, Binh Trung, Ho Chi Minh City. Reservations: 0918 898 481',
-      ko: 'Lotus Restaurant — 연꽃 연못가의 베트남 맛. 호치민시 빈쯩 리엔프엉 9번지. 예약: 0918 898 481',
-    },
+  'Lotus Restaurant — Nhà hàng chòi lá trên đầm sen, ngay cạnh sân golf. Xem thực đơn': {
+    en: 'Lotus Restaurant — Thatched-hut dining over the lotus pond, right beside the golf course. See the menu',
+    ko: 'Lotus Restaurant — 골프장 바로 옆, 연꽃 연못 위 초가 정자 레스토랑. 메뉴 보기',
+  },
   'Combo 01': { en: 'Combo 01', ko: '콤보 01' },
   'Combo 02': { en: 'Combo 02', ko: '콤보 02' },
   'Combo 03': { en: 'Combo 03', ko: '콤보 03' },

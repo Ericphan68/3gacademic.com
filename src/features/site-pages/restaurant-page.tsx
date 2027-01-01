@@ -45,7 +45,7 @@ const T = {
       'Hương sen thanh khiết · Vị quê đẳng cấp. Món đồng quê, hải sản tươi sống, lẩu và tiệc — ngay cạnh sân golf.',
     breadcrumb: 'Nhà hàng',
     bannerAlt:
-      'Lotus Restaurant — Hương vị Việt bên hồ sen. Chòi lá giữa đầm sen, số 9 Liên Phường, Bình Trưng, TP.HCM. Đặt bàn 0918 898 481',
+      'Lotus Restaurant — nhà hàng và chòi lá trên đầm sen, số 9 Liên Phường, Bình Trưng, TP.HCM',
     reserve: 'Đặt bàn trước',
     seeMenu: 'Xem thực đơn',
     hoursTitle: 'Giờ phục vụ',
@@ -139,7 +139,7 @@ const T = {
       'The pure scent of lotus · Refined countryside flavours. Vietnamese country cooking, live seafood, hotpots and parties — right beside the golf course.',
     breadcrumb: 'Restaurant',
     bannerAlt:
-      'Lotus Restaurant — Vietnamese flavours by the lotus pond. Thatched huts over the water, 9 Lien Phuong, Binh Trung, Ho Chi Minh City. Reservations 0918 898 481',
+      'Lotus Restaurant — dining pavilion and thatched huts over the lotus pond, 9 Lien Phuong, Binh Trung, Ho Chi Minh City',
     reserve: 'Reserve a table',
     seeMenu: 'See the menu',
     hoursTitle: 'Opening hours',
@@ -233,8 +233,7 @@ const T = {
     heroDescription:
       '맑은 연꽃 향 · 품격 있는 고향의 맛. 베트남 시골 요리, 활해산물, 전골과 연회를 골프장 바로 옆에서 즐기세요.',
     breadcrumb: '레스토랑',
-    bannerAlt:
-      'Lotus Restaurant — 연꽃 연못가의 베트남 맛. 연못 위 초가 정자, 호치민시 빈쯩 리엔프엉 9번지. 예약 0918 898 481',
+    bannerAlt: 'Lotus Restaurant — 연꽃 연못 위 레스토랑과 초가 정자, 호치민시 빈쯩 리엔프엉 9번지',
     reserve: '테이블 예약하기',
     seeMenu: '메뉴 보기',
     hoursTitle: '영업시간',
@@ -382,7 +381,7 @@ export async function RestaurantPage({ lang }: { lang: SiteLang }) {
         title={t.heroTitle}
         description={t.heroDescription}
         image={MEDIA.restaurant.pond}
-        banner={{ src: MEDIA.restaurant.banner, width: 2000, height: 817, alt: t.bannerAlt }}
+        banner={{ src: MEDIA.restaurant.banner, width: 2000, height: 667, alt: t.bannerAlt }}
         breadcrumbs={[{ label: t.breadcrumb }]}
         actions={
           <>
@@ -521,9 +520,9 @@ export async function RestaurantPage({ lang }: { lang: SiteLang }) {
                 </ul>
                 <div className="flex flex-wrap items-center gap-3">
                   <Button asChild variant="outline">
-                    <a href={`tel:${CONTACT.restaurantHotline.replace(/\s/g, '')}`}>
+                    <a href={`tel:${CONTACT.hotline.replace(/\s/g, '')}`}>
                       <Phone aria-hidden />
-                      {t.call(CONTACT.restaurantHotline)}
+                      {t.call(CONTACT.hotline)}
                     </a>
                   </Button>
                   {COMBO_POSTERS.map((poster, i) => (
@@ -638,9 +637,9 @@ export async function RestaurantPage({ lang }: { lang: SiteLang }) {
                 <h3 className="text-2xl md:text-3xl">{t.perksTitle}</h3>
                 <p className="mt-3 text-white/80">{t.perksDescription}</p>
                 <Button asChild variant="gold" size="lg" className="mt-6">
-                  <a href={`tel:${CONTACT.restaurantHotline.replace(/\s/g, '')}`}>
+                  <a href={`tel:${CONTACT.hotline.replace(/\s/g, '')}`}>
                     <Phone aria-hidden />
-                    {t.perksCall} {CONTACT.restaurantHotline}
+                    {t.perksCall} {CONTACT.hotline}
                   </a>
                 </Button>
               </div>
