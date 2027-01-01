@@ -24,10 +24,10 @@ import { getContactSettings } from '@/server/services/settingsService';
 
 const T = {
   vi: {
-    metaTitle: 'Liên hệ',
+    metaTitle: 'Liên hệ & đường đến sân golf Lotus',
     bannerAlt: 'Liên hệ Lotus Golf — Hẹn gặp bạn trên sân golf. Hotline / Zalo: 0917 999 148',
     metaDescription:
-      'Thông tin liên hệ Lotus Golf Center: địa chỉ, hotline, Zalo, email, giờ mở cửa 06:00–22:00 và hướng dẫn đỗ xe. Gửi câu hỏi trực tiếp qua biểu mẫu liên hệ.',
+      'Địa chỉ, hotline/Zalo 0917 999 148, email và giờ mở cửa 06:00–22:00 của Lotus Golf tại Bình Trưng, TP.HCM. Chỉ đường Google Maps, gửi câu hỏi trực tiếp.',
     keywords: ['liên hệ Lotus Golf Center', 'địa chỉ sân tập golf', 'hotline golf'],
     eyebrow: 'Liên hệ',
     title: 'Lotus luôn sẵn sàng hỗ trợ bạn',
@@ -57,10 +57,10 @@ const T = {
     ctaHref: '/booking',
   },
   en: {
-    metaTitle: 'Contact us',
+    metaTitle: 'Contact & Directions',
     bannerAlt: 'Contact Lotus Golf — see you on the golf course. Hotline / Zalo: 0917 999 148',
     metaDescription:
-      'Contact Lotus Golf Center: address, hotline, Zalo, email, opening hours 06:00–22:00 and parking information. Send us your questions directly through the contact form.',
+      'Address, hotline/Zalo 0917 999 148, email and opening hours (06:00–22:00) of Lotus Golf in Ho Chi Minh City. Google Maps directions and a contact form.',
     keywords: [
       'contact Lotus Golf Center',
       'golf driving range address',
@@ -95,7 +95,7 @@ const T = {
     ctaHref: '/dat-lich',
   },
   ko: {
-    metaTitle: '문의하기',
+    metaTitle: '문의 및 오시는 길',
     bannerAlt: 'Lotus Golf 문의 — 골프 코스에서 만나요. 핫라인 / Zalo: 0917 999 148',
     metaDescription:
       'Lotus Golf Center 연락처: 주소, 핫라인, Zalo, 이메일, 영업시간 06:00–22:00, 주차 안내. 문의 양식으로 궁금한 점을 바로 보내 주세요.',

@@ -31,9 +31,9 @@ import { getContactSettings } from '@/server/services/settingsService';
 
 const T = {
   vi: {
-    metaTitle: 'Lotus Golf — Sân golf 9 hố, sân tập bóng và nhà hàng bên hồ sen',
+    metaTitle: 'Lotus Golf – Sân golf 9 hố & sân tập golf tại TP.HCM',
     metaDescription:
-      'Sân golf 9 hố giữa TP. Hồ Chí Minh: tập bóng từ 100.000đ, ra sân 9 hố theo khung giờ, sân lên đèn mỗi tối đến 22:00, nhà hàng bên hồ sen và cà phê. Đặt lịch online, thanh toán tại quầy.',
+      'Sân golf 9 hố và sân tập bóng tại Bình Trưng, TP.HCM: tập từ 100.000đ, sân lên đèn đến 22:00, nhà hàng bên hồ sen, cà phê. Đặt lịch online, trả tại quầy.',
     keywords: [
       'sân golf 9 hố',
       'sân tập golf',
@@ -108,9 +108,9 @@ const T = {
     directions: 'Chỉ đường',
   },
   en: {
-    metaTitle: 'Lotus Golf — 9-hole course, driving range and lakeside restaurant',
+    metaTitle: 'Lotus Golf – 9-Hole Golf Course & Driving Range in Saigon',
     metaDescription:
-      'A 9-hole golf course in the heart of Ho Chi Minh City: practice from 100,000 VND, 9-hole rounds priced by time slot, floodlit every evening until 10pm, a lotus-lake restaurant and a café. Book online, pay at the counter.',
+      '9-hole golf course and floodlit driving range in Ho Chi Minh City. Practice from 100,000 VND, open until 10pm, lakeside restaurant and café. Book online.',
     keywords: [
       '9-hole golf course',
       'driving range',
@@ -186,9 +186,9 @@ const T = {
     directions: 'Get directions',
   },
   ko: {
-    metaTitle: 'Lotus Golf — 9홀 골프 코스, 드라이빙 레인지, 연못가 레스토랑',
+    metaTitle: 'Lotus Golf – 호치민 9홀 골프장 & 골프 연습장',
     metaDescription:
-      '호치민시 중심의 9홀 골프 코스: 연습볼 100,000동부터, 시간대별 9홀 라운드, 매일 밤 22시까지 야간 조명, 연꽃 연못 레스토랑과 카페. 온라인 예약, 현장 결제.',
+      '호치민시 9홀 골프장과 야간 조명 골프 연습장. 연습볼 100,000동부터, 22시까지 운영, 연꽃 연못 레스토랑과 카페. 온라인 예약, 현장 결제.',
     keywords: [
       '호치민 골프',
       '9홀 골프장',
@@ -267,6 +267,7 @@ export function homeMetadata(lang: SiteLang): Metadata {
   return buildMetadata({
     lang,
     title: t.metaTitle,
+    absoluteTitle: true,
     description: t.metaDescription,
     path: '/',
     keywords: t.keywords,

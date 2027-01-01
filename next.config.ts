@@ -2,12 +2,14 @@ import type { NextConfig } from 'next';
 
 /**
  * BẢN TỐI GIẢN (một sân 9 hố, không tài khoản khách).
- * Các trang cũ chỉ bị ẨN bằng chuyển hướng tạm thời (307) — code vẫn còn.
+ * Trang tài khoản khách chỉ bị ẨN bằng chuyển hướng tạm thời (307); trang đã gộp vào
+ * trang mới chuyển hướng vĩnh viễn (308). Code trang cũ vẫn còn.
  * Đổi thành `false` để mở lại toàn bộ trang cũ.
  */
 const SIMPLE_SITE = true;
 
-const HIDDEN_ROUTES: { source: string; destination: string }[] = [
+/** `permanent: true` = trang cũ đã gộp hẳn vào trang mới (308) → Google chuyển uy tín sang trang mới. */
+const HIDDEN_ROUTES: { source: string; destination: string; permanent?: boolean }[] = [
   // Tài khoản khách
   { source: '/login', destination: '/' },
   { source: '/register', destination: '/' },
@@ -16,27 +18,34 @@ const HIDDEN_ROUTES: { source: string; destination: string }[] = [
   { source: '/dashboard/:path*', destination: '/' },
   { source: '/coach-portal/:path*', destination: '/' },
   // Gộp vào trang mới
-  { source: '/booking', destination: '/dat-lich' },
-  { source: '/bang-gia', destination: '/choi-golf' },
-  { source: '/san-golf/:path*', destination: '/choi-golf' },
-  { source: '/experience/:path*', destination: '/choi-golf' },
-  { source: '/academy/:path*', destination: '/hoc-golf' },
-  { source: '/coaches/:path*', destination: '/hoc-golf' },
-  { source: '/food-and-lounge', destination: '/nha-hang' },
-  { source: '/corporate', destination: '/nha-hang' },
-  { source: '/membership', destination: '/choi-golf#goi-hoi-vien' },
-  { source: '/vouchers', destination: '/khuyen-mai' },
-  { source: '/events/:path*', destination: '/khuyen-mai' },
+  { source: '/booking', destination: '/dat-lich', permanent: true },
+  { source: '/bang-gia', destination: '/choi-golf', permanent: true },
+  { source: '/san-golf/:path*', destination: '/choi-golf', permanent: true },
+  { source: '/experience/:path*', destination: '/choi-golf', permanent: true },
+  { source: '/academy/:path*', destination: '/hoc-golf', permanent: true },
+  { source: '/coaches/:path*', destination: '/hoc-golf', permanent: true },
+  { source: '/food-and-lounge', destination: '/nha-hang', permanent: true },
+  { source: '/corporate', destination: '/nha-hang', permanent: true },
+  { source: '/membership', destination: '/choi-golf#goi-hoi-vien', permanent: true },
+  { source: '/vouchers', destination: '/khuyen-mai', permanent: true },
+  { source: '/events/:path*', destination: '/khuyen-mai', permanent: true },
   // Không còn dùng
-  { source: '/golf-tour', destination: '/' },
-  { source: '/partner', destination: '/' },
+  { source: '/golf-tour', destination: '/', permanent: true },
+  { source: '/partner', destination: '/', permanent: true },
 ];
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   async redirects() {
-    if (!SIMPLE_SITE) return [];
-    return HIDDEN_ROUTES.map((r) => ({ ...r, permanent: false }));
+    // www.lotusgolfcenter.com → lotusgolfcenter.com (một địa chỉ duy nhất cho Google).
+    const www = {
+      source: '/:path*',
+      has: [{ type: 'host' as const, value: 'www.lotusgolfcenter.com' }],
+      destination: 'https://lotusgolfcenter.com/:path*',
+      permanent: true,
+    };
+    if (!SIMPLE_SITE) return [www];
+    return [www, ...HIDDEN_ROUTES.map((r) => ({ ...r, permanent: r.permanent ?? false }))];
   },
   poweredByHeader: false,
   // Bắt lỗi link chết ngay khi typecheck/build.

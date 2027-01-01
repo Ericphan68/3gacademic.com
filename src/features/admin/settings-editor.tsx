@@ -26,6 +26,8 @@ export interface ContactForm {
   branch: string;
   /** Số đồng cho 1 USD, ví dụ "26000". */
   usdRate: string;
+  /** Mã xác minh Google Search Console. */
+  googleVerification: string;
 }
 
 export function SettingsEditor({ initial }: { initial: ContactForm }) {
@@ -148,6 +150,23 @@ export function SettingsEditor({ initial }: { initial: ContactForm }) {
             </Field>
           </div>
         </div>
+      </section>
+
+      <section>
+        <h2 className="mb-1 text-lg">Google Search Console</h2>
+        <p className="mb-4 text-sm text-[var(--color-muted)]">
+          Để Google nhận diện website là của Lotus: vào search.google.com/search-console, thêm
+          lotusgolfcenter.com, chọn cách xác minh &quot;Thẻ HTML&quot;, dán thẻ Google đưa vào ô
+          dưới rồi bấm Lưu, sau đó quay lại Google bấm Xác minh.
+        </p>
+        <Field label="Thẻ hoặc mã xác minh Google" htmlFor="s-gsc">
+          <Input
+            id="s-gsc"
+            value={form.googleVerification}
+            onChange={set('googleVerification')}
+            placeholder='<meta name="google-site-verification" content="…" />'
+          />
+        </Field>
       </section>
 
       <section>

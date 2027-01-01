@@ -37,7 +37,8 @@ export function PageHero({
    * Banner đã thiết kế sẵn chữ (logo, khẩu hiệu…): hiện trọn chiều ngang theo đúng tỉ lệ ảnh,
    * không chồng chữ lên. Tiêu đề, mô tả và nút chuyển xuống ngay dưới banner.
    */
-  banner?: { src: string; width: number; height: number; alt: string };
+  /** `position`: phần ảnh giữ lại khi khung cắt bớt, ví dụ 'object-bottom'. */
+  banner?: { src: string; width: number; height: number; alt: string; position?: string };
   /**
    * Banner đã có đủ tiêu đề và khẩu hiệu: chỉ giữ đường dẫn (breadcrumb), tiêu đề h1 ẩn
    * cho Google và trình đọc màn hình. Trang tự đặt nội dung ngay dưới banner.
@@ -59,7 +60,7 @@ export function PageHero({
             sizes="100vw"
             placeholder="blur"
             blurDataURL={BLUR_DATA_URL}
-            className="object-cover"
+            className={cn('object-cover', banner.position)}
           />
         </div>
         {bannerTextHidden ? (

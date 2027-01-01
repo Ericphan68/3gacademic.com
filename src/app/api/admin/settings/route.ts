@@ -4,7 +4,7 @@ import { z } from 'zod';
 
 import { getAdminSession } from '@/server/auth/current-admin';
 import { roleHasPermission } from '@/server/rbac';
-import { updateSettings } from '@/server/services/settingsService';
+import { parseGoogleVerification, updateSettings } from '@/server/services/settingsService';
 
 const schema = z.object({
   name: z.string().trim().max(120).optional(),
@@ -37,6 +37,16 @@ const schema = z.object({
       'Tỷ giá USD phải từ 1.000 đến 100.000',
     )
     .optional(),
+  googleVerification: z
+    .string()
+    .trim()
+    .max(300)
+    .refine(
+      (v) => v === '' || parseGoogleVerification(v) !== '',
+      'Mã xác minh Google chưa đúng. Dán thẻ meta Google đưa hoặc phần mã trong content="…"',
+    )
+    .transform((v) => parseGoogleVerification(v))
+    .optional(),
 });
 
 const KEY_MAP: Record<string, { key: string; group: string }> = {
@@ -57,6 +67,7 @@ const KEY_MAP: Record<string, { key: string; group: string }> = {
   accountHolder: { key: 'bank.holder', group: 'bank' },
   branch: { key: 'bank.branch', group: 'bank' },
   usdRate: { key: 'currency.usdRate', group: 'general' },
+  googleVerification: { key: 'seo.googleVerification', group: 'general' },
 };
 
 export async function PUT(req: Request) {

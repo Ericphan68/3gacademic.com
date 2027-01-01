@@ -31,6 +31,8 @@ const LOTUS = {
   cafeBanner: '/images/lotus/banner-cafe.jpg',
   /** Banner trang Chơi golf: ba golfer trên green lúc hoàng hôn, khổ 3:1 (ảnh 30/12/2026). */
   playBanner: '/images/lotus/banner-choi-golf.jpg',
+  /** Banner đầu trang Chơi golf: "Chào năm mới 2027" (2000×1125). */
+  playBanner2027: '/images/lotus/banner-choi-golf-2027.jpg',
   /** Banner trang Khuyến mãi: nữ golfer kéo xe gậy trên fairway, khổ 3:1 (ảnh 30/12/2026). */
   offersBanner: '/images/lotus/banner-khuyen-mai.jpg',
   /** Banner trang Liên hệ: "Hẹn gặp bạn trên sân golf", bóng và gậy putter, đã có chữ và hotline, khổ 3:1 (bản mới 30/12/2026). */

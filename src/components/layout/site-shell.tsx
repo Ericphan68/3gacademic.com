@@ -7,12 +7,14 @@ import { SearchDialog } from './search-dialog';
 import { SkipLink } from './skip-link';
 import { SmartAssistant } from './smart-assistant';
 
+import { JsonLd } from '@/components/common/json-ld';
 import type { Catalog } from '@/data/catalog';
 import { GolfQuickBook } from '@/features/booking-request/golf-quick-book';
 import { IntroExperience } from '@/features/intro/intro-experience';
 import type { GolfBookingService } from '@/features/restaurant/reservation-form';
 import { localizeCatalog, priceTextFor } from '@/lib/i18n/translate-catalog';
 import { SITE_LANGS, type SiteLang } from '@/lib/i18n/site';
+import { localBusinessJsonLd } from '@/lib/seo';
 import { getHomeContent } from '@/server/services/contentService';
 import { getCatalog } from '@/server/services/serviceCatalogService';
 import { getContactSettings, getUsdRate } from '@/server/services/settingsService';
@@ -76,6 +78,7 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
   ]);
   return (
     <>
+      <JsonLd data={localBusinessJsonLd(contact)} />
       <SkipLink />
       <AnnouncementBar
         text={announcement.text}

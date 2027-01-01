@@ -3,10 +3,8 @@ import type { Metadata, Viewport } from 'next';
 import './fonts.css';
 import './globals.css';
 
-import { JsonLd } from '@/components/common/json-ld';
 import { Providers } from '@/components/layout/providers';
 import { SEO_KEYWORDS, SITE } from '@/constants/site';
-import { localBusinessJsonLd } from '@/lib/seo';
 
 /**
  * Phông chữ khai báo trong fonts.css, tệp nằm ở public/fonts:
@@ -85,7 +83,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         ))}
       </head>
       <body className="flex min-h-full flex-col">
-        <JsonLd data={localBusinessJsonLd()} />
         <Providers>{children}</Providers>
       </body>
     </html>

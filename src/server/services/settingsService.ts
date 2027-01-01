@@ -130,6 +130,25 @@ export async function getUsdRate(): Promise<number> {
   }
 }
 
+/**
+ * Mã xác minh Google Search Console (Admin → Cấu hình). Nhận cả thẻ meta dán nguyên
+ * lẫn riêng mã trong content="…".
+ */
+export function parseGoogleVerification(value: unknown): string {
+  const text = typeof value === 'string' ? value.trim() : '';
+  const code = /content=["']([^"']+)["']/.exec(text)?.[1] ?? text;
+  return /^[\w-]{10,100}$/.test(code) ? code : '';
+}
+
+export async function getGoogleVerification(): Promise<string> {
+  try {
+    const row = await prisma.siteSetting.findUnique({ where: { key: 'seo.googleVerification' } });
+    return parseGoogleVerification(row?.value);
+  } catch {
+    return '';
+  }
+}
+
 /** Cập nhật nhiều cấu hình (upsert theo key). */
 export async function updateSettings(entries: { key: string; group: string; value: string }[]) {
   await prisma.$transaction(

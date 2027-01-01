@@ -6,7 +6,8 @@ import { Section } from '@/components/common/section';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { MEDIA } from '@/constants/media';
-import { buildMetadata } from '@/lib/seo';
+import { JsonLd } from '@/components/common/json-ld';
+import { articleJsonLd, buildMetadata } from '@/lib/seo';
 import { getPublishedPost } from '@/server/services/postService';
 
 export const dynamic = 'force-dynamic';
@@ -15,6 +16,45 @@ const fmtDate = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString(
 
 const IMG_MD = /^!\[[^\]]*\]\((\S+?)\)$/; // ![alt](url)
 const IMG_URL = /^(?:https?:\/\/\S+\.(?:png|jpe?g|webp|gif)|\/api\/media\/\S+)$/i;
+
+/** Chữ trong đoạn: **in đậm** và [chữ](link). Link ngoài mở tab mới. */
+function Inline({ text }: { text: string }) {
+  const parts = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return (
+    <>
+      {parts.map((part, i) => {
+        if (/^\*\*[^*]+\*\*$/.test(part)) {
+          return (
+            <strong key={i} className="font-semibold">
+              {part.slice(2, -2)}
+            </strong>
+          );
+        }
+        const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(part);
+        if (link) {
+          const [, label, href] = link;
+          const cls = 'font-medium text-[var(--color-accent)] underline underline-offset-2';
+          if (href!.startsWith('/')) {
+            return (
+              <Link key={i} href={href!} className={cls}>
+                {label}
+              </Link>
+            );
+          }
+          if (/^https:\/\//.test(href!)) {
+            return (
+              <a key={i} href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+                {label}
+              </a>
+            );
+          }
+          return label;
+        }
+        return part;
+      })}
+    </>
+  );
+}
 
 /** Render nội dung bài: dòng là ảnh -> hiển thị ảnh; còn lại -> đoạn văn. */
 function ArticleBody({ content }: { content: string }) {
@@ -41,7 +81,7 @@ function ArticleBody({ content }: { content: string }) {
         if (line.startsWith('## ')) {
           return (
             <h2 key={i} className="pt-4 text-2xl leading-snug">
-              {line.slice(3)}
+              <Inline text={line.slice(3)} />
             </h2>
           );
         }
@@ -52,13 +92,27 @@ function ArticleBody({ content }: { content: string }) {
                 className="absolute top-[0.8em] left-1.5 size-1.5 rounded-full bg-[var(--color-accent)]"
                 aria-hidden
               />
-              {line.slice(2)}
+              <Inline text={line.slice(2)} />
+            </p>
+          );
+        }
+        const numbered = /^(\d{1,2})\.\s+(.*)$/.exec(line);
+        if (numbered) {
+          return (
+            <p key={i} className="relative mt-2! pl-8">
+              <span
+                className="absolute top-0 left-0 font-semibold text-[var(--color-accent)] tabular-nums"
+                aria-hidden
+              >
+                {numbered[1]}.
+              </span>
+              <Inline text={numbered[2]!} />
             </p>
           );
         }
         return (
           <p key={i} className="whitespace-pre-line">
-            {raw}
+            <Inline text={raw} />
           </p>
         );
       })}
@@ -81,6 +135,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: post.summary ?? post.title,
     path: `/thu-vien/${slug}`,
     image: post.coverImage ?? MEDIA.hero.about,
+    type: 'article',
   });
 }
 
@@ -90,58 +145,61 @@ export default async function PostDetailPage({ params }: { params: Promise<{ slu
   if (!post) notFound();
 
   return (
-    <article>
-      {/* Ảnh bìa + tiêu đề */}
-      <div
-        className="relative flex min-h-[18rem] items-end bg-cover bg-center md:min-h-[24rem]"
-        style={{ backgroundImage: `url(${post.coverImage || MEDIA.hero.about})` }}
-      >
-        <div className="container-lotus relative py-10 md:py-14">
-          {post.category ? (
-            <Badge variant="gold" size="sm" className="mb-3">
-              {post.category}
-            </Badge>
-          ) : null}
-          <h1 className="on-photo max-w-3xl text-3xl text-white md:text-4xl lg:text-5xl">
-            {post.title}
-          </h1>
-          <div className="on-photo mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-white">
-            {post.author ? (
-              <span className="inline-flex items-center gap-1.5">
-                <UserRound className="size-4" aria-hidden />
-                {post.author}
-              </span>
+    <>
+      <JsonLd data={articleJsonLd(post)} />
+      <article>
+        {/* Ảnh bìa + tiêu đề */}
+        <div
+          className="relative flex min-h-[18rem] items-end bg-cover bg-center md:min-h-[24rem]"
+          style={{ backgroundImage: `url(${post.coverImage || MEDIA.hero.about})` }}
+        >
+          <div className="container-lotus relative py-10 md:py-14">
+            {post.category ? (
+              <Badge variant="gold" size="sm" className="mb-3">
+                {post.category}
+              </Badge>
             ) : null}
-            {post.publishedAt ? (
-              <span className="inline-flex items-center gap-1.5">
-                <CalendarDays className="size-4" aria-hidden />
-                {fmtDate(post.publishedAt)}
-              </span>
-            ) : null}
+            <h1 className="on-photo max-w-3xl text-3xl text-white md:text-4xl lg:text-5xl">
+              {post.title}
+            </h1>
+            <div className="on-photo mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-white">
+              {post.author ? (
+                <span className="inline-flex items-center gap-1.5">
+                  <UserRound className="size-4" aria-hidden />
+                  {post.author}
+                </span>
+              ) : null}
+              {post.publishedAt ? (
+                <span className="inline-flex items-center gap-1.5">
+                  <CalendarDays className="size-4" aria-hidden />
+                  {fmtDate(post.publishedAt)}
+                </span>
+              ) : null}
+            </div>
           </div>
         </div>
-      </div>
 
-      <Section>
-        <div className="mx-auto max-w-3xl">
-          {post.summary ? (
-            <p className="mb-6 border-l-2 border-[var(--color-accent)] pl-4 text-lg leading-relaxed text-[var(--color-muted)]">
-              {post.summary}
-            </p>
-          ) : null}
+        <Section>
+          <div className="mx-auto max-w-3xl">
+            {post.summary ? (
+              <p className="mb-6 border-l-2 border-[var(--color-accent)] pl-4 text-lg leading-relaxed text-[var(--color-muted)]">
+                {post.summary}
+              </p>
+            ) : null}
 
-          <ArticleBody content={post.content} />
+            <ArticleBody content={post.content} />
 
-          <div className="mt-10 border-t border-[var(--color-border)] pt-6">
-            <Button asChild variant="outline">
-              <Link href="/thu-vien">
-                <ArrowLeft aria-hidden />
-                Về Khám phá & tin tức
-              </Link>
-            </Button>
+            <div className="mt-10 border-t border-[var(--color-border)] pt-6">
+              <Button asChild variant="outline">
+                <Link href="/thu-vien">
+                  <ArrowLeft aria-hidden />
+                  Về Khám phá & tin tức
+                </Link>
+              </Button>
+            </div>
           </div>
-        </div>
-      </Section>
-    </article>
+        </Section>
+      </article>
+    </>
   );
 }

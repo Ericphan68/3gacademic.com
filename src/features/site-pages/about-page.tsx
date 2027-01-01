@@ -32,9 +32,9 @@ type TitleBody = { title: string; description: string };
  */
 const T = {
   vi: {
-    metaTitle: 'Về Lotus Golf Center',
+    metaTitle: 'Giới thiệu Lotus Golf',
     metaDescription:
-      'Câu chuyện, tầm nhìn và triết lý dịch vụ của Lotus Golf Center — hệ sinh thái golf đô thị kết hợp sân tập, học viện, hội viên, sự kiện và không gian thư giãn.',
+      'Câu chuyện và triết lý dịch vụ của Lotus Golf: sân golf 9 hố, sân tập bóng, học golf, cà phê và nhà hàng bên hồ sen giữa TP. Hồ Chí Minh.',
     keywords: ['Lotus Golf Center', 'giới thiệu sân tập golf', 'học viện golf'],
     heroEyebrow: 'Về Lotus',
     heroTitle: 'Golf thông minh. Dịch vụ từ trái tim. Kết nối bền vững.',
@@ -105,9 +105,9 @@ const T = {
     ctaContact: 'Liên hệ với Lotus',
   },
   en: {
-    metaTitle: 'About Lotus Golf Center',
+    metaTitle: 'About Lotus Golf',
     metaDescription:
-      'The story, vision and service philosophy of Lotus Golf Center — an urban golf destination bringing together a 9-hole course, practice range, coaching, a café and a restaurant in Ho Chi Minh City.',
+      'The story and service philosophy of Lotus Golf: a 9-hole course, driving range, golf lessons, a café and a lakeside restaurant in Ho Chi Minh City.',
     keywords: ['Lotus Golf Center', 'about Lotus Golf', 'golf in Ho Chi Minh City', 'golf academy'],
     heroEyebrow: 'About Lotus',
     heroTitle: 'Smart golf. Heartfelt service. Lasting connections.',
@@ -328,7 +328,7 @@ const T = {
     ctaContact: 'Contact Lotus',
   },
   ko: {
-    metaTitle: 'Lotus Golf Center 소개',
+    metaTitle: 'Lotus Golf 소개',
     metaDescription:
       'Lotus Golf Center의 이야기, 비전, 서비스 철학을 소개합니다. 호치민시에서 9홀 골프 코스, 연습장, 레슨, 카페와 레스토랑을 한곳에서 즐길 수 있는 도심형 골프 공간입니다.',
     keywords: ['Lotus Golf Center', '로터스 골프 소개', '호치민 골프', '골프 아카데미'],

@@ -28,9 +28,9 @@ const COMBO_POSTERS = [
 
 const T = {
   vi: {
-    metaTitle: 'Lotus Restaurant — Thực đơn và đặt bàn trước',
+    metaTitle: 'Nhà hàng Lotus – Thực đơn & đặt bàn',
     metaDescription:
-      'Lotus Restaurant — Vườn Ẩm Thực Cánh Đồng Sen tại Lotus Golf: món đồng quê, hải sản tươi sống, lẩu, mẹt heo tộc, gà thả vườn. Đặt bàn trước, đặt tiệc gia đình và công ty.',
+      'Lotus Restaurant bên hồ sen tại Lotus Golf: món đồng quê, hải sản tươi sống, lẩu, combo gia đình. Xem thực đơn, đặt bàn và đặt tiệc trước.',
     keywords: [
       'Lotus Restaurant',
       'Vườn Ẩm Thực Cánh Đồng Sen',
@@ -121,9 +121,9 @@ const T = {
     call: (hotline: string) => `Gọi ${hotline}`,
   },
   en: {
-    metaTitle: 'Lotus Restaurant — Menu & table reservations',
+    metaTitle: 'Lotus Restaurant – Menu & Reservations',
     metaDescription:
-      'Lotus Restaurant — the Lotus Field Culinary Garden at Lotus Golf: Vietnamese countryside dishes, live seafood, hotpots, heritage pork platters and free-range chicken. Reserve a table or book a family or company party.',
+      'Lotus Restaurant by the lotus pond at Lotus Golf: Vietnamese countryside dishes, live seafood, hotpots and family combos. See the menu and reserve a table.',
     keywords: [
       'Lotus Restaurant',
       'Lotus Field Culinary Garden',

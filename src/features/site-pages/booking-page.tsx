@@ -12,7 +12,7 @@ import { getContactSettings } from '@/server/services/settingsService';
 
 const T = {
   vi: {
-    metaTitle: 'Đặt lịch',
+    metaTitle: 'Đặt lịch chơi golf, học golf & đặt bàn',
     metaDescription:
       'Đặt lịch tập bóng, ra sân 9 hố, học golf hoặc đặt bàn nhà hàng tại Lotus Golf. Xem giá ngay, không cần tài khoản, thanh toán tại quầy.',
     keywords: ['đặt lịch golf', 'đặt sân golf 9 hố', 'Lotus Golf'],
@@ -23,7 +23,7 @@ const T = {
     breadcrumb: 'Đặt lịch',
   },
   en: {
-    metaTitle: 'Book online',
+    metaTitle: 'Book Golf, Lessons & Restaurant Tables',
     metaDescription:
       'Book driving-range practice, a 9-hole round, golf lessons or a restaurant table at Lotus Golf. See prices instantly, no account needed, pay at the counter.',
     keywords: [
@@ -39,7 +39,7 @@ const T = {
     breadcrumb: 'Book',
   },
   ko: {
-    metaTitle: '온라인 예약',
+    metaTitle: '골프·레슨·레스토랑 온라인 예약',
     metaDescription:
       'Lotus Golf에서 드라이빙 레인지 연습, 9홀 라운드, 골프 레슨, 레스토랑 테이블을 예약하세요. 가격을 바로 확인할 수 있고, 회원가입 없이 현장 카운터에서 결제합니다.',
     keywords: ['호치민 골프 예약', '9홀 골프 예약', '골프 레슨 예약', 'Lotus Golf'],

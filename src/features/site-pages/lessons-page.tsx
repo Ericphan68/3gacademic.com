@@ -16,7 +16,7 @@ import { getContactSettings } from '@/server/services/settingsService';
 
 const T = {
   vi: {
-    metaTitle: 'Học golf — Các gói học cùng huấn luyện viên',
+    metaTitle: 'Học golf cho người mới cùng huấn luyện viên',
     metaDescription:
       'Học golf từ con số 0 cùng huấn luyện viên tại Lotus Golf: học nhóm, học và chơi, kèm riêng 1 kèm 1. Đăng ký online, không cần tài khoản.',
     keywords: ['học golf', 'học golf cho người mới', 'huấn luyện viên golf', 'Lotus Golf'],
@@ -40,7 +40,7 @@ const T = {
     signUp: 'Đăng ký học',
   },
   en: {
-    metaTitle: 'Golf lessons — Learn with our coaches',
+    metaTitle: 'Golf Lessons for Beginners with a Coach',
     metaDescription:
       'Learn golf from scratch with a coach at Lotus Golf: group lessons, learn-and-play sessions and private one-to-one coaching. Sign up online, no account needed.',
     keywords: [

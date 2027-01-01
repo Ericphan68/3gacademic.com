@@ -31,9 +31,9 @@ import { getContactSettings } from '@/server/services/settingsService';
 
 const T = {
   vi: {
-    metaTitle: 'Chơi golf — Gói bóng tập, thuê gậy, ra sân 9 hố',
+    metaTitle: 'Bảng giá sân tập golf & ra sân 9 hố',
     metaDescription:
-      'Bảng giá bóng tập và ra sân 9 hố theo khung giờ, thẻ 1.000 bóng, giá cuối tuần và các gói hội viên tại Lotus Golf. Đặt lịch online không cần tài khoản, thanh toán tại quầy.',
+      'Giá bóng tập và ra sân 9 hố theo khung giờ, thẻ 1.000 bóng, thuê gậy và gói hội viên tại Lotus Golf, TP.HCM. Đặt lịch online, thanh toán tại quầy.',
     keywords: [
       'sân golf 9 hố',
       'gói bóng tập golf',
@@ -47,7 +47,7 @@ const T = {
       'Chọn gói, xem giá và đặt lịch trong một phút. Không cần tài khoản — nhân viên gọi xác nhận, bạn trả tiền tại quầy.',
     breadcrumb: 'Chơi golf',
     bannerAlt:
-      'Ba golfer Lotus Golf trên green lúc hoàng hôn, phía xa là đường chân trời thành phố',
+      'Chào năm mới 2027 — Lotus Golf, sân golf giữa thành phố lúc hoàng hôn. Hotline 0917 999 148, 9 Liên Phường, Bình Trưng, TP. Hồ Chí Minh',
     bookNow: 'Đặt lịch ngay',
     pricesEyebrow: 'Bảng giá ra sân · theo khung giờ',
     pricesTitle: 'Chọn cách bạn ra sân',
@@ -110,9 +110,9 @@ const T = {
     mapCaption: 'Sơ đồ sân 9 hố Lotus Golf · bấm để phóng to',
   },
   en: {
-    metaTitle: 'Play golf — Practice buckets, club rental & 9-hole rounds',
+    metaTitle: 'Driving Range & 9-Hole Golf Prices',
     metaDescription:
-      'Practice ball and 9-hole round prices by time of day, the 1,000-ball card, weekend prices and membership packages at Lotus Golf. Book online with no account needed and pay at the counter.',
+      'Practice ball and 9-hole green fees by time of day, the 1,000-ball card, club rental and memberships at Lotus Golf, Ho Chi Minh City. Book online.',
     keywords: [
       '9-hole golf course',
       'golf practice balls',
@@ -126,7 +126,7 @@ const T = {
       'Pick a package, check the price and book in a minute. No account needed — our staff will call to confirm and you pay at the counter.',
     breadcrumb: 'Play golf',
     bannerAlt:
-      'Three Lotus Golf players on the green at sunset, with the city skyline in the distance',
+      'Happy New Year 2027 from Lotus Golf — the course at sunset with the city skyline. Hotline 0917 999 148, 9 Lien Phuong, Binh Trung, Ho Chi Minh City',
     bookNow: 'Book now',
     pricesEyebrow: '9-hole prices · by time of day',
     pricesTitle: 'Choose how you play',
@@ -189,7 +189,7 @@ const T = {
     mapCaption: 'Lotus Golf 9-hole course map · tap to enlarge',
   },
   ko: {
-    metaTitle: '골프 플레이 — 연습볼 패키지, 클럽 대여, 9홀 라운드',
+    metaTitle: '골프 연습장 & 9홀 라운드 요금',
     metaDescription:
       'Lotus Golf의 시간대별 연습볼·9홀 라운드 요금, 1,000개 카드, 주말 요금, 회원 패키지를 안내해 드립니다. 회원가입 없이 온라인으로 예약하고 현장에서 결제하세요.',
     keywords: ['9홀 골프장', '골프 연습볼', '골프 클럽 대여', '호치민 골프', 'Lotus Golf'],
@@ -198,7 +198,8 @@ const T = {
     description:
       '패키지를 고르고 요금을 확인한 뒤 1분 만에 예약하세요. 회원가입은 필요 없습니다. 직원이 전화로 확인해 드리며, 결제는 현장 카운터에서 하시면 됩니다.',
     breadcrumb: '골프 플레이',
-    bannerAlt: '해 질 녘 그린 위의 Lotus Golf 골퍼 세 명, 멀리 보이는 도시 스카이라인',
+    bannerAlt:
+      '2027 새해 인사 — 해 질 녘 도시 스카이라인이 보이는 Lotus Golf 코스. 핫라인 0917 999 148, 호치민시 빈쯩 9 Lien Phuong',
     bookNow: '지금 예약',
     pricesEyebrow: '9홀 요금 · 시간대별',
     pricesTitle: '라운드 방식을 선택하세요',
@@ -373,7 +374,15 @@ export async function PlayPage({ lang }: { lang: SiteLang }) {
         title={t.title}
         description={t.description}
         image={MEDIA.hero.home}
-        banner={{ src: MEDIA.lotus.playBanner, width: 2000, height: 667, alt: t.bannerAlt }}
+        banner={{
+          src: MEDIA.lotus.playBanner2027,
+          // Giữ khung dải ngang như banner cũ (3:1); ảnh 16:9 được căn theo mép dưới
+          // để dòng chữ, số điện thoại và địa chỉ in trên ảnh luôn hiện đủ.
+          width: 2000,
+          height: 667,
+          alt: t.bannerAlt,
+          position: 'object-bottom',
+        }}
         breadcrumbs={[{ label: t.breadcrumb }]}
         actions={
           <Button asChild variant="gold" size="lg">

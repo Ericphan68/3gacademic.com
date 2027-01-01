@@ -14,9 +14,9 @@ import { getCatalog } from '@/server/services/serviceCatalogService';
 
 const T = {
   vi: {
-    metaTitle: 'Khuyến mãi',
+    metaTitle: 'Khuyến mãi sân golf, sân tập & nhà hàng',
     metaDescription:
-      'Chương trình khuyến mãi đang áp dụng tại Lotus Golf: gói bóng tập, ra sân 9 hố, học golf và nhà hàng.',
+      'Ưu đãi đang áp dụng tại Lotus Golf, TP.HCM: giá sân tập, ra sân 9 hố, Golf Night, học golf và combo nhà hàng bên hồ sen. Cập nhật thường xuyên.',
     keywords: ['khuyến mãi golf', 'ưu đãi sân golf', 'Lotus Golf'],
     eyebrow: 'Khuyến mãi',
     title: 'Ưu đãi đang áp dụng',
@@ -28,9 +28,9 @@ const T = {
     bookNow: 'Đặt lịch ngay',
   },
   en: {
-    metaTitle: 'Offers',
+    metaTitle: 'Golf, Driving Range & Restaurant Offers',
     metaDescription:
-      'Current offers at Lotus Golf: practice ball buckets, 9-hole rounds, golf lessons and the restaurant.',
+      'Current offers at Lotus Golf, Ho Chi Minh City: driving range and 9-hole deals, Golf Night, golf lessons and lakeside restaurant combos.',
     keywords: [
       'golf offers',
       'golf course deals',
@@ -47,7 +47,7 @@ const T = {
     bookNow: 'Book now',
   },
   ko: {
-    metaTitle: '프로모션',
+    metaTitle: '골프·연습장·레스토랑 프로모션',
     metaDescription:
       'Lotus Golf에서 진행 중인 프로모션: 연습볼 패키지, 9홀 라운드, 골프 레슨, 레스토랑.',
     keywords: ['골프 프로모션', '골프장 할인', '호치민 골프 할인', 'Lotus Golf'],
